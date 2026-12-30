@@ -344,6 +344,9 @@ Future<T> drive<T>(
   );
   for (var i = 0; i < maxSteps && !done; i++) {
     await t.pump(step);
+    // Let real I/O (files, platform plugins) progress: flutter_test's
+    // fake-async zone otherwise never delivers it.
+    if (!done) await realTick(t);
   }
   if (!done) throw TimeoutException('drive: future did not complete');
   if (error != null) Error.throwWithStackTrace(error!, stack!);
@@ -354,7 +357,13 @@ Future<T> drive<T>(
 Future<void> settle(WidgetTester t, {int frames = 12}) async {
   for (var i = 0; i < frames; i++) {
     await t.pump(const Duration(milliseconds: 100));
+    if (i % 3 == 0) await realTick(t);
   }
+}
+
+/// A few real milliseconds for pending real I/O.
+Future<void> realTick(WidgetTester t) async {
+  await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 3)));
 }
 
 WidgetRef? qaRef;
@@ -483,10 +492,44 @@ void qaMockChannels(WidgetTester t) {
     'xboard/keepalive',
     'xboard/integrity',
     'xboard/screen',
+    'xboard/secure',
+    'com.follow.clash/battery',
   ]) {
     t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       MethodChannel(name),
       (call) async => null,
     );
   }
+  // flutter_secure_storage: in-memory keychain.
+  final secure = <String, String>{};
+  t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+    const MethodChannel('plugins.it_nomads.com/flutter_secure_storage'),
+    (call) async {
+      final args = (call.arguments as Map?) ?? const {};
+      final key = args['key'] as String?;
+      switch (call.method) {
+        case 'read':
+          return secure[key];
+        case 'write':
+          secure[key!] = args['value'] as String;
+          return null;
+        case 'delete':
+          secure.remove(key);
+          return null;
+        case 'deleteAll':
+          secure.clear();
+          return null;
+        case 'readAll':
+          return Map<String, String>.of(secure);
+        case 'containsKey':
+          return secure.containsKey(key);
+      }
+      return null;
+    },
+  );
+  final tmp = Directory.systemTemp.createTempSync('qa_app').path;
+  t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+    const MethodChannel('plugins.flutter.io/path_provider'),
+    (call) async => tmp,
+  );
 }

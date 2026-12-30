@@ -23,6 +23,7 @@
 // =====================================================================
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show Directory;
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
@@ -302,7 +303,10 @@ class FlClashBridge {
   // ------------------------------------------------------------ geodata
 
   /// The core's home directory (where GEOIP.metadb / GEOSITE.dat live).
-  static Future<String> homeDirPath() => appPath.homeDirPath;
+  static Future<String> homeDirPath() async {
+    if (qa != null) return '${Directory.systemTemp.path}/qa_home';
+    return appPath.homeDirPath;
+  }
 
   /// Point geox-url at our mirrors and turn off the core's own (unverified,
   /// GitHub-default) auto-update; GeoUpdater does verified updates instead.

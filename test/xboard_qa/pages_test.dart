@@ -4,10 +4,12 @@
 //   flutter test test/xboard_qa --update-goldens
 // Screenshots: test/xboard_qa/shots/<lang>_<theme>__<page>.png
 // Report:      build/qa_shots/qa-pages.md
+import 'package:fl_clash/xboard/core/anti_block.dart';
 import 'package:fl_clash/xboard/core/boot_config.dart';
 import 'package:fl_clash/xboard/core/boot_loader.dart';
 import 'package:fl_clash/xboard/core/flclash_bridge.dart';
 import 'package:fl_clash/xboard/core/keep_alive.dart';
+import 'package:fl_clash/xboard/core/secure_store.dart';
 import 'package:fl_clash/xboard/core/session.dart';
 import 'package:fl_clash/xboard/pages/account_pages.dart';
 import 'package:fl_clash/xboard/pages/auth_page.dart';
@@ -25,6 +27,7 @@ import 'package:fl_clash/xboard/l10n/strings.dart';
 import 'package:fl_clash/xboard/ui/common.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'qa_harness.dart';
 
@@ -139,6 +142,20 @@ Future<void> _screens(
   }
 
   await setLang(t, lang);
+  // Step by step first, so a hang names its culprit in the report.
+  for (final (name, f) in <(String, Future<Object?> Function())>[
+    ('prefs', SharedPreferences.getInstance),
+    ('secure read', () => SecureStore.read('xboard.auth_data')),
+    ('tunnel', Tunnel.init),
+    ('boot', BootLoader.init),
+    ('domains', PanelDomains.init),
+  ]) {
+    try {
+      await drive(t, f(), maxSteps: 60);
+    } catch (e) {
+      QaReport.fail('init step $name: $e');
+    }
+  }
   await drive(t, session.init());
 
   // ------------------------------------------------------------ logged out
