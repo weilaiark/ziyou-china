@@ -151,6 +151,10 @@ List<String> flutterBuildArguments(
     context.buildName,
     '--build-number',
     context.buildNumber,
+    if (Platform.environment['XBOARD_OBFUSCATE'] == 'true') ...[
+      '--obfuscate',
+      '--split-debug-info=build/symbols',
+    ],
     if (verbose) '--verbose',
   ];
 }
@@ -158,7 +162,19 @@ List<String> flutterBuildArguments(
 /// The app compares a prerelease by its tag, since its version name is only
 /// `X.Y.Z`; see installedReleaseVersion in lib/common/app_update.dart.
 Map<String, String> buildDefines({required String env, String? tag}) {
-  return {'APP_ENV': env, 'RELEASE_TAG': ?tag};
+  return {
+    'APP_ENV': env,
+    'RELEASE_TAG': ?tag,
+    for (final k in [
+      'CLIENT_KEY',
+      'CONFIG_PUBKEY',
+      'BOOTSTRAP_NODE',
+      'APP_CERT_SHA256',
+      'SITES_PUBKEY',
+    ])
+      if ((Platform.environment[k] ?? '').isNotEmpty) k: Platform.environment[k]!,
+    if (Platform.environment['XBOARD_DEBUG'] == 'true') 'XBOARD_DEBUG': 'true',
+  };
 }
 
 List<Step> planBuild(

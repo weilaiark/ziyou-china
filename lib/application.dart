@@ -12,6 +12,7 @@ import 'package:fl_clash/plugins/app.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/ui/ui.dart';
+import 'package:fl_clash/xboard/xboard.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
@@ -189,7 +190,7 @@ class ApplicationState extends ConsumerState<Application> {
           floatingKeyboard: app?.floatingKeyboard,
           onGenerateRoute: (settings) => HomeRoute(
             settings: settings,
-            builder: (_) => KeyboardInsetHold(child: child!),
+            builder: (_) => KeyboardInsetHold(child: XboardGate(flclash: child!)),
           ),
         );
         final desktopWindow = window;

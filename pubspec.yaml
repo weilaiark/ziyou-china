@@ -35,6 +35,9 @@ dependencies:
   ffi: ^2.2.0
 
   dio: ^5.11.1
+  qr_flutter: ^4.1.0
+  flutter_secure_storage: ^11.2.0
+  gal: ^3.0.2
   code_forge:
     path: plugins/code_forge
   re_highlight: ^0.0.3
@@ -89,6 +92,7 @@ flutter:
     - assets/images/
     - assets/images/avatar/
     - assets/images/services/
+    - assets/xboard/
     - concord/assets/ca-certificates.crt
     - path: assets/images/tray/unix/
       platforms: [ linux, macos ]
