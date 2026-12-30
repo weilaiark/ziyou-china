@@ -7,7 +7,7 @@
 //   docs/round4/C-保活通知桌面与测试.md「1. Android 原生代码」。没加 Kotlin 代码
 //   时这里全部静默降级（不会崩溃，只是按钮打开系统应用详情页或什么都不做）。
 // * [KeepAliveGuideSheet]：按品牌给出中文设置步骤 +「后台被杀」排查提示。
-// * [KeepAlive.promptAfterFirstConnect]：第一次连接成功后弹一次引导。
+// * [XbKeepAlive.promptAfterFirstConnect]：第一次连接成功后弹一次引导。
 import 'dart:async';
 import 'dart:io';
 
@@ -183,7 +183,7 @@ class KeepAliveGuide {
 }
 
 /// 「后台被杀」通用排查提示。
-const keepAliveKilledTips = <String>[
+List<String> get keepAliveKilledTips => <String>[
   tr('通知栏要能看到常驻的加速通知；如果通知被关掉，系统更容易杀后台。请在系统设置里允许本 App 的通知。'),
   tr('不要用手机管家 / 清理软件的「一键加速」「清理后台」，它们会直接结束加速。'),
   tr('开了「省电模式」「超级省电」「游戏模式里的后台限制」时，系统会在锁屏几分钟后断网，回到正常模式即可。'),
@@ -192,8 +192,8 @@ const keepAliveKilledTips = <String>[
 ];
 
 /// Android 原生能力（保活相关）。全部方法在非 Android 平台上安全返回。
-class KeepAlive {
-  KeepAlive._();
+class XbKeepAlive {
+  XbKeepAlive._();
 
   static const _channel = MethodChannel('xboard/keepalive');
 
@@ -399,7 +399,7 @@ class XboardNotifyPlatform {
   static Future<void> show(XbNotification n) async {
     if (Platform.isAndroid) {
       try {
-        final ok = await KeepAlive._channel.invokeMethod<bool>('notify', {
+        final ok = await XbKeepAlive._channel.invokeMethod<bool>('notify', {
           'id': n.androidId,
           'title': n.title,
           'body': n.body,
@@ -420,7 +420,7 @@ class XboardNotifyPlatform {
   static Future<bool> enabled() async {
     if (!Platform.isAndroid) return true;
     try {
-      return await KeepAlive._channel.invokeMethod<bool>(
+      return await XbKeepAlive._channel.invokeMethod<bool>(
             'areNotificationsEnabled',
           ) ??
           true;
@@ -471,8 +471,8 @@ class _KeepAliveGuideSheetState extends State<KeepAliveGuideSheet>
   }
 
   Future<void> _load() async {
-    final b = await KeepAlive.brand();
-    final ig = await KeepAlive.isIgnoringBatteryOptimizations();
+    final b = await XbKeepAlive.brand();
+    final ig = await XbKeepAlive.isIgnoringBatteryOptimizations();
     if (!mounted) return;
     setState(() {
       _brand = b;
@@ -534,7 +534,7 @@ class _KeepAliveGuideSheetState extends State<KeepAliveGuideSheet>
                   ? null
                   : FilledButton(
                       onPressed: () async {
-                        await KeepAlive.requestIgnoreBatteryOptimizations();
+                        await XbKeepAlive.requestIgnoreBatteryOptimizations();
                         await _load();
                       },
                       child: Text(tr('去设置')),
@@ -548,7 +548,7 @@ class _KeepAliveGuideSheetState extends State<KeepAliveGuideSheet>
               subtitle: Text(tr('打开系统页面后找到本 App 并打开开关')),
               trailing: OutlinedButton(
                 onPressed: () async {
-                  final r = await KeepAlive.openAutoStartSettings();
+                  final r = await XbKeepAlive.openAutoStartSettings();
                   if (r == 'none' && context.mounted) {
                     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
                       SnackBar(content: Text(tr('打不开系统页面，请按下面的文字步骤手动设置'))),
@@ -573,7 +573,7 @@ class _KeepAliveGuideSheetState extends State<KeepAliveGuideSheet>
           section(tr('加速总被断开？'), keepAliveKilledTips),
           const SizedBox(height: 12),
           TextButton(
-            onPressed: KeepAlive.openAppDetails,
+            onPressed: XbKeepAlive.openAppDetails,
             child: Text(tr('打开本 App 的系统设置')),
           ),
           FilledButton.tonal(

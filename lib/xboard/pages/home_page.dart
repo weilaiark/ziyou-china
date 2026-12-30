@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../api/models.dart';
 import '../brand_config.dart';
 import '../core/flclash_bridge.dart';
-import '../core/keep_alive.dart' show KeepAlive;
+import '../core/keep_alive.dart' show XbKeepAlive;
 import '../core/node_catalog.dart';
 import '../core/session.dart';
 import '../ui/common.dart';
@@ -178,7 +178,7 @@ class _HomeTabState extends ConsumerState<HomeTab> {
       unawaited(
         Future<void>.delayed(const Duration(seconds: 2), () {
           if (mounted && FlClashBridge.isRunning(ref)) {
-            return KeepAlive.promptAfterFirstConnect(context);
+            return XbKeepAlive.promptAfterFirstConnect(context);
           }
         }),
       );
