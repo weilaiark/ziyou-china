@@ -1,8 +1,8 @@
 # android-arm64: success
 
-- commit: 50b1c5664f1a8c67a23dcc31b18fe265d37b8728
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52805447402 (attempt 1)
-- time: 2026-12-30T18:05:50Z
+- commit: 2ff320a58081f547e0d510bec1685b153eb12d1f
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52813361834 (attempt 1)
+- time: 2026-12-30T18:57:26Z
 
 ## steps
 ```
@@ -46,25 +46,25 @@ Try `flutter pub outdated` for more information.
 [        ] Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 [        ] You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
 [        ] For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-[        ] BUILD SUCCESSFUL in 17m 46s
+[        ] BUILD SUCCESSFUL in 18m 22s
 [        ] 720 actionable tasks: 720 executed
-[ +475 ms] Running Gradle task 'assembleRelease'... (completed in 1066.6s)
-[   +2 ms] Calculate SHA1: LocalDirectory: '/home/runner/work/ziyou-china/ziyou-china/build/app/outputs/flutter-apk'/app-arm64-v8a-release.apk
-[ +496 ms] ✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-release.apk (50.9MB)
-[   +3 ms] "flutter apk" took 1,067,668ms.
+[ +419 ms] Running Gradle task 'assembleRelease'... (completed in 1103.2s)
+[   +1 ms] Calculate SHA1: LocalDirectory: '/home/runner/work/ziyou-china/ziyou-china/build/app/outputs/flutter-apk'/app-arm64-v8a-release.apk
+[ +442 ms] ✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-release.apk (50.9MB)
+[   +3 ms] "flutter apk" took 1,104,300ms.
 [   +1 ms] Running 2 shutdown hooks
 [        ] Shutdown hooks complete
 [        ] exiting with code 0
 # copy app-arm64-v8a-release.apk from build/app/outputs/flutter-apk into /home/runner/work/ziyou-china/ziyou-china/dist
-07fdbd022f0fdfd5a2edd190b3f773397d79dbd5ddbf83aa6783082ba243aa89  FlClash-0.9.7-nightly.20261230.50b1c56-android-arm64.apk
+9710b8ad6b876b4b934cd1851be11bb21884e43deb9693aa816d09cbc49be101  FlClash-0.9.7-nightly.20261230.2ff320a-android-arm64.apk
 ```
 
 ## dist
 ```
 total 49760
-drwxr-xr-x  2 runner runner     4096 Dec 30 18:05 .
-drwxr-xr-x 32 runner runner     4096 Dec 30 17:47 ..
--rw-r--r--  1 runner runner      123 Dec 30 18:05 FlClash-0.9.7-nightly.20261230.50b1c56-SHA256SUMS
--rw-r--r--  1 runner runner 50934968 Dec 30 18:05 FlClash-0.9.7-nightly.20261230.50b1c56-android-arm64.apk
--rw-r--r--  1 runner runner      490 Dec 30 18:05 manifest.json
+drwxr-xr-x  2 runner runner     4096 Dec 30 18:57 .
+drwxr-xr-x 32 runner runner     4096 Dec 30 18:38 ..
+-rw-r--r--  1 runner runner      123 Dec 30 18:57 FlClash-0.9.7-nightly.20261230.2ff320a-SHA256SUMS
+-rw-r--r--  1 runner runner 50935024 Dec 30 18:57 FlClash-0.9.7-nightly.20261230.2ff320a-android-arm64.apk
+-rw-r--r--  1 runner runner      490 Dec 30 18:57 manifest.json
 ```
