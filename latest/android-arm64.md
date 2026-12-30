@@ -1,8 +1,8 @@
 # android-arm64: success
 
-- commit: 87ff771e1de2997f37f6f3f6f0629940dd3a6f9a
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52819447292 (attempt 1)
-- time: 2026-12-30T19:33:09Z
+- commit: e1bcb050e03016cf943fa13e06b8c80c9345d198
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52825130569 (attempt 1)
+- time: 2026-12-30T20:05:51Z
 
 ## steps
 ```
@@ -40,31 +40,31 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## package (exit 0, 41379 lines)
+## package (exit 0, 41376 lines)
 ```
 [        ] [Incubating] Problems report is available at: file:///home/runner/work/ziyou-china/ziyou-china/build/reports/problems/problems-report.html
 [        ] Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 [        ] You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
 [        ] For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-[  +98 ms] BUILD SUCCESSFUL in 16m 46s
-[        ] 720 actionable tasks: 720 executed
-[ +799 ms] Running Gradle task 'assembleRelease'... (completed in 1007.0s)
-[  +79 ms] Calculate SHA1: LocalDirectory: '/home/runner/work/ziyou-china/ziyou-china/build/app/outputs/flutter-apk'/app-arm64-v8a-release.apk
-[ +426 ms] ✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-release.apk (50.9MB)
-[  +55 ms] "flutter apk" took 1,008,242ms.
-[  +15 ms] Running 2 shutdown hooks
-[   +5 ms] Shutdown hooks complete
-[   +5 ms] exiting with code 0
+[        ] BUILD SUCCESSFUL in 18m 15s
+[  +96 ms] 720 actionable tasks: 720 executed
+[ +372 ms] Running Gradle task 'assembleRelease'... (completed in 1096.5s)
+[   +1 ms] Calculate SHA1: LocalDirectory: '/home/runner/work/ziyou-china/ziyou-china/build/app/outputs/flutter-apk'/app-arm64-v8a-release.apk
+[ +458 ms] ✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-release.apk (50.9MB)
+[   +4 ms] "flutter apk" took 1,097,831ms.
+[   +2 ms] Running 2 shutdown hooks
+[        ] Shutdown hooks complete
+[        ] exiting with code 0
 # copy app-arm64-v8a-release.apk from build/app/outputs/flutter-apk into /home/runner/work/ziyou-china/ziyou-china/dist
-5921fa5879bd7ae28a9ff2b5271f4e4fb78620eaf0765f79d4595f9a84968837  FlClash-0.9.7-nightly.20261230.87ff771-android-arm64.apk
+be44ffcfce391dc2cb8019846aa1f5ef8046d7d118e633060d7868156fd1383b  FlClash-0.9.7-nightly.20261230.e1bcb05-android-arm64.apk
 ```
 
 ## dist
 ```
 total 49760
-drwxr-xr-x  2 runner runner     4096 Dec 30 19:33 .
-drwxr-xr-x 32 runner runner     4096 Dec 30 19:16 ..
--rw-r--r--  1 runner runner      123 Dec 30 19:33 FlClash-0.9.7-nightly.20261230.87ff771-SHA256SUMS
--rw-r--r--  1 runner runner 50934472 Dec 30 19:33 FlClash-0.9.7-nightly.20261230.87ff771-android-arm64.apk
--rw-r--r--  1 runner runner      490 Dec 30 19:33 manifest.json
+drwxr-xr-x  2 runner runner     4096 Dec 30 20:05 .
+drwxr-xr-x 32 runner runner     4096 Dec 30 19:47 ..
+-rw-r--r--  1 runner runner      123 Dec 30 20:05 FlClash-0.9.7-nightly.20261230.e1bcb05-SHA256SUMS
+-rw-r--r--  1 runner runner 50934780 Dec 30 20:05 FlClash-0.9.7-nightly.20261230.e1bcb05-android-arm64.apk
+-rw-r--r--  1 runner runner      490 Dec 30 20:05 manifest.json
 ```
