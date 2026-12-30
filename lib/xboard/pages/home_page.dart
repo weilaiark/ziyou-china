@@ -765,10 +765,15 @@ class _ModeSwitch extends StatelessWidget {
                               Flexible(
                                 child: AnimatedDefaultTextStyle(
                                   duration: XbMotion.fast,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w600,
-                                    color: i == sel ? x.onPrimary : x.textMuted,
+                                  style: xbInheritFont(
+                                    context,
+                                    TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                      color: i == sel
+                                          ? x.onPrimary
+                                          : x.textMuted,
+                                    ),
                                   ),
                                   child: Text(
                                     items[i].$3,

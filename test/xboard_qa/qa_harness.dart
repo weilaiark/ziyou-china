@@ -456,7 +456,9 @@ Future<void> shot(WidgetTester t, String name, IssueCollector issues) async {
   final found = issues.take();
   try {
     await expectLater(
-      find.byKey(qaShotKey),
+      // skipOffstage: false - the onstage walk crashes inside Flutter's
+      // viewport code for a DraggableScrollableSheet mid-layout (keepalive).
+      find.byKey(qaShotKey, skipOffstage: false),
       matchesGoldenFile('shots/$name.png'),
     );
     QaReport.add(

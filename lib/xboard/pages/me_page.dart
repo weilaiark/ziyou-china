@@ -673,7 +673,10 @@ class InvitePage extends StatelessWidget {
                       leading: XbIconTile(Icons.qr_code_2_rounded, size: 36),
                       title: Text(
                         c.code,
-                        style: const TextStyle(fontFamily: 'monospace'),
+                        style: xbInheritFont(
+                          context,
+                          const TextStyle(fontFamily: 'monospace'),
+                        ),
                       ),
                       subtitle: Text(tr('访问 {0} 次', [c.pv])),
                       trailing: Row(

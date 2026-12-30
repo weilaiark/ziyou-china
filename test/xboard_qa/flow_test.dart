@@ -150,6 +150,9 @@ Future<void> _flow(WidgetTester t, IssueCollector issues) async {
     find.byType(StoreTab).evaluate().isNotEmpty,
     'no plan: connect opens the store',
   );
+  // The buy bar (立即订购) appears after choosing a plan card.
+  await waitFor(t, () => hasText('标准版'));
+  await tapText(t, '标准版', step: 'choose plan 标准版');
   check(
     await waitFor(t, () => hasText(tr('立即订购'))),
     'store shows the order button',

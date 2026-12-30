@@ -206,6 +206,23 @@ String? debugXbFontFamily;
 /// null in the app.
 List<String>? debugXbFontFallback;
 
+/// [s] on top of the surrounding text style, so the theme's font family and
+/// script fallbacks survive (AnimatedDefaultTextStyle / an explicit family
+/// replace them otherwise). For 'monospace' etc. the fallbacks still cover
+/// CJK / Arabic glyphs.
+TextStyle xbInheritFont(BuildContext context, TextStyle s) {
+  final base = DefaultTextStyle.of(context).style;
+  return base
+      .merge(s)
+      .copyWith(
+        fontFamilyFallback: [
+          ...?s.fontFamilyFallback,
+          if (s.fontFamily != null && base.fontFamily != null) base.fontFamily!,
+          ...(base.fontFamilyFallback ?? debugXbFontFallback ?? kFontFallback),
+        ],
+      );
+}
+
 ThemeData xbThemeData(Brightness brightness) {
   final x = XbPalette.of(brightness);
   final scheme = ColorScheme.fromSeed(
@@ -229,7 +246,11 @@ ThemeData xbThemeData(Brightness brightness) {
       foregroundColor: x.text,
       elevation: 0,
       centerTitle: false,
+      // An explicit TextStyle doesn't inherit the theme's font family /
+      // fallbacks (QA: title rendered as boxes); pass them on.
       titleTextStyle: TextStyle(
+        fontFamily: debugXbFontFamily,
+        fontFamilyFallback: debugXbFontFallback ?? kFontFallback,
         fontSize: 18,
         fontWeight: FontWeight.w700,
         color: x.text,
@@ -267,7 +288,12 @@ ThemeData xbThemeData(Brightness brightness) {
       style: FilledButton.styleFrom(
         minimumSize: const Size.fromHeight(50),
         shape: RoundedRectangleBorder(borderRadius: radius),
-        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        textStyle: TextStyle(
+          fontFamily: debugXbFontFamily,
+          fontFamilyFallback: debugXbFontFallback ?? kFontFallback,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(

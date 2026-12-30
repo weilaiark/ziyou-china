@@ -627,14 +627,18 @@ class _AuthSegment extends StatelessWidget {
                         child: Center(
                           child: AnimatedDefaultTextStyle(
                             duration: XbMotion.fast,
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: (i == 1) == register
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                              color: (i == 1) == register
-                                  ? x.text
-                                  : x.textMuted,
+                            // Keep the theme's font + fallbacks (QA: boxes).
+                            style: xbInheritFont(
+                              context,
+                              TextStyle(
+                                fontSize: 15,
+                                fontWeight: (i == 1) == register
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                color: (i == 1) == register
+                                    ? x.text
+                                    : x.textMuted,
+                              ),
                             ),
                             child: Text(labels[i]),
                           ),

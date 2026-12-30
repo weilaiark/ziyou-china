@@ -281,6 +281,12 @@ Future<void> _screens(
   if (want('store')) {
     await open(const StoreTab(), frames: 20);
     await snap('store');
+    if (hasText('标准版')) {
+      await tapText(t, '标准版', step: 'store choose plan');
+      await settle(t, frames: 6);
+      if (!hasText(tr('立即订购'))) QaReport.fail('store: no buy bar');
+      await snap('store_selected');
+    }
   }
   final plans = await drive(t, api.plans());
   final plan1 = plans.firstWhere((p) => p.id == 1, orElse: () => plans.first);
