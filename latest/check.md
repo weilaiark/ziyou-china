@@ -1,8 +1,8 @@
 # check: success
 
-- commit: 87ff771e1de2997f37f6f3f6f0629940dd3a6f9a
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52819447292 (attempt 1)
-- time: 2026-12-30T19:14:26Z
+- commit: e1bcb050e03016cf943fa13e06b8c80c9345d198
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52825130569 (attempt 1)
+- time: 2026-12-30T19:45:58Z
 
 ## steps
 ```
@@ -30,7 +30,7 @@ tests: success
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-94 issues found. (ran in 46.7s)
+94 issues found. (ran in 43.2s)
 ```
 
 ## core (exit 0, 60 lines)
@@ -71,9 +71,9 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## qa (exit 0, 242 lines)
+## qa (exit 0, 244 lines)
 ```
-[QA] shot ru_light__store
+[QA] shot ru_light__store_selected
 [QA] shot ru_light__checkout_coupon
 [QA] shot ru_light__pay_alipay_qr
 dns patch: [inject-dns]
@@ -84,10 +84,10 @@ dns patch: [inject-dns]
 [QA] shot ru_light__knowledge
 [QA] shot ru_light__discover
 [QA] shot ru_light__settings
-[QA] FAIL shot ru_light__keepalive: Null check operator used on a null value  AT #0      _ViewportElement.debugVisitOnstageChildren.<anonymous closure> (package:flutter/src/widgets/viewport.dart:353:39) <- #3      _ViewportElement.debugVisitOnstageChildren (package:flutter/src/widgets/viewport.dart:
+[QA] shot ru_light__keepalive  ISSUES: Trailing widget consumes the entire tile width (including ListTile.contentPadding). (during performLayout()) | RenderBox was not laid out: _RenderListTile#d3b99 relayoutBoundary=up18 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox
 [QA] shot ru_light__update
-00:41 +6: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/pages_test.dart: (tearDownAll)
-00:41 +6: All tests passed!
+00:38 +6: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/pages_test.dart: (tearDownAll)
+00:38 +6: All tests passed!
 ```
 
 ## tests (exit 0, 330 lines)
@@ -113,19 +113,19 @@ ALL PASSED
 ```
 ## core connection test
 
-core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 30 s
+core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 27 s
 
 | protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
 |---|---|---|---|---|---|---|---|
-| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 980.9 | PASS | **PASS** |
-| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 1009.6 | PASS | **PASS** |
-| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 1078.4 | PASS | **PASS** |
-| VLESS + REALITY + Vision | PASS | 2 | PASS | PASS | 1042.2 | PASS | **PASS** |
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 1395.3 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 1195.2 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 1371.5 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 1386.5 | PASS | **PASS** |
 | VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
-| Trojan (TLS) | PASS | 1 | PASS | PASS | 1031.2 | PASS | **PASS** |
-| Hysteria2 | PASS | 1 | PASS | PASS | 458.9 | PASS | **PASS** |
-| TUIC v5 | PASS | 1 | PASS | PASS | 467.8 | PASS | **PASS** |
-| AnyTLS | PASS | 1 | PASS | PASS | 993.7 | PASS | **PASS** |
+| Trojan (TLS) | PASS | 1 | PASS | PASS | 1386.0 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 598.3 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 622.4 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 1399.2 | PASS | **PASS** |
 
 - KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
 - VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
@@ -153,12 +153,11 @@ PASS first launch shows onboarding
 shot flow_01_onboarding
 PASS auth page after onboarding
 shot flow_02_register_filled
-PASS registered and logged in (flow93053@example.com)
+PASS registered and logged in (flow33035@example.com)
 shot flow_03_home_no_plan
 PASS no plan: connect opens the store
-FAIL store shows the order button
+PASS store shows the order button
 shot flow_04_store
-FAIL order plan: no widget with text "立即订购"
 FAIL checkout page
 shot flow_05_checkout
 FAIL submit order: no widget with text "提交订单"
@@ -207,6 +206,7 @@ catalog[zh_CN_light nodes sheet] enabled=true urls=[] panels=[https://api.exampl
 shot zh_CN_light__nodes_sheet
 shot zh_CN_light__unlock_sheet
 shot zh_CN_light__store
+shot zh_CN_light__store_selected
 shot zh_CN_light__checkout
 shot zh_CN_light__checkout_coupon
 shot zh_CN_light__pay_methods
@@ -237,7 +237,7 @@ shot zh_CN_light__discover
 shot zh_CN_light__settings
 shot zh_CN_light__language_picker
 shot zh_CN_light__support_sheet
-FAIL shot zh_CN_light__keepalive: Null check operator used on a null value  AT #0      _ViewportElement.debugVisitOnstageChildren.<anonymous closure> (package:flutter/src/widgets/viewport.dart:353:39) <- #3      _ViewportElement.debugVisitOnstageChildren (package:flutter/src/widgets/viewport.dart:355:10) <- #6      CachingIterable._fillNext (package:flutter/src/foundation/basic_types.dart:208:27) <- #7      _LazyListIterator.moveNext (package:flutter/src/foundation/basic_types.dart:238:21)
+shot zh_CN_light__keepalive  ISSUES: Trailing widget consumes the entire tile width (including ListTile.contentPadding). (during performLayout()) | RenderBox was not laid out: _RenderListTile#20a24 relayoutBoundary=up18 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#11721 relayoutBoundary=up17 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#32494 relayoutBoundary=up16 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: Rende
 shot zh_CN_light__vpn_explainer
 shot zh_CN_light__update
 shot zh_CN_light__update_force
@@ -253,6 +253,7 @@ catalog[zh_CN_dark nodes sheet] enabled=true urls=[] panels=[https://api.example
 shot zh_CN_dark__nodes_sheet
 shot zh_CN_dark__unlock_sheet
 shot zh_CN_dark__store
+shot zh_CN_dark__store_selected
 shot zh_CN_dark__checkout_coupon
 shot zh_CN_dark__pay_alipay_qr
 shot zh_CN_dark__pay_paid
@@ -262,7 +263,7 @@ shot zh_CN_dark__ticket_new
 shot zh_CN_dark__knowledge
 shot zh_CN_dark__discover
 shot zh_CN_dark__settings
-FAIL shot zh_CN_dark__keepalive: Null check operator used on a null value  AT #0      _ViewportElement.debugVisitOnstageChildren.<anonymous closure> (package:flutter/src/widgets/viewport.dart:353:39) <- #3      _ViewportElement.debugVisitOnstageChildren (package:flutter/src/widgets/viewport.dart:355:10) <- #6      CachingIterable._fillNext (package:flutter/src/foundation/basic_types.dart:208:27) <- #7      _LazyListIterator.moveNext (package:flutter/src/foundation/basic_types.dart:238:21)
+shot zh_CN_dark__keepalive  ISSUES: Trailing widget consumes the entire tile width (including ListTile.contentPadding). (during performLayout()) | RenderBox was not laid out: _RenderListTile#c34e1 relayoutBoundary=up18 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#262fa relayoutBoundary=up17 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#95b83 relayoutBoundary=up16 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: Render
 shot zh_CN_dark__update
 
 ## en light
@@ -276,6 +277,7 @@ catalog[en_light nodes sheet] enabled=true urls=[] panels=[https://api.example.c
 shot en_light__nodes_sheet
 shot en_light__unlock_sheet
 shot en_light__store
+shot en_light__store_selected
 shot en_light__checkout_coupon
 shot en_light__pay_alipay_qr
 shot en_light__pay_paid
@@ -285,7 +287,7 @@ shot en_light__ticket_new
 shot en_light__knowledge
 shot en_light__discover
 shot en_light__settings
-FAIL shot en_light__keepalive: Null check operator used on a null value  AT #0      _ViewportElement.debugVisitOnstageChildren.<anonymous closure> (package:flutter/src/widgets/viewport.dart:353:39) <- #3      _ViewportElement.debugVisitOnstageChildren (package:flutter/src/widgets/viewport.dart:355:10) <- #6      CachingIterable._fillNext (package:flutter/src/foundation/basic_types.dart:208:27) <- #7      _LazyListIterator.moveNext (package:flutter/src/foundation/basic_types.dart:238:21)
+shot en_light__keepalive  ISSUES: Trailing widget consumes the entire tile width (including ListTile.contentPadding). (during performLayout()) | RenderBox was not laid out: _RenderListTile#b180a relayoutBoundary=up18 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#99a8b relayoutBoundary=up17 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#4e44b relayoutBoundary=up16 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderSe
 shot en_light__update
 
 ## fa light
@@ -299,6 +301,7 @@ catalog[fa_light nodes sheet] enabled=true urls=[] panels=[https://api.example.c
 shot fa_light__nodes_sheet
 shot fa_light__unlock_sheet
 shot fa_light__store
+shot fa_light__store_selected
 shot fa_light__checkout_coupon
 shot fa_light__pay_alipay_qr
 shot fa_light__pay_paid
@@ -308,7 +311,7 @@ shot fa_light__ticket_new
 shot fa_light__knowledge
 shot fa_light__discover
 shot fa_light__settings
-FAIL shot fa_light__keepalive: Null check operator used on a null value  AT #0      _ViewportElement.debugVisitOnstageChildren.<anonymous closure> (package:flutter/src/widgets/viewport.dart:353:39) <- #3      _ViewportElement.debugVisitOnstageChildren (package:flutter/src/widgets/viewport.dart:355:10) <- #6      CachingIterable._fillNext (package:flutter/src/foundation/basic_types.dart:208:27) <- #7      _LazyListIterator.moveNext (package:flutter/src/foundation/basic_types.dart:238:21)
+shot fa_light__keepalive  ISSUES: Trailing widget consumes the entire tile width (including ListTile.contentPadding). (during performLayout()) | RenderBox was not laid out: _RenderListTile#adcab relayoutBoundary=up18 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#1f9d6 relayoutBoundary=up17 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#3bac7 relayoutBoundary=up16 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderSe
 shot fa_light__update
 
 ## ru light
@@ -322,6 +325,7 @@ catalog[ru_light nodes sheet] enabled=true urls=[] panels=[https://api.example.c
 shot ru_light__nodes_sheet
 shot ru_light__unlock_sheet
 shot ru_light__store
+shot ru_light__store_selected
 shot ru_light__checkout_coupon
 shot ru_light__pay_alipay_qr
 shot ru_light__pay_paid
@@ -331,6 +335,6 @@ shot ru_light__ticket_new
 shot ru_light__knowledge
 shot ru_light__discover
 shot ru_light__settings
-FAIL shot ru_light__keepalive: Null check operator used on a null value  AT #0      _ViewportElement.debugVisitOnstageChildren.<anonymous closure> (package:flutter/src/widgets/viewport.dart:353:39) <- #3      _ViewportElement.debugVisitOnstageChildren (package:flutter/src/widgets/viewport.dart:355:10) <- #6      CachingIterable._fillNext (package:flutter/src/foundation/basic_types.dart:208:27) <- #7      _LazyListIterator.moveNext (package:flutter/src/foundation/basic_types.dart:238:21)
+shot ru_light__keepalive  ISSUES: Trailing widget consumes the entire tile width (including ListTile.contentPadding). (during performLayout()) | RenderBox was not laid out: _RenderListTile#d3b99 relayoutBoundary=up18 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#f14d3 relayoutBoundary=up17 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#3da2d relayoutBoundary=up16 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderSe
 shot ru_light__update
 ```
