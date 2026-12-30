@@ -10,3 +10,4 @@
 2026-12-30T18:37:27Z 2ff320a check success run=52813361834
 2026-12-30T18:57:27Z 2ff320a android-arm64 success run=52813361834
 2026-12-30T19:04:42Z 2ff320a windows-amd64 cancelled run=52813361834
+2026-12-30T19:04:45Z 2ff320a macos-amd64 cancelled run=52813361834

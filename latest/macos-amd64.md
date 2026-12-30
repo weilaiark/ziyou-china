@@ -1,8 +1,8 @@
 # macos-amd64: cancelled
 
-- commit: 50b1c5664f1a8c67a23dcc31b18fe265d37b8728
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52805447402 (attempt 1)
-- time: 2026-12-30T18:09:37Z
+- commit: 2ff320a58081f547e0d510bec1685b153eb12d1f
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52813361834 (attempt 1)
+- time: 2026-12-30T19:04:43Z
 
 ## steps
 ```
@@ -40,11 +40,11 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## package (exit running,     3491 lines)
+## package (exit running,    11368 lines)
 
 ### error lines
 ```
-196:[  +74 ms] Podfile not found, skipping global platform macOS version migration.
+196:[  +51 ms] Podfile not found, skipping global platform macOS version migration.
 495:               CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR
 505:               CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR
 544:               CURRENT_ARCH = undefined_arch
@@ -71,7 +71,7 @@ Try `flutter pub outdated` for more information.
 1643:[        ]     export GCC_TREAT_WARNINGS_AS_ERRORS=NO
 1656:[        ]     export GCC_WARN_ABOUT_RETURN_TYPE=YES_ERROR
 1754:[        ]     export IBC_ERRORS=YES
-1769:[   +6 ms]     export IBSC_ERRORS=YES
+1769:[        ]     export IBSC_ERRORS=YES
 1952:[        ]     export LD_DEPENDENCY_INFO_FILE=/undefined_arch/FlClash_dependency_info.dat
 1966:[        ]     export LD_LTO_OBJECT_FILE=/undefined_arch/FlClash_lto.o
 1968:[        ]     export LD_MAP_FILE_PATH=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/FlClash-LinkMap-normal-undefined_arch.txt
@@ -87,7 +87,7 @@ Try `flutter pub outdated` for more information.
 2371:[        ]     export SWIFT_ADDRESS_SANITIZER_ALLOW_ERROR_RECOVERY=
 2448:[        ]     export SWIFT_TARGET_TRIPLE=undefined_arch-apple-macos12.0
 2450:[        ]     export SWIFT_TREAT_WARNINGS_AS_ERRORS=NO
-2474:[   +1 ms]     export SWIFT_WARNINGS_AS_ERRORS_GROUPS=
+2474:[        ]     export SWIFT_WARNINGS_AS_ERRORS_GROUPS=
 2481:[        ]     export SYMBOL_GRAPH_EXTRACTOR_OUTPUT_DIR=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/symbol-graph/swift/undefined_arch-apple-macos12.0
 2485:[        ]     export SYMBOL_GRAPH_EXTRACTOR_TARGET_TRIPLE=undefined_arch-apple-macos12.0
 2537:[        ]     export TAPI_EXTRACT_API_OUTPUT_DIR=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/symbol-graph/clang/undefined_arch-apple-macos12.0
@@ -97,194 +97,91 @@ Try `flutter pub outdated` for more information.
 2590:[        ]     export TREAT_MISSING_SCRIPT_PHASE_OUTPUTS_AS_ERRORS=NO
 2676:[        ]     export _UNSAFE_BUFFER_USAGE_DEFAULT_ENABLE_SAFE_BUFFERS_YES=YES_ERROR
 2722:[        ]     export arch=undefined_arch
-3033:[        ]     export CLANG_WARN_DIRECT_OBJC_ISA_USAGE\=YES_ERROR
-3043:[        ]     export CLANG_WARN_OBJC_ROOT_CLASS\=YES_ERROR
-3078:[        ]     export CURRENT_ARCH\=undefined_arch
-3177:[        ]     export GCC_TREAT_WARNINGS_AS_ERRORS\=NO
-3181:[        ]     export GCC_WARN_ABOUT_RETURN_TYPE\=YES_ERROR
-3240:[        ]     export LD_DEPENDENCY_INFO_FILE\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/undefined_arch/Flutter\ Assemble_dependency_info.dat
-3243:[        ]     export LD_MAP_FILE_PATH\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Flutter\ Assemble-LinkMap-normal-undefined_arch.txt
-3301:[        ]     export PER_ARCH_MODULE_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/undefined_arch
-3302:[        ]     export PER_ARCH_OBJECT_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/undefined_arch
-3322:[        ]     export PROCESSED_INFOPLIST_PATH\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/undefined_arch/Processed-Info.plist
-3385:[        ]     export STRINGSDATA_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/undefined_arch
-3449:[        ]     export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
-3450:[        ]     export TREAT_MISSING_SCRIPT_PHASE_OUTPUTS_AS_ERRORS\=NO
-3461:[        ]     export VALIDATE_DEVELOPMENT_ASSET_PATHS\=YES_ERROR
-3489:[        ]     export arch\=undefined_arch
+3530:[        ]     export CLANG_WARN_DIRECT_OBJC_ISA_USAGE\=YES_ERROR
+3540:[        ]     export CLANG_WARN_OBJC_ROOT_CLASS\=YES_ERROR
+3575:[        ]     export CURRENT_ARCH\=undefined_arch
+3674:[        ]     export GCC_TREAT_WARNINGS_AS_ERRORS\=NO
+3678:[        ]     export GCC_WARN_ABOUT_RETURN_TYPE\=YES_ERROR
+3737:[        ]     export LD_DEPENDENCY_INFO_FILE\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/undefined_arch/Flutter\ Assemble_dependency_info.dat
+3740:[        ]     export LD_MAP_FILE_PATH\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Flutter\ Assemble-LinkMap-normal-undefined_arch.txt
+3798:[        ]     export PER_ARCH_MODULE_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/undefined_arch
+3799:[        ]     export PER_ARCH_OBJECT_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/undefined_arch
+3819:[        ]     export PROCESSED_INFOPLIST_PATH\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/undefined_arch/Processed-Info.plist
+3882:[        ]     export STRINGSDATA_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/undefined_arch
+3946:[        ]     export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
+3947:[        ]     export TREAT_MISSING_SCRIPT_PHASE_OUTPUTS_AS_ERRORS\=NO
+3958:[        ]     export VALIDATE_DEVELOPMENT_ASSET_PATHS\=YES_ERROR
+3986:[        ]     export arch\=undefined_arch
+4114:[        ] [  +47 ms] /Users/runner/hostedtoolcache/flutter/stable-3.50.3-arm64/flutter/bin/cache/dart-sdk/bin/dartaotruntime /Users/runner/hostedtoolcache/flutter/stable-3.50.3-arm64/flutter/bin/cache/dart-sdk/bin/snapshots/frontend_server_aot.dart.snapshot --sdk-root /Users/runner/hostedtoolcache/flutter/stable-3.50.3-arm64/flutter/bin/cache/artifacts/engine/common/flutter_patched_sdk_product/ --target=flutter --no-print-incremental-dependencies -DAPP_ENV=stable -DFLUTTER_BUILD_NAME=0.9.7
+4480:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/crates/common/src/error.rs",
+4525:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/crates/config/src/error.rs",
+4652:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/crates/download/src/error.rs",
+4699:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/crates/engine/src/error.rs",
+4744:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/crates/group/src/error.rs",
+4962:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/crates/proto/src/error.rs",
+5216:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/crates/rules/src/error.rs",
+5249:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/crates/tls/src/error.rs",
+5313:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/crates/transport/src/h3io/errors.rs",
+5453:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/crates/tunnel/src/sniff/error.rs",
+5493:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/boring/src/error.rs",
+5517:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/boring/src/ssl/error.rs",
+5542:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/gotatun/src/noise/errors.rs",
+5574:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/h2/src/codec/error.rs",
+5578:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/h2/src/error.rs",
+5605:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/h2/src/proto/error.rs",
+5634:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/h3/src/error/codes.rs",
+5635:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/h3/src/error/connection_error_creators.rs",
+5636:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/h3/src/error/error.rs",
+5637:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/h3/src/error/internal_error.rs",
+5638:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/h3/src/error/mod.rs",
+5655:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/h3/src/qpack/parse_error.rs",
+5755:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/quinn-proto/src/transport_error.rs",
+5811:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/rustls/src/error.rs",
+5877:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/shadowsocks/src/manager/error.rs",
+6075:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/tailscale/control/controlclient/errors.go",
+6195:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/tailscale/feature/acme/errors.go",
+7341:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/tailscale/util/syspolicy/setting/errors.go",
+7689:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/tokio/src/runtime/task/error.rs",
+7719:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/tokio/src/sync/mpsc/error.rs",
+7750:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/tokio/src/time/error.rs",
+7761:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/tokio/src/util/error.rs",
+7830:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/plugins/setup/setup_hooks/lib/src/error.dart",
+8056:[        ]                  "/Users/runner/work/ziyou-china/ziyou-china/concord/vendor/h3/src/error/",
+9853:[        ]     /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/ibtool --errors --warnings --notices --module FlClash --output-partial-info-plist /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/Base.lproj/MainMenu-PartialInfo.plist --auto-activate-custom-fonts --target-device mac --minimum-deployment-target 12.0 --output-format human-readable-text --compile /Users/runner/work/ziyou-china/ziyou-china/build/macos/Buil
+10055:[        ]     export CLANG_WARN_DIRECT_OBJC_ISA_USAGE\=YES_ERROR
+10065:[        ]     export CLANG_WARN_OBJC_ROOT_CLASS\=YES_ERROR
+10104:[        ]     export CURRENT_ARCH\=undefined_arch
+10222:[        ]     export GCC_TREAT_WARNINGS_AS_ERRORS\=NO
+10226:[        ]     export GCC_WARN_ABOUT_RETURN_TYPE\=YES_ERROR
+10293:[        ]     export LD_DEPENDENCY_INFO_FILE\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/Objects-normal/undefined_arch/FlClash_dependency_info.dat
+10296:[        ]     export LD_MAP_FILE_PATH\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/FlClash-LinkMap-normal-undefined_arch.txt
+10367:[        ]     export PER_ARCH_MODULE_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/Objects-normal/undefined_arch
+10368:[        ]     export PER_ARCH_OBJECT_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/Objects-normal/undefined_arch
+10391:[        ]     export PROCESSED_INFOPLIST_PATH\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/Objects-normal/undefined_arch/Processed-Info.plist
+10467:[        ]     export STRINGSDATA_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/Objects-normal/undefined_arch
+10537:[        ]     export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
+10538:[        ]     export TREAT_MISSING_SCRIPT_PHASE_OUTPUTS_AS_ERRORS\=NO
+10552:[        ]     export VALIDATE_DEVELOPMENT_ASSET_PATHS\=YES_ERROR
+10594:[        ]     export arch\=undefined_arch
+10677:[        ]     export CLANG_WARN_DIRECT_OBJC_ISA_USAGE\=YES_ERROR
+10687:[        ]     export CLANG_WARN_OBJC_ROOT_CLASS\=YES_ERROR
+10726:[        ]     export CURRENT_ARCH\=undefined_arch
+10844:[        ]     export GCC_TREAT_WARNINGS_AS_ERRORS\=NO
+10848:[        ]     export GCC_WARN_ABOUT_RETURN_TYPE\=YES_ERROR
+10915:[        ]     export LD_DEPENDENCY_INFO_FILE\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/Objects-normal/undefined_arch/FlClash_dependency_info.dat
+10918:[        ]     export LD_MAP_FILE_PATH\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/FlClash-LinkMap-normal-undefined_arch.txt
+10989:[        ]     export PER_ARCH_MODULE_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/Objects-normal/undefined_arch
+10990:[        ]     export PER_ARCH_OBJECT_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/Objects-normal/undefined_arch
+11013:[        ]     export PROCESSED_INFOPLIST_PATH\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/Objects-normal/undefined_arch/Processed-Info.plist
+11091:[        ]     export STRINGSDATA_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/Objects-normal/undefined_arch
+11161:[        ]     export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
+11162:[        ]     export TREAT_MISSING_SCRIPT_PHASE_OUTPUTS_AS_ERRORS\=NO
+11176:[        ]     export VALIDATE_DEVELOPMENT_ASSET_PATHS\=YES_ERROR
+11218:[        ]     export arch\=undefined_arch
 ```
 
 ### last 250 lines
 ```
-[        ]     export LD_GENERATE_MAP_FILE\=NO
-[        ]     export LD_MAP_FILE_PATH\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Flutter\ Assemble-LinkMap-normal-undefined_arch.txt
-[        ]     export LD_NO_PIE\=NO
-[        ]     export LD_QUOTE_LINKER_ARGUMENTS_FOR_COMPILER_DRIVER\=YES
-[        ]     export LD_SHARED_CACHE_ELIGIBLE\=Automatic
-[        ]     export LD_WARN_DUPLICATE_LIBRARIES\=NO
-[        ]     export LD_WARN_UNUSED_DYLIBS\=NO
-[        ]     export LEGACY_DEVELOPER_DIR\=/Applications/Xcode_26.3.app/Contents/PlugIns/Xcode3Core.ideplugin/Contents/SharedSupport/Developer
-[        ]     export LEX\=lex
-[        ]     export LIBRARY_DEXT_INSTALL_PATH\=/Library/DriverExtensions
-[        ]     export LIBRARY_FLAG_NOSPACE\=YES
-[        ]     export LIBRARY_KEXT_INSTALL_PATH\=/Library/Extensions
-[        ]     export LINKER_DISPLAYS_MANGLED_NAMES\=NO
-[        ]     export LINK_FILE_LIST_normal_x86_64\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/x86_64/Flutter\ Assemble.LinkFileList
-[        ]     export LINK_OBJC_RUNTIME\=YES
-[        ]     export LINK_WITH_STANDARD_LIBRARIES\=YES
-[        ]     export LLVM_TARGET_TRIPLE_OS_VERSION\=macos12.0
-[        ]     export LLVM_TARGET_TRIPLE_OS_VERSION_NO\=macos12.0
-[        ]     export LLVM_TARGET_TRIPLE_OS_VERSION_YES\=macos26.2
-[        ]     export LLVM_TARGET_TRIPLE_VENDOR\=apple
-[        ]     export LM_AUX_CONST_METADATA_LIST_PATH_normal_x86_64\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/x86_64/Flutter\ Assemble.SwiftConstValuesFileList
-[        ]     export LOCALIZATION_EXPORT_SUPPORTED\=YES
-[        ]     export LOCALIZATION_PREFERS_STRING_CATALOGS\=NO
-[        ]     export LOCALIZED_STRING_MACRO_NAMES\=NSLocalizedString\ CFCopyLocalizedString
-[        ]     export LOCALIZED_STRING_SWIFTUI_SUPPORT\=YES
-[        ]     export LOCAL_ADMIN_APPS_DIR\=/Applications/Utilities
-[        ]     export LOCAL_APPS_DIR\=/Applications
-[        ]     export LOCAL_DEVELOPER_DIR\=/Library/Developer
-[        ]     export LOCAL_LIBRARY_DIR\=/Library
-[        ]     export LOCROOT\=/Users/runner/work/ziyou-china/ziyou-china/macos
-[        ]     export LOCSYMROOT\=/Users/runner/work/ziyou-china/ziyou-china/macos
-[        ]     export MACOSX_DEPLOYMENT_TARGET\=12.0
-[        ]     export MAC_OS_X_PRODUCT_BUILD_VERSION\=25G342
-[        ]     export MAC_OS_X_VERSION_ACTUAL\=260703
-[        ]     export MAC_OS_X_VERSION_MAJOR\=260000
-[        ]     export MAC_OS_X_VERSION_MINOR\=260700
-[        ]     export MAKE_MERGEABLE\=NO
-[        ]     export MERGEABLE_LIBRARY\=NO
-[        ]     export MERGED_BINARY_TYPE\=none
-[        ]     export MERGE_LINKED_LIBRARIES\=NO
-[        ]     export METAL_LIBRARY_FILE_BASE\=default
-[        ]     export METAL_LIBRARY_OUTPUT_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/
-[        ]     export MODULE_CACHE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/ModuleCache.noindex
-[        ]     export MTL_ENABLE_DEBUG_INFO\=NO
-[        ]     export NATIVE_ARCH\=arm64
-[        ]     export NATIVE_ARCH_32_BIT\=arm
-[        ]     export NATIVE_ARCH_64_BIT\=arm64
-[        ]     export NATIVE_ARCH_ACTUAL\=arm64
-[        ]     export NO_COMMON\=YES
-[        ]     export OBJECT_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects
-[        ]     export OBJECT_FILE_DIR_normal\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal
-[        ]     export OBJROOT\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex
-[        ]     export ONLY_ACTIVE_ARCH\=NO
-[        ]     export OS\=MACOS
-[        ]     export OSAC\=/usr/bin/osacompile
-[        ]     export PACKAGE_CONFIG\=/Users/runner/work/ziyou-china/ziyou-china/.dart_tool/package_config.json
-[        ]     export PASCAL_STRINGS\=YES
-[        ]     export PATH\=/Applications/Xcode_26.3.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/SWBUniversalPlatformPlugin.bundle/Contents/Frameworks/SWBUniversalPlatform.framework/Resources:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.yQPVbs/Metal.xctoolchain/usr/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.yQPVbs/Metal.xctoolchain/
-[        ]     export PATH_PREFIXES_EXCLUDED_FROM_HEADER_DEPENDENCIES\=/usr/include\ /usr/local/include\ /System/Library/Frameworks\ /System/Library/PrivateFrameworks\ /Applications/Xcode_26.3.app/Contents/Developer/Headers\ /Applications/Xcode_26.3.app/Contents/Developer/SDKs\ /Applications/Xcode_26.3.app/Contents/Developer/Platforms
-[        ]     export PER_ARCH_MODULE_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/undefined_arch
-[        ]     export PER_ARCH_OBJECT_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/undefined_arch
-[        ]     export PER_VARIANT_OBJECT_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal
-[        ]     export PKGINFO_FILE_PATH\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/PkgInfo
-[        ]     export PLATFORM_DEVELOPER_APPLICATIONS_DIR\=/Applications/Xcode_26.3.app/Contents/Developer/Applications
-[        ]     export PLATFORM_DEVELOPER_BIN_DIR\=/Applications/Xcode_26.3.app/Contents/Developer/usr/bin
-[        ]     export PLATFORM_DEVELOPER_LIBRARY_DIR\=/Applications/Xcode_26.3.app/Contents/Developer/Library
-[        ]     export PLATFORM_DEVELOPER_SDK_DIR\=/Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs
-[        ]     export PLATFORM_DEVELOPER_TOOLS_DIR\=/Applications/Xcode_26.3.app/Contents/Developer/Tools
-[        ]     export PLATFORM_DEVELOPER_USR_DIR\=/Applications/Xcode_26.3.app/Contents/Developer/usr
-[        ]     export PLATFORM_DIR\=/Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform
-[        ]     export PLATFORM_DISPLAY_NAME\=macOS
-[        ]     export PLATFORM_FAMILY_NAME\=macOS
-[        ]     export PLATFORM_NAME\=macosx
-[        ]     export PLATFORM_PREFERRED_ARCH\=x86_64
-[        ]     export PLATFORM_PRODUCT_BUILD_VERSION\=25C58
-[        ]     export PLATFORM_REQUIRES_SWIFT_AUTOLINK_EXTRACT\=NO
-[        ]     export PLATFORM_REQUIRES_SWIFT_MODULEWRAP\=NO
-[        ]     export PLIST_FILE_OUTPUT_FORMAT\=same-as-input
-[        ]     export PRECOMPS_INCLUDE_HEADERS_FROM_BUILT_PRODUCTS_DIR\=YES
-[        ]     export PRECOMP_DESTINATION_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/PrefixHeaders
-[        ]     export PROCESSED_INFOPLIST_PATH\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/undefined_arch/Processed-Info.plist
-[        ]     export PRODUCT_MODULE_NAME\=Flutter_Assemble
-[        ]     export PRODUCT_NAME\=Flutter\ Assemble
-[        ]     export PRODUCT_SETTINGS_PATH\=
-[        ]     export PROFILING_CODE\=NO
-[        ]     export PROJECT\=Runner
-[        ]     export PROJECT_DERIVED_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/DerivedSources
-[        ]     export PROJECT_DIR\=/Users/runner/work/ziyou-china/ziyou-china/macos
-[        ]     export PROJECT_FILE_PATH\=/Users/runner/work/ziyou-china/ziyou-china/macos/Runner.xcodeproj
-[        ]     export PROJECT_GUID\=18c1723432283e0cc55f10a6dcfd9e02
-[        ]     export PROJECT_NAME\=Runner
-[        ]     export PROJECT_TEMP_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build
-[        ]     export PROJECT_TEMP_ROOT\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex
-[        ]     export RECOMMENDED_MACOSX_DEPLOYMENT_TARGET\=11.0
-[        ]     export RECURSIVE_SEARCH_PATHS_FOLLOW_SYMLINKS\=YES
-[        ]     export REMOVE_CVS_FROM_RESOURCES\=YES
-[        ]     export REMOVE_GIT_FROM_RESOURCES\=YES
-[        ]     export REMOVE_HEADERS_FROM_EMBEDDED_BUNDLES\=YES
-[        ]     export REMOVE_HG_FROM_RESOURCES\=YES
-[        ]     export REMOVE_STATIC_EXECUTABLES_FROM_EMBEDDED_BUNDLES\=YES
-[        ]     export REMOVE_SVN_FROM_RESOURCES\=YES
-[        ]     export RESCHEDULE_INDEPENDENT_HEADERS_PHASES\=YES
-[        ]     export REZ_COLLECTOR_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/ResourceManagerResources
-[        ]     export REZ_OBJECTS_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/ResourceManagerResources/Objects
-[        ]     export RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES\=NO
-[        ]     export RUNTIME_EXCEPTION_ALLOW_JIT\=NO
-[        ]     export RUNTIME_EXCEPTION_ALLOW_UNSIGNED_EXECUTABLE_MEMORY\=NO
-[        ]     export RUNTIME_EXCEPTION_DEBUGGING_TOOL\=NO
-[        ]     export RUNTIME_EXCEPTION_DISABLE_EXECUTABLE_PAGE_PROTECTION\=NO
-[        ]     export RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION\=NO
-[        ]     export SCAN_ALL_SOURCE_FILES_FOR_INCLUDES\=NO
-[        ]     export SCRIPT_INPUT_FILE_0\=/Users/runner/work/ziyou-china/ziyou-china/macos/Flutter/ephemeral/tripwire
-[        ]     export SCRIPT_INPUT_FILE_COUNT\=1
-[        ]     export SCRIPT_INPUT_FILE_LIST_0\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/InputFileList-33CC111E2044C6BF0003C045-FlutterInputs-af891e6c33d1e57aa759a240e92115ba-resolved.xcfilelist
-[        ]     export SCRIPT_INPUT_FILE_LIST_COUNT\=1
-[        ]     export SCRIPT_OUTPUT_FILE_COUNT\=0
-[        ]     export SCRIPT_OUTPUT_FILE_LIST_0\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/OutputFileList-33CC111E2044C6BF0003C045-FlutterOutputs-15b53fe01b6f3f233d06b75938fa5406-resolved.xcfilelist
-[        ]     export SCRIPT_OUTPUT_FILE_LIST_COUNT\=1
-[        ]     export SDKROOT\=/Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk
-[        ]     export SDK_DIR\=/Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk
-[        ]     export SDK_DIR_macosx\=/Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk
-[        ]     export SDK_DIR_macosx26_2\=/Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk
-[        ]     export SDK_NAME\=macosx26.2
-[        ]     export SDK_NAMES\=macosx26.2
-[        ]     export SDK_PRODUCT_BUILD_VERSION\=25C58
-[        ]     export SDK_STAT_CACHE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos
-[        ]     export SDK_STAT_CACHE_ENABLE\=YES
-[        ]     export SDK_STAT_CACHE_PATH\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/SDKStatCaches.noindex/macosx26.2-25C58-dc75598d0054f22ec865fa860f139d723a7ae8a47380b252078bfe6190e59ef2.sdkstatcache
-[        ]     export SDK_VERSION\=26.2
-[   +3 ms]     export SDK_VERSION_ACTUAL\=260200
-[        ]     export SDK_VERSION_MAJOR\=260000
-[        ]     export SDK_VERSION_MINOR\=260200
-[        ]     export SED\=/usr/bin/sed
-[        ]     export SEPARATE_STRIP\=NO
-[        ]     export SEPARATE_SYMBOL_EDIT\=NO
-[        ]     export SET_DIR_MODE_OWNER_GROUP\=YES
-[        ]     export SET_FILE_MODE_OWNER_GROUP\=NO
-[        ]     export SHALLOW_BUNDLE\=NO
-[        ]     export SHARED_DERIVED_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/DerivedSources
-[        ]     export SHARED_PRECOMPS_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/PrecompiledHeaders
-[        ]     export SKIP_INSTALL\=YES
-[        ]     export SOURCE_ROOT\=/Users/runner/work/ziyou-china/ziyou-china/macos
-[        ]     export SRCROOT\=/Users/runner/work/ziyou-china/ziyou-china/macos
-[        ]     export STRINGSDATA_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/undefined_arch
-[        ]     export STRINGSDATA_ROOT\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build
-[        ]     export STRINGS_FILE_INFOPLIST_RENAME\=YES
-[        ]     export STRINGS_FILE_OUTPUT_ENCODING\=UTF-16
-[        ]     export STRING_CATALOG_GENERATE_SYMBOLS\=NO
-[        ]     export STRIP_BITCODE_FROM_COPIED_FILES\=NO
-[        ]     export STRIP_INSTALLED_PRODUCT\=YES
-[        ]     export STRIP_PNG_TEXT\=NO
-[        ]     export STRIP_STYLE\=all
-[        ]     export STRIP_SWIFT_SYMBOLS\=YES
-[        ]     export SUPPORTED_PLATFORMS\=macosx
-[        ]     export SUPPORTS_TEXT_BASED_API\=NO
-[        ]     export SUPPRESS_WARNINGS\=NO
-[        ]     export SWIFT_COMPILATION_MODE\=wholemodule
-[        ]     export SWIFT_EMIT_CONST_VALUE_PROTOCOLS\=AppIntent\ EntityQuery\ AppEntity\ TransientEntity\ AppEnum\ AppShortcutProviding\ AppShortcutsProvider\ AnyResolverProviding\ AppIntentsPackage\ DynamicOptionsProvider\ _IntentValueRepresentable\ _AssistantIntentsProvider\ _GenerativeFunctionExtractable\ IntentValueQuery\ Resolver\ AppExtension\ ExtensionPointDefining
-[        ]     export SWIFT_EMIT_LOC_STRINGS\=NO
-[        ]     export SWIFT_ENABLE_EXPLICIT_MODULES\=YES
-[        ]     export SWIFT_OPTIMIZATION_LEVEL\=-O
-[        ]     export SWIFT_PLATFORM_TARGET_PREFIX\=macos
-[        ]     export SWIFT_RESPONSE_FILE_PATH_normal_x86_64\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build/Objects-normal/x86_64/Flutter\ Assemble.SwiftFileList
-[        ]     export SYMROOT\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products
-[        ]     export SYSTEM_ADMIN_APPS_DIR\=/Applications/Utilities
-[        ]     export SYSTEM_APPS_DIR\=/Applications
-[        ]     export SYSTEM_CORE_SERVICES_DIR\=/System/Library/CoreServices
-[        ]     export SYSTEM_DEMOS_DIR\=/Applications/Extras
-[        ]     export SYSTEM_DEVELOPER_APPS_DIR\=/Applications/Xcode_26.3.app/Contents/Developer/Applications
 [        ]     export SYSTEM_DEVELOPER_BIN_DIR\=/Applications/Xcode_26.3.app/Contents/Developer/usr/bin
 [        ]     export SYSTEM_DEVELOPER_DEMOS_DIR\=/Applications/Xcode_26.3.app/Contents/Developer/Applications/Utilities/Built\ Examples
 [        ]     export SYSTEM_DEVELOPER_DIR\=/Applications/Xcode_26.3.app/Contents/Developer
@@ -300,6 +197,9 @@ Try `flutter pub outdated` for more information.
 [        ]     export SYSTEM_DEVELOPER_UTILITIES_DIR\=/Applications/Xcode_26.3.app/Contents/Developer/Applications/Utilities
 [        ]     export SYSTEM_DEXT_INSTALL_PATH\=/System/Library/DriverExtensions
 [        ]     export SYSTEM_DOCUMENTATION_DIR\=/Library/Documentation
+[        ]     export SYSTEM_EXTENSIONS_FOLDER_PATH\=FlClash.app/Contents/Library/SystemExtensions
+[        ]     export SYSTEM_EXTENSIONS_FOLDER_PATH_SHALLOW_BUNDLE_NO\=FlClash.app/Contents/Library/SystemExtensions
+[        ]     export SYSTEM_EXTENSIONS_FOLDER_PATH_SHALLOW_BUNDLE_YES\=FlClash.app/Contents/SystemExtensions
 [        ]     export SYSTEM_KEXT_INSTALL_PATH\=/System/Library/Extensions
 [        ]     export SYSTEM_LIBRARY_DIR\=/System/Library
 [        ]     export TAPI_DEMANGLE\=YES
@@ -308,19 +208,19 @@ Try `flutter pub outdated` for more information.
 [        ]     export TAPI_LANGUAGE_STANDARD\=compiler-default
 [        ]     export TAPI_USE_SRCROOT\=YES
 [        ]     export TAPI_VERIFY_MODE\=Pedantic
-[        ]     export TARGETNAME\=Flutter\ Assemble
+[        ]     export TARGETNAME\=Runner
 [        ]     export TARGET_BUILD_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release
-[        ]     export TARGET_NAME\=Flutter\ Assemble
-[        ]     export TARGET_TEMP_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build
-[        ]     export TEMP_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build
-[        ]     export TEMP_FILES_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build
-[   +1 ms]     export TEMP_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\ Assemble.build
+[        ]     export TARGET_NAME\=Runner
+[        ]     export TARGET_TEMP_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build
+[        ]     export TEMP_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build
+[        ]     export TEMP_FILES_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build
+[        ]     export TEMP_FILE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build
 [        ]     export TEMP_ROOT\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex
 [        ]     export TEMP_SANDBOX_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/TemporaryTaskSandboxes
 [        ]     export TEST_FRAMEWORK_SEARCH_PATHS\=\ /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks
 [        ]     export TEST_LIBRARY_SEARCH_PATHS\=\ /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib
 [        ]     export TOOLCHAINS\=com.apple.dt.toolchain.Metal.32023.864\ com.apple.dt.toolchain.XcodeDefault
-[        ]     export TOOLCHAIN_DIR\=/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.yQPVbs/Metal.xctoolchain
+[        ]     export TOOLCHAIN_DIR\=/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.Ykvw9C/Metal.xctoolchain
 [        ]     export TOOLCHAIN_VERSION\=32023.864
 [        ]     export TRACK_WIDGET_CREATION\=true
 [        ]     export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
@@ -328,6 +228,9 @@ Try `flutter pub outdated` for more information.
 [        ]     export TREE_SHAKE_ICONS\=true
 [        ]     export UID\=501
 [        ]     export UNINSTALLED_PRODUCTS_DIR\=/Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/UninstalledProducts
+[        ]     export UNLOCALIZED_RESOURCES_FOLDER_PATH\=FlClash.app/Contents/Resources
+[        ]     export UNLOCALIZED_RESOURCES_FOLDER_PATH_SHALLOW_BUNDLE_NO\=FlClash.app/Contents/Resources
+[        ]     export UNLOCALIZED_RESOURCES_FOLDER_PATH_SHALLOW_BUNDLE_YES\=FlClash.app/Contents
 [        ]     export UNSTRIPPED_PRODUCT\=NO
 [        ]     export USER\=runner
 [        ]     export USER_APPS_DIR\=/Users/runner/Applications
@@ -340,18 +243,22 @@ Try `flutter pub outdated` for more information.
 [        ]     export VALID_ARCHS\=arm64\ arm64e\ i386\ x86_64
 [        ]     export VERBOSE_PBXCP\=NO
 [        ]     export VERBOSE_SCRIPT_LOGGING\=YES
+[        ]     export VERSIONPLIST_PATH\=FlClash.app/Contents/version.plist
 [        ]     export VERSION_INFO_BUILDER\=runner
-[        ]     export VERSION_INFO_FILE\=Flutter\ Assemble_vers.c
-[        ]     export VERSION_INFO_STRING\=\"@\(\#\)PROGRAM:Flutter\ Assemble\ \ PROJECT:Runner-\"
+[        ]     export VERSION_INFO_FILE\=FlClash_vers.c
+[        ]     export VERSION_INFO_STRING\=\"@\(\#\)PROGRAM:FlClash\ \ PROJECT:Runner-\"
 [        ]     export WARNING_CFLAGS\=-Wall\ -Wconditional-uninitialized\ -Wnullable-to-nonnull-conversion\ -Wmissing-method-return-type\ -Woverlength-strings
 [        ]     export WORKSPACE_DIR\=/Users/runner/work/ziyou-china/ziyou-china/macos
+[        ]     export WRAPPER_EXTENSION\=app
+[        ]     export WRAPPER_NAME\=FlClash.app
+[        ]     export WRAPPER_SUFFIX\=.app
 [        ]     export WRAP_ASSET_PACKS_IN_SEPARATE_DIRECTORIES\=NO
 [        ]     export XCODE_APP_SUPPORT_DIR\=/Applications/Xcode_26.3.app/Contents/Developer/Library/Xcode
 [        ]     export XCODE_PRODUCT_BUILD_VERSION\=17C529
 [        ]     export XCODE_VERSION_ACTUAL\=2630
 [        ]     export XCODE_VERSION_MAJOR\=2600
 [        ]     export XCODE_VERSION_MINOR\=2630
-[        ]     export XPCSERVICES_FOLDER_PATH\=/XPCServices
+[        ]     export XPCSERVICES_FOLDER_PATH\=FlClash.app/Contents/XPCServices
 [        ]     export YACC\=yacc
 [        ]     export _BOOL_\=NO
 [        ]     export _BOOL_NO\=NO
@@ -362,15 +269,175 @@ Try `flutter pub outdated` for more information.
 [        ]     export _IS_EMPTY_\=YES
 [        ]     export _LD_MULTIARCH\=YES
 [        ]     export _MACOSX_DEPLOYMENT_TARGET_IS_EMPTY\=NO
+[        ]     export _WRAPPER_CONTENTS_DIR\=/Contents
+[        ]     export _WRAPPER_CONTENTS_DIR_SHALLOW_BUNDLE_NO\=/Contents
+[        ]     export _WRAPPER_PARENT_PATH\=/..
+[        ]     export _WRAPPER_PARENT_PATH_SHALLOW_BUNDLE_NO\=/..
+[        ]     export _WRAPPER_RESOURCES_DIR\=/Resources
+[        ]     export _WRAPPER_RESOURCES_DIR_SHALLOW_BUNDLE_NO\=/Resources
 [        ]     export __DIAGNOSE_DEPRECATED_ARCHS\=YES
+[        ]     export __IS_NOT_MACOS\=NO
+[        ]     export __IS_NOT_MACOS_macosx\=NO
+[        ]     export __IS_NOT_SIMULATOR\=YES
+[        ]     export __IS_NOT_SIMULATOR_simulator\=NO
 [        ]     export arch\=undefined_arch
 [        ]     export variant\=normal
-[        ]     /bin/sh -c /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Flutter\\\ Assemble.build/Script-33CC111E2044C6BF0003C045.sh
-```
+[        ]     /bin/sh -c /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/Script-F51BB7CC2EF0268000E05D67.sh
+[  +96 ms] Copy /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app/Contents/MacOS/libconcord_tsnet.dylib /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/libconcord_tsnet.dylib (in target 'Runner' from project 'Runner')
+[        ]     cd /Users/runner/work/ziyou-china/ziyou-china/macos
+[        ]     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -remove-static-executable /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/libconcord_tsnet.dylib /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app/Contents/MacOS
+[  +14 ms] Copy /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app/Contents/MacOS/FlClashCore /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClashCore (in target 'Runner' from project 'Runner')
+[        ]     cd /Users/runner/work/ziyou-china/ziyou-china/macos
+[        ]     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -remove-static-executable /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClashCore /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app/Contents/MacOS
+[   +9 ms] CodeSign /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app/Contents/MacOS/FlClashCore (in target 'Runner' from project 'Runner')
+[        ]     cd /Users/runner/work/ziyou-china/ziyou-china/macos
+[        ]     Signing Identity:     "Sign to Run Locally"
+[        ]     /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app/Contents/MacOS/FlClashCore
+[  +71 ms] CopySwiftLibs /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app (in target 'Runner' from project 'Runner')
+[        ]     cd /Users/runner/work/ziyou-china/ziyou-china/macos
+[        ]     builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app/Contents/MacOS/FlClash --scan-folder /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app/Contents/Frameworks --scan-folder /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app/Contents/PlugIns --scan-folder /Users/runner/work/ziyou-china/ziyou-china/bu
+[  +84 ms] ExtractAppIntentsMetadata (in target 'Runner' from project 'Runner')
+[        ]     cd /Users/runner/work/ziyou-china/ziyou-china/macos
+[        ]     /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.Ykvw9C/Metal.xctoolchain --module-name FlClash --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk --xcode-version 17C529 --platform-family macOS --deployment-target 12.0 --bundle-identifier com
+[        ] 2026-12-30 19:04:23.881 appintentsmetadataprocessor[53656:166232] Starting appintentsmetadataprocessor export
+[        ] 2026-12-30 19:04:23.884 appintentsmetadataprocessor[53656:166232] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+[   +1 ms] CodeSign /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app (in target 'Runner' from project 'Runner')
+[        ]     cd /Users/runner/work/ziyou-china/ziyou-china/macos
+[        ]     Signing Identity:     "Sign to Run Locally"
+[        ]     /usr/bin/codesign --force --sign - --entitlements /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Intermediates.noindex/Runner.build/Release/Runner.build/FlClash.app.xcent --timestamp\=none --generate-entitlement-der /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app
+[  +42 ms] RegisterExecutionPolicyException /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app (in target 'Runner' from project 'Runner')
+[        ]     cd /Users/runner/work/ziyou-china/ziyou-china/macos
+[        ]     builtin-RegisterExecutionPolicyException /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app
+[  +11 ms] Validate /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app (in target 'Runner' from project 'Runner')
+[        ]     cd /Users/runner/work/ziyou-china/ziyou-china/macos
+[        ]     builtin-validationUtility /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+[   +7 ms] Touch /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app (in target 'Runner' from project 'Runner')
+[        ]     cd /Users/runner/work/ziyou-china/ziyou-china/macos
+[        ]     /usr/bin/touch -c /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app
+[   +3 ms] RegisterWithLaunchServices /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app (in target 'Runner' from project 'Runner')
+[        ]     cd /Users/runner/work/ziyou-china/ziyou-china/macos
+[        ]     /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app
+[ +259 ms] warning: Run script build phase 'Run Script' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'Flutter Assemble' from project 'Runner')
+[        ] note: Run script build phase 'Run Script' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Runner' from project 'Runner')
+[        ] note: Run script build phase 'Stage Core' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Runner' from project 'Runner')
+[   +3 ms] ** BUILD SUCCEEDED **
+[ +179 ms] Building macOS application... (completed in 1137.1s)
+[  +23 ms] ✓ Built build/macos/Build/Products/Release/FlClash.app (114.5MB)
+[   +2 ms] executing: /usr/bin/plutil -convert xml1 -o - /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app/Contents/Info.plist
+[   +9 ms] Exit code 0 from: /usr/bin/plutil -convert xml1 -o - /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app/Contents/Info.plist
+[        ] <?xml version="1.0" encoding="UTF-8"?>
+           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+           <plist version="1.0">
+           <dict>
+           	<key>BuildMachineOSBuild</key>
+           	<string>25G342</string>
+           	<key>CFBundleDevelopmentRegion</key>
+           	<string>en</string>
+           	<key>CFBundleDisplayName</key>
+           	<string>FlClash</string>
+           	<key>CFBundleExecutable</key>
+           	<string>FlClash</string>
+           	<key>CFBundleIconFile</key>
+           	<string>AppIcon</string>
+           	<key>CFBundleIconName</key>
+           	<string>AppIcon</string>
+           	<key>CFBundleIdentifier</key>
+           	<string>com.follow.clash</string>
+           	<key>CFBundleInfoDictionaryVersion</key>
+           	<string>6.0</string>
+           	<key>CFBundleName</key>
+           	<string>FlClash</string>
+           	<key>CFBundlePackageType</key>
+           	<string>APPL</string>
+           	<key>CFBundleShortVersionString</key>
+           	<string>0.9.7</string>
+           	<key>CFBundleSupportedPlatforms</key>
+           	<array>
+           		<string>MacOSX</string>
+           	</array>
+           	<key>CFBundleURLTypes</key>
+           	<array>
+           		<dict>
+           			<key>CFBundleTypeRole</key>
+           			<string>Editor</string>
+           			<key>CFBundleURLName</key>
+           			<string></string>
+           			<key>CFBundleURLSchemes</key>
+           			<array>
+           				<string>clash</string>
+           				<string>clashmeta</string>
+           				<string>flclash</string>
+           			</array>
+           		</dict>
+           	</array>
+           	<key>CFBundleVersion</key>
+           	<string>2026110401</string>
+           	<key>DTCompiler</key>
+           	<string>com.apple.compilers.llvm.clang.1_0</string>
+           	<key>DTPlatformBuild</key>
+           	<string>25C58</string>
+           	<key>DTPlatformName</key>
+           	<string>macosx</string>
+           	<key>DTPlatformVersion</key>
+           	<string>26.2</string>
+           	<key>DTSDKBuild</key>
+           	<string>25C58</string>
+           	<key>DTSDKName</key>
+           	<string>macosx26.2</string>
+           	<key>DTXcode</key>
+           	<string>2630</string>
+           	<key>DTXcodeBuild</key>
+           	<string>17C529</string>
+           	<key>FLTEnableImpeller</key>
+           	<false/>
+           	<key>LSMinimumSystemVersion</key>
+           	<string>12.0</string>
+           	<key>NSHumanReadableCopyright</key>
+           	<string>Copyright © 2023 com.follow. All rights reserved.</string>
+           	<key>NSLocationWhenInUseUsageDescription</key>
+           	<string>FlClash needs location access to detect WiFi network name for connectivity features.</string>
+           	<key>NSMainNibFile</key>
+           	<string>MainMenu</string>
+           	<key>NSPhotoLibraryAddUsageDescription</key>
+           	<string>保存付款二维码</string>
+           	<key>NSPrincipalClass</key>
+           	<string>NSApplication</string>
+           </dict>
+           </plist>
+[   +7 ms] "flutter macos" took 1,169,069ms.
+[   +2 ms] Running 2 shutdown hooks
+[        ] Shutdown hooks complete
+[        ] exiting with code 0
+# check that the app and its Core are x86_64
+# check that FlClashCore pins the libconcord_tsnet.dylib beside it
+# copy the .app from build/macos/Build/Products/Release into /Users/runner/work/ziyou-china/ziyou-china/dist/.staging/dmg and write /Users/runner/work/ziyou-china/ziyou-china/dist/.staging/dmg/appdmg.json
+$ cp -RH /Users/runner/work/ziyou-china/ziyou-china/build/macos/Build/Products/Release/FlClash.app /Users/runner/work/ziyou-china/ziyou-china/dist/.staging/dmg
+$ appdmg /Users/runner/work/ziyou-china/ziyou-china/dist/.staging/dmg/appdmg.json /Users/runner/work/ziyou-china/ziyou-china/dist/FlClash-0.9.7-nightly.20261230.2ff320a-macos-amd64.dmg
+[ 1/21] Looking for target...                [ OK ]
+[ 2/21] Reading JSON Specification...        [ OK ]
+[ 3/21] Parsing JSON Specification...        [ OK ]
+[ 4/21] Validating JSON Specification...     [ OK ]
+[ 5/21] Looking for files...                 [ OK ]
+[ 6/21] Calculating size of image...         [ OK ]
+[ 7/21] Creating temporary image...          [ OK ]
+[ 8/21] Mounting temporary image...          [ OK ]
+[ 9/21] Making hidden background folder...   [ OK ]
+[10/21] Copying background...                [SKIP]
+[11/21] Reading background dimensions...     [SKIP]
+[12/21] Copying icon...                      [SKIP]
+[13/21] Setting icon...                      [SKIP]
+[14/21] Creating links...                    [ OK ]
+[15/21] Copying files...                     [ OK ]
+[16/21] Making all the visuals...            [ OK ]
+[17/21] Blessing image...                    [ OK ]
+[18/21] Unmounting temporary image...        [ OK ]
+[19/21] Finalizing image...                  ```
 
 ## dist
 ```
-total 0
-drwxr-xr-x   2 runner  staff    64 Dec 30 17:53 .
-drwxr-xr-x  56 runner  staff  1792 Dec 30 17:53 ..
+total 55304
+drwxr-xr-x   4 runner  staff       128 Dec 30 19:04 .
+drwxr-xr-x  57 runner  staff      1824 Dec 30 19:03 ..
+drwxr-xr-x   3 runner  staff        96 Dec 30 19:04 .staging
+-rw-r--r--@  1 runner  staff  28312064 Dec 30 19:04 FlClash-0.9.7-nightly.20261230.2ff320a-macos-amd64.dmg
 ```
