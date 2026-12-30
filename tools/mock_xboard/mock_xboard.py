@@ -334,7 +334,40 @@ STATE = initial_state()
 # ---------------------------------------------------------------------------
 # 订阅内容（Clash Meta / mihomo 格式；全部是假节点，地址用 TEST-NET 保留段）
 # ---------------------------------------------------------------------------
+def test_nodes_yaml(path):
+    """--test-nodes：用文件里的真实测试节点（CI 连接测试用，JSON 数组，Clash 格式）。"""
+    import json as _json
+    with open(path, encoding="utf-8") as f:
+        nodes = _json.load(f)
+    url = FLAGS.get("test_url") or "http://www.gstatic.com/generate_204"
+    names = [n["name"] for n in nodes]
+    lines = "".join("  - " + _json.dumps(n, ensure_ascii=False) + "\n" for n in nodes)
+    return f"""# Mock Xboard 订阅（CI 真实测试节点）
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+proxies:
+{lines}proxy-groups:
+  - name: 节点选择
+    type: select
+    proxies: {_json.dumps(["自动选择"] + names, ensure_ascii=False)}
+  - name: 自动选择
+    type: url-test
+    url: {url}
+    interval: 300
+    proxies: {_json.dumps(names, ensure_ascii=False)}
+rules:
+  - GEOIP,LAN,DIRECT,no-resolve
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,节点选择
+"""
+
+
 def clash_yaml(user):
+    if FLAGS.get("test_nodes"):
+        return test_nodes_yaml(FLAGS["test_nodes"])
     uid = user["uuid"]
     pw = hashlib.sha256(user["token"].encode()).hexdigest()[:16]
     g = str(user_group(user))
@@ -1344,11 +1377,13 @@ def main():
     ap.add_argument("--tls-cert", default="", help="可选：证书文件，开启 https")
     ap.add_argument("--tls-key", default="", help="可选：私钥文件")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--test-nodes", default="", help="CI 连接测试：订阅改用这个 JSON 文件里的真实节点")
+    ap.add_argument("--test-url", default="", help="配合 --test-nodes：自动选择组的测速地址")
     a = ap.parse_args()
     FLAGS.update(slow=a.slow, fail_rate=a.fail_rate, fail_paths=a.fail_paths, empty_sub=a.empty_sub,
                  sub_status=a.sub_status, expire_session=a.expire_session, pay_after=a.pay_after,
                  email_verify=a.email_verify, invite_force=a.invite_force, public_url=a.public_url,
-                 quiet=a.quiet)
+                 quiet=a.quiet, test_nodes=a.test_nodes, test_url=a.test_url)
     srv = ThreadingHTTPServer((a.host, a.port), Handler)
     srv.tls = False
     if a.tls_cert:

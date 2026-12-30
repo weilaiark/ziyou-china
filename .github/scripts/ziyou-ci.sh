@@ -9,6 +9,9 @@ step() { bash .github/scripts/ziyou-step.sh "$@"; }
 
 case "$phase" in
   check-deps)
+    # Real connection test: start building the app's Concord core now, it
+    # runs in the background during analyze / tests (see ziyou-core.sh).
+    bash .github/scripts/ziyou-core.sh build-bg
     step deps -- flutter pub get
     ;;
   check-analyze)
@@ -27,6 +30,11 @@ case "$phase" in
     # Widget / screenshot / flow tests against the mock panel. Their result is
     # in the report (qa step) but doesn't block the builds.
     bash .github/scripts/ziyou-qa.sh || echo "::warning::QA tests reported problems, see the build report"
+    # Real connection test: official sing-box / Xray servers as test nodes,
+    # the app's Concord core with the profile our code builds (report:
+    # qa-core.md). Reported, doesn't block the builds.
+    step core -- bash .github/scripts/ziyou-core.sh test ||
+      echo "::warning::core connection test reported problems, see the build report"
     exit $rc
     ;;
   signing)
