@@ -50,6 +50,12 @@ class GeoUpdater {
   static Future<void>? _running;
   static Timer? _timer;
 
+  /// Tests only: stop the periodic check timer.
+  static void debugStop() {
+    _timer?.cancel();
+    _timer = null;
+  }
+
   /// Call on start and whenever the boot config changes. Cheap when nothing
   /// is due. Also re-checks every 12 h while the app keeps running.
   static Future<void> maybeUpdate({bool force = false}) {

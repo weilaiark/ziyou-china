@@ -57,6 +57,14 @@ fence='```'
       echo "$fence"
     fi
   done
+  for f in "$logdir"/shots/qa-*.md; do
+    [ -f "$f" ] || continue
+    echo
+    echo "## $(basename "$f" .md)"
+    echo "$fence"
+    cut -c1-600 "$f" | head -n 400
+    echo "$fence"
+  done
   if [ -d dist ]; then
     echo
     echo "## dist"
@@ -67,6 +75,27 @@ fence='```'
 } > "$report" 2>&1
 
 remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+# QA screenshots: one orphan commit, force-pushed to ziyou-qa-shots (only the
+# latest run is kept, so the repository doesn't grow with every run).
+if [ -d "$logdir/shots" ]; then
+  qa="$work/qa"
+  rm -rf "$qa"
+  mkdir -p "$qa"
+  (
+    cd "$qa" || exit 0
+    git init -q
+    git config user.name "ziyou-ci"
+    git config user.email "ziyou-ci@users.noreply.github.com"
+    git checkout -q --orphan shots
+    cp -r "$logdir/shots/." .
+    rm -f ./*.png
+    echo "$sha run=$GITHUB_RUN_ID $(date -u +%Y-%m-%dT%H:%M:%SZ)" > RUN.txt
+    git add -A
+    git commit -q -m "qa shots $sha"
+    git push -q -f "$remote" HEAD:ziyou-qa-shots && echo "qa shots pushed"
+  )
+fi
 for i in 1 2 3 4 5 6 7 8; do
   repo="$work/repo"
   rm -rf "$repo"

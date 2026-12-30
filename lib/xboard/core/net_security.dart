@@ -87,7 +87,15 @@ class NetSecurity {
   ///
   /// [viaTunnel]: send through the core's private local port (Tunnel) instead
   /// of directly — used only as a fallback when every direct route failed.
+  /// Tests only (test/xboard_qa): every hardened Dio uses this adapter
+  /// instead of real sockets. Always null in the app.
+  static HttpClientAdapter? debugAdapter;
+
   static void harden(Dio dio, {bool viaTunnel = false}) {
+    if (debugAdapter case final a?) {
+      dio.httpClientAdapter = a;
+      return;
+    }
     dio.httpClientAdapter = IOHttpClientAdapter(
       createHttpClient: () {
         final client = HttpClient()

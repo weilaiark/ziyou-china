@@ -40,6 +40,13 @@ class Telemetry {
   static bool _userOptOut = false;
   static final Map<String, int> _counts = {};
   static Timer? _timer;
+
+  /// Tests only: stop the periodic flush timer.
+  static void debugStop() {
+    _timer?.cancel();
+    _timer = null;
+  }
+
   static DateTime _lastSend = DateTime.fromMillisecondsSinceEpoch(0);
   static bool _sending = false;
   static String? _netType;

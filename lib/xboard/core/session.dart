@@ -256,6 +256,27 @@ class XboardSession extends ChangeNotifier {
   }
 
   /// Popup notices the user hasn't dismissed yet.
+  /// Tests only: forget the session in memory and stop its timers, so the
+  /// next test starts from a clean singleton.
+  void debugReset() {
+    _timer?.cancel();
+    _retryTimer?.cancel();
+    _timer = null;
+    _retryTimer = null;
+    _failures = 0;
+    ready = false;
+    email = null;
+    subscribe = null;
+    user = null;
+    guestConfig = null;
+    notices = const [];
+    advancedMode = false;
+    lastSyncError = null;
+    usingCachedNodes = false;
+    _seenNotices = {};
+    api.authData = null;
+  }
+
   List<Notice> get unseenPopupNotices =>
       notices.where((n) => n.isPopup && !_seenNotices.contains(n.id)).toList();
 

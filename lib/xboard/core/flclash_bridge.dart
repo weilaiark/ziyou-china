@@ -57,8 +57,75 @@ class XNode {
   final String type;
 }
 
+/// Test-only stand-in for the FlClash core, used by the widget / screenshot
+/// tests in test/xboard_qa (no native core in `flutter test`). Production
+/// code never sets [FlClashBridge.qa].
+class QaCore {
+  bool running = false;
+  List<XNode> nodes = const [];
+  String? selected;
+  final Map<String, int> delays = {};
+  XMode mode = XMode.rule;
+  bool hasProfile = false;
+  bool bypassApps = false;
+
+  /// true = connecting never finishes (screenshot of the "connecting" state).
+  bool holdConnect = false;
+  int syncs = 0;
+  int toggles = 0;
+  String? lastConfig;
+}
+
+class _QaTick extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void bump() => state++;
+}
+
+final qaTickProvider = NotifierProvider<_QaTick, int>(_QaTick.new);
+
 class FlClashBridge {
   FlClashBridge._();
+
+  /// Set only by tests (test/xboard_qa). null in the app.
+  static QaCore? qa;
+
+  static void _qaBump(WidgetRef ref) =>
+      ref.read(qaTickProvider.notifier).bump();
+
+  static void _qaWatch(WidgetRef ref) => ref.watch(qaTickProvider);
+
+  /// Node list of [mainGroup] in a sanitized config (test stand-in only).
+  static List<XNode> qaNodesFrom(String config, String? mainGroup) {
+    try {
+      final doc = loadYaml(config);
+      if (doc is! Map) return const [];
+      final proxies = doc['proxies'];
+      final types = <String, String>{
+        if (proxies is List)
+          for (final p in proxies)
+            if (p is Map) '${p['name']}': '${p['type']}',
+      };
+      final rawGroups = doc['proxy-groups'];
+      final groups = <Map>[
+        if (rawGroups is List)
+          for (final g in rawGroups)
+            if (g is Map) g,
+      ];
+      final g =
+          groups.where((g) => g['name'] == mainGroup).firstOrNull ??
+          groups.firstOrNull;
+      final members = g?['proxies'];
+      if (members is! List) return const [];
+      return [
+        for (final n in members)
+          XNode(name: '$n', type: types['$n'] ?? 'Selector'),
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
 
   static const _kProfileId = 'xboard.profile_id';
   static const _kConfigHash = 'xboard.config_hash';
@@ -90,6 +157,15 @@ class FlClashBridge {
     final plain = sanitizeConfig(raw, mainGroup: check.mainGroup);
     final bytes = patchDns(plain);
     final hash = sha256.convert(bytes).toString();
+    if (qa case final q?) {
+      q.lastConfig = utf8.decode(bytes, allowMalformed: true);
+      q.nodes = qaNodesFrom(q.lastConfig!, check.mainGroup);
+      q.selected ??= q.nodes.firstOrNull?.name;
+      q.hasProfile = true;
+      q.syncs++;
+      _qaBump(ref);
+      return;
+    }
 
     final prefs = await SharedPreferences.getInstance();
     final profilesAction = ref.read(profilesActionProvider.notifier);
@@ -232,6 +308,7 @@ class FlClashBridge {
   /// GitHub-default) auto-update; GeoUpdater does verified updates instead.
   /// [urls]: geox-url key (mmdb / geosite / asn) -> URL.
   static void applyGeoSettings(WidgetRef ref, Map<String, String> urls) {
+    if (qa != null) return;
     final current = ref.read(patchClashConfigProvider);
     final next = {...current.geoXUrl};
     for (final e in urls.entries) {
@@ -251,6 +328,7 @@ class FlClashBridge {
 
   /// Re-apply the current profile (new geodata / settings take effect).
   static void reloadProfile(WidgetRef ref) {
+    if (qa != null) return;
     if (!isRunning(ref)) return;
     ref.read(setupActionProvider.notifier).applyProfileDebounce(silence: true);
   }
@@ -260,6 +338,7 @@ class FlClashBridge {
   /// FlClash's own updater checks concord-net/FlClash GitHub releases; a
   /// branded build must never offer those. Turn the automatic check off.
   static void disableUpstreamUpdater(WidgetRef ref) {
+    if (qa != null) return;
     if (!ref.read(appSettingProvider).autoCheckUpdate) return;
     ref
         .read(appSettingProvider.notifier)
@@ -326,6 +405,7 @@ class FlClashBridge {
   /// Only allowed when no real profile exists yet. Returns false if not
   /// available. The caller then starts the core (VPN permission prompt).
   static Future<bool> installBootstrap(WidgetRef ref) async {
+    if (qa != null) return false;
     final node = _bootstrapProxy();
     if (node == null) return false;
     final prefs = await SharedPreferences.getInstance();
@@ -544,6 +624,7 @@ class FlClashBridge {
   /// Force safe core settings in FlClash's own config (persisted by FlClash):
   /// no external controller (Clash REST API), no LAN access, quiet logs.
   static void enforceCoreSafety(WidgetRef ref) {
+    if (qa != null) return;
     final current = ref.read(patchClashConfigProvider);
     final level = BrandConfig.debugBuild ? LogLevel.warning : LogLevel.silent;
     if (current.externalController == ExternalControllerStatus.close &&
@@ -563,6 +644,16 @@ class FlClashBridge {
   /// On logout / expired session: stop, delete our profile and its cache.
   static Future<void> clearSubscription(WidgetRef ref) async {
     final prefs = await SharedPreferences.getInstance();
+    if (qa case final q?) {
+      q
+        ..running = false
+        ..nodes = const []
+        ..selected = null
+        ..hasProfile = false;
+      _qaBump(ref);
+      await SecureStore.delete(_kConfigHash);
+      return;
+    }
     final id = prefs.getInt(_kProfileId);
     if (ref.read(isStartProvider)) {
       ref.read(commonActionProvider.notifier).toggleRunning();
@@ -580,20 +671,39 @@ class FlClashBridge {
 
   /// For callbacks (uses ref.read, never call ref.watch outside build).
   static bool hasProfile(WidgetRef ref) =>
-      ref.read(currentProfileProvider) != null;
+      qa?.hasProfile ?? ref.read(currentProfileProvider) != null;
 
   // ------------------------------------------------------------ running
 
-  static bool watchRunning(WidgetRef ref) => ref.watch(isStartProvider);
+  static bool watchRunning(WidgetRef ref) {
+    if (qa case final q?) {
+      _qaWatch(ref);
+      return q.running;
+    }
+    return ref.watch(isStartProvider);
+  }
 
-  static bool isRunning(WidgetRef ref) => ref.read(isStartProvider);
+  static bool isRunning(WidgetRef ref) =>
+      qa?.running ?? ref.read(isStartProvider);
 
-  static void toggle(WidgetRef ref) =>
-      ref.read(commonActionProvider.notifier).toggleRunning();
+  static void toggle(WidgetRef ref) {
+    if (qa case final q?) {
+      q
+        ..running = q.holdConnect && !q.running ? false : !q.running
+        ..toggles += 1;
+      _qaBump(ref);
+      return;
+    }
+    ref.read(commonActionProvider.notifier).toggleRunning();
+  }
 
   // --------------------------------------------------------------- mode
 
   static XMode watchMode(WidgetRef ref) {
+    if (qa case final q?) {
+      _qaWatch(ref);
+      return q.mode;
+    }
     final mode = ref.watch(patchClashConfigProvider.select((s) => s.mode));
     return switch (mode) {
       Mode.global => XMode.global,
@@ -603,6 +713,11 @@ class FlClashBridge {
   }
 
   static void setMode(WidgetRef ref, XMode mode) {
+    if (qa case final q?) {
+      q.mode = mode;
+      _qaBump(ref);
+      return;
+    }
     ref.read(setupActionProvider.notifier).changeMode(switch (mode) {
       XMode.global => Mode.global,
       XMode.direct => Mode.direct,
@@ -624,15 +739,29 @@ class FlClashBridge {
     return groups.isEmpty ? null : groups.first;
   }
 
-  static String? watchMainGroupName(WidgetRef ref) => _mainGroup(ref)?.name;
+  static String? watchMainGroupName(WidgetRef ref) {
+    if (qa case final q?) {
+      _qaWatch(ref);
+      return q.nodes.isEmpty ? null : '节点选择';
+    }
+    return _mainGroup(ref)?.name;
+  }
 
   static List<XNode> watchNodes(WidgetRef ref) {
+    if (qa case final q?) {
+      _qaWatch(ref);
+      return q.nodes;
+    }
     final g = _mainGroup(ref);
     if (g == null) return const [];
     return [for (final p in g.all) XNode(name: p.name, type: p.type)];
   }
 
   static String? watchSelected(WidgetRef ref) {
+    if (qa case final q?) {
+      _qaWatch(ref);
+      return q.selected;
+    }
     final g = _mainGroup(ref);
     if (g == null) return null;
     return ref.watch(selectedProxyNameProvider(g.name)) ?? g.now;
@@ -640,11 +769,20 @@ class FlClashBridge {
 
   /// null = not tested, <0 = timeout, else ms
   static int? watchDelay(WidgetRef ref, String nodeName) {
+    if (qa case final q?) {
+      _qaWatch(ref);
+      return q.delays[nodeName];
+    }
     final g = _mainGroup(ref);
     return ref.watch(delayProvider(proxyName: nodeName, testUrl: g?.testUrl));
   }
 
   static Future<void> select(WidgetRef ref, String nodeName) async {
+    if (qa case final q?) {
+      q.selected = nodeName;
+      _qaBump(ref);
+      return;
+    }
     final g = _mainGroup(ref, watch: false);
     if (g == null) return;
     await ref
@@ -653,6 +791,16 @@ class FlClashBridge {
   }
 
   static Future<void> testAll(WidgetRef ref) async {
+    if (qa case final q?) {
+      var i = 0;
+      for (final n in q.nodes) {
+        if (n.type == 'Selector' || n.type == 'URLTest') continue;
+        q.delays[n.name] = i % 5 == 4 ? -1 : 60 + (i * 37) % 240;
+        i++;
+      }
+      _qaBump(ref);
+      return;
+    }
     final g = _mainGroup(ref, watch: false);
     if (g == null) return;
     await ref.read(proxiesActionProvider.notifier).delayTest(g.all, g.testUrl);
@@ -660,6 +808,19 @@ class FlClashBridge {
 
   /// Test every node, then switch to the fastest one. Returns its name.
   static Future<String?> selectFastest(WidgetRef ref) async {
+    if (qa case final q?) {
+      await testAll(ref);
+      String? best;
+      var bestDelay = 1 << 30;
+      for (final e in q.delays.entries) {
+        if (e.value > 0 && e.value < bestDelay) {
+          bestDelay = e.value;
+          best = e.key;
+        }
+      }
+      if (best != null) await select(ref, best);
+      return best;
+    }
     final g = _mainGroup(ref, watch: false);
     if (g == null) return null;
     await testAll(ref);

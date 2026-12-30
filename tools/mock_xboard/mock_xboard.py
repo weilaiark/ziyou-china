@@ -1,0 +1,1370 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Mock Xboard 面板（只用 Python 3 标准库）—— 给 App 联调 / 测试用。
+
+实现了 overlay/lib/xboard/api/xboard_api.dart 里用到的全部 /api/v1 接口，
+返回结构照 Xboard（github.com/cedar2025/Xboard）源码：
+  {status, message, data, error} 外壳；金额单位是「分」；时间是 Unix 秒；
+  /user/notice/fetch、/user/invite/details、/user/order/checkout 是裸结构。
+另外：
+  /s/<token>             订阅（Clash Meta YAML，带 subscription-userinfo 头）
+  /pay/<trade_no>        模拟收银台（点「模拟支付成功」立即到账）
+  /sites.json、/api/v1/x/sites  「发现」页站点文档（XBS1 签名，测试私钥 = 32 字节 0x42，
+                         公钥见 SITES_TEST_PUBKEY；打包测试版时 --dart-define=SITES_PUBKEY=<它>）
+  /nodes.json、/api/v1/x/nodes  「带锁节点」节点目录（第 6 轮，XBN1 签名，同一测试私钥）
+  /api/v2/mockadmin/server/manage/getNodes、/server/group/fetch
+                         模拟 Xboard 管理接口（头 Authorization: Bearer mock-admin-token），
+                         给 xbconfig.py nodes-export / sites-admin 自动同步联调（返回带 host/port 的完整行，
+                         用来验证导出 / 同步时会被过滤掉）
+  /__mock/state          查看当前状态 / 开关
+  /__mock/set?k=v        运行中切换故障开关（见 README）
+  /__mock/reset          恢复初始数据
+
+不需要签名头（真实环境由 cloudflare-worker/api-guard.js 验签，Mock 不验）。
+
+用法：  python3 mock_xboard.py --port 8787
+        python3 mock_xboard.py --help
+"""
+import argparse
+import hashlib
+import json
+import random
+import secrets
+import string
+import sys
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
+
+GB = 1024 ** 3
+LOCK = threading.RLock()
+
+
+def now():
+    return int(time.time())
+
+
+# ---------------------------------------------------------------------------
+# 开关（命令行默认值，运行中可用 /__mock/set 改）
+# ---------------------------------------------------------------------------
+FLAGS = {
+    "slow": 0.0,            # 每个请求额外延迟（秒）
+    "fail_rate": 0.0,       # 随机返回 500 的概率 0~1
+    "fail_paths": "",       # 只对包含这些子串的路径注入 500（逗号分隔），空 = 全部
+    "empty_sub": False,     # 订阅返回空内容
+    "sub_status": 200,      # 订阅接口 HTTP 状态码（403 / 500 / 404 测试）
+    "expire_session": False,  # 所有需要登录的接口返回 403（模拟登录过期）
+    "pay_after": 8,         # checkout 后多少秒自动变成已支付；0 = 只能手动在收银台点
+    "email_verify": False,  # 注册需要邮箱验证码
+    "invite_force": False,  # 注册必须填邀请码
+    "captcha": False,
+    "public_url": "",       # 订阅 / 收银台链接用的外部地址（隧道地址），空 = 按请求 Host 推断
+    "quiet": False,
+}
+
+EMAIL_CODE = "123456"  # 所有邮箱验证码都是它
+
+# ---------------------------------------------------------------------------
+# 「发现」页站点文档（第 5 轮）：和 cloudflare-worker/sites-admin.js 输出同一格式
+# ---------------------------------------------------------------------------
+sys.path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), ".."))
+import xbconfig  # noqa: E402
+
+SITES_TEST_SEED = bytes([0x42]) * 32  # 测试密钥，千万不要用于正式环境
+SITES_TEST_PUBKEY = __import__("base64").b64encode(xbconfig.public_key(SITES_TEST_SEED)).decode()
+SITES_VERSION = now()
+SITES_SAMPLE = {
+    "groups": [
+        {"id": "api", "name": "API 中转站", "sort": 1},
+        {"id": "shop", "name": "发卡网", "sort": 2},
+        {"id": "official", "name": "官网", "sort": 3},
+        {"id": "tg", "name": "TG 频道", "sort": 4},
+    ],
+    "sites": [
+        {"id": "s_api", "group": "api", "name": "API 中转站", "url": "https://api.example.com", "icon": "🔌",
+         "desc": "GPT / Claude / Gemini 接口，按量计费", "badge": "热门", "color": "#3B82F6", "open": "external",
+         "visibility": "all", "platform": "all", "sort": 1, "featured": True},
+        {"id": "s_api2", "group": "api", "name": "绘图 API", "url": "https://draw.example.com", "icon": "🎨",
+         "desc": "Midjourney / Flux 绘图接口", "badge": "新", "color": "#8B5CF6", "open": "inapp",
+         "visibility": "login", "platform": "all", "sort": 2},
+        {"id": "s_shop", "group": "shop", "name": "发卡网", "url": "https://shop.example.com", "icon": "🛒",
+         "desc": "账号 / 会员 / 礼品卡，自动发货", "badge": "优惠", "color": "#F59E0B", "open": "external",
+         "visibility": "all", "platform": "all", "sort": 3, "featured": True},
+        {"id": "s_vip", "group": "shop", "name": "会员专享", "url": "https://vip.example.com", "icon": "💎",
+         "desc": "有套餐的用户才看得到", "color": "#10B981", "open": "inapp", "visibility": "paid",
+         "platform": "all", "sort": 4},
+        {"id": "s_home", "group": "official", "name": "官网", "url": "https://www.example.com", "icon": "",
+         "desc": "下载 / 教程 / 公告", "open": "inapp", "visibility": "all", "platform": "all", "sort": 5},
+        {"id": "s_win", "group": "official", "name": "Windows 教程", "url": "https://www.example.com/win", "icon": "🖥️",
+         "open": "inapp", "visibility": "all", "platform": "desktop", "sort": 6},
+        {"id": "s_tg", "group": "tg", "name": "Telegram 频道", "url": "https://t.me/example", "icon": "✈️",
+         "desc": "公告 / 优惠第一时间通知", "color": "#0EA5E9", "open": "external", "needs_proxy": True,
+         "visibility": "all", "platform": "all", "sort": 7, "featured": True},
+    ],
+    "banners": [
+        {"id": "b_s_api", "site": "s_api", "title": "新用户注册送额度", "subtitle": "GPT-4o / Claude 全系列可用",
+         "colors": ["#3B82F6", "#8B5CF6"], "sort": 1},
+        {"id": "b_s_shop", "site": "s_shop", "title": "发卡网年终特惠", "subtitle": "会员 8 折，自动发货",
+         "colors": ["#F59E0B", "#EF4444"], "sort": 2},
+    ],
+}
+
+
+def sites_envelope():
+    env, _ = xbconfig.make_sites_envelope(SITES_TEST_SEED, SITES_SAMPLE, version=SITES_VERSION)
+    return env
+
+
+# ---------------------------------------------------------------------------
+# 「带锁节点」（第 6 轮）：Xboard 节点行（管理接口格式，故意带 host / port / 密码，
+# 用来验证导出 / 同步 / 目录都会过滤掉）。权限组 1 = 标准版 / 体验版，2 = 高级版 / 限量版。
+# ---------------------------------------------------------------------------
+MOCK_ADMIN_PATH = "mockadmin"
+MOCK_ADMIN_TOKEN = "mock-admin-token"
+BASIC_NAMES = ["🇭🇰 香港 01 | SS", "🇯🇵 日本 01 | VMess", "🇸🇬 新加坡 01 | VLESS Reality",
+               "🇺🇸 美国 01 | VLESS xhttp", "🇹🇼 台湾 01 | Trojan", "🇰🇷 韩国 01 | Hysteria2",
+               "🇩🇪 德国 01 | TUIC", "🇬🇧 英国 01 | AnyTLS", "🇫🇷 法国 01 | mieru"]
+PREMIUM = [  # name, tags, rate, groups
+    ("🇭🇰 香港 IPLC 01", ["IPLC", "流媒体"], "1.50", ["2"]),
+    ("🇯🇵 日本 IPLC 02", ["IPLC"], "1.50", ["2"]),
+    ("🇺🇸 美国 原生 01", ["流媒体", "原生"], "1.00", ["2"]),
+    ("🇸🇬 新加坡 游戏专线", ["游戏"], "2.00", ["2"]),
+]
+XB_GROUPS = [{"id": 1, "name": "基础", "server_count": 9}, {"id": 2, "name": "高级", "server_count": 13}]
+
+
+def xboard_server_rows():
+    rows = []
+    for i, n in enumerate(BASIC_NAMES):
+        rows.append({"id": i + 1, "type": "trojan", "name": n, "host": f"192.0.2.{11 + i}", "port": "443",
+                     "server_port": 443, "group_ids": ["1", "2"], "route_ids": [], "tags": [], "rate": "1.00",
+                     "show": True, "sort": i + 1, "password": "server-secret", "protocol_settings": {"x": 1},
+                     "parent_id": None, "is_online": 1})
+    for j, (n, tags, rate, groups) in enumerate(PREMIUM):
+        rows.append({"id": 20 + j, "type": "vless", "name": n, "host": f"198.51.100.{10 + j}", "port": "443",
+                     "server_port": 443, "group_ids": groups, "route_ids": [], "tags": tags, "rate": rate,
+                     "show": True, "sort": 20 + j, "password": "server-secret", "protocol_settings": {"x": 1},
+                     "parent_id": None, "is_online": 1})
+    # show = false：Xboard 不会发给任何用户，目录里也不应该出现
+    rows.append({"id": 99, "type": "vless", "name": "内部测试节点", "host": "203.0.113.9", "port": "443",
+                 "group_ids": ["2"], "tags": [], "rate": "1.00", "show": False, "sort": 99})
+    return rows
+
+
+def node_catalog():
+    nodes = []
+    for i, r in enumerate(x for x in map(xbconfig.sanitize_xboard_server, xboard_server_rows()) if x):
+        o = {"id": r["id"], "name": r["name"], "groups": r["groups"], "sort": i + 1}
+        if r["tags"]:
+            o["tags"] = r["tags"]
+        if r["rate"] not in (None, 1.0):
+            o["rate"] = r["rate"]
+        nodes.append(o)
+    nodes.append({"id": "m_soon", "name": "🇦🇪 迪拜 01", "groups": [], "sort": len(nodes) + 1, "soon": True,
+                  "note": "新线路筹备中"})
+    nodes[9]["note"] = "Netflix / Disney+ 原生解锁"
+    return nodes
+
+
+def nodes_envelope():
+    env, _ = xbconfig.make_nodes_envelope(SITES_TEST_SEED, node_catalog(),
+                                          [{"id": g["id"], "name": g["name"]} for g in XB_GROUPS],
+                                          version=SITES_VERSION)
+    return env
+
+
+def user_group(user):
+    p = find_plan(user["plan_id"]) if user.get("plan_id") else None
+    return p["group_id"] if p else None
+
+
+# ---------------------------------------------------------------------------
+# 数据
+# ---------------------------------------------------------------------------
+def plan(pid, name, gb, prices, content, tags=(), capacity=None, speed=None, devices=None, group=1):
+    # Xboard PlanResource：价格是「分」，按旧字段名 month_price 等输出，没有的周期是 null
+    keys = ["month_price", "quarter_price", "half_year_price", "year_price",
+            "two_year_price", "three_year_price", "onetime_price", "reset_price"]
+    p = {
+        "id": pid, "group_id": group, "name": name, "tags": list(tags),
+        "content": content,
+        "capacity_limit": capacity, "transfer_enable": gb,
+        "speed_limit": speed, "device_limit": devices,
+        "show": True, "sell": True, "renew": True,
+        "reset_traffic_method": 0, "sort": pid,
+        "created_at": now() - 86400 * 90, "updated_at": now() - 86400,
+    }
+    for k in keys:
+        p[k] = prices.get(k)
+    return p
+
+
+def initial_state():
+    t = now()
+    plans = [
+        plan(1, "标准版", 200, {"month_price": 1500, "quarter_price": 4200, "year_price": 15000,
+                                "reset_price": 1000},
+             "<p>每月 200 GB · 全部节点 · 3 台设备</p><ul><li>支持流媒体解锁</li><li>IPLC 专线</li></ul>",
+             tags=["推荐", "流媒体"], devices=3),
+        plan(2, "高级版", 500, {"month_price": 3000, "half_year_price": 16800, "year_price": 30000,
+                                "two_year_price": 54000},
+             "### 高级版\n- 每月 500 GB\n- 5 台设备\n- 游戏专线\n- IPLC 专线 / 流媒体原生解锁（第 6 轮：权限组 2）",
+             tags=["游戏"], devices=5, group=2),
+        plan(3, "体验版（免费）", 10, {"onetime_price": 0},
+             "免费试用 10 GB，用于测试免费订单（checkout 返回 type -1）"),
+        plan(4, "限量版", 100, {"month_price": 800}, "已售罄，测试 capacity_limit", capacity="Sold out", group=2),
+    ]
+    users = {}
+    def mkuser(uid, email, pw, plan_id, exp, used, total_gb, balance=0, commission=0):
+        users[email] = {
+            "id": uid, "email": email, "password": pw,
+            "token": secrets.token_hex(16), "uuid": str(__import__("uuid").uuid4()),
+            "balance": balance, "commission_balance": commission,
+            "plan_id": plan_id, "expired_at": exp,
+            "u": used // 10, "d": used - used // 10,
+            "transfer_enable": total_gb * GB if total_gb else 0,
+            "created_at": t - 86400 * 40, "last_login_at": t - 3600,
+            "banned": 0, "remind_expire": 1, "remind_traffic": 1,
+            "discount": None, "commission_rate": None, "telegram_id": None,
+            "device_limit": 3, "speed_limit": None, "next_reset_at": t + 86400 * 12,
+            "invite_user_id": None,
+        }
+    # 主测试账号：2 天后到期、流量用了 92%（会触发到期 / 流量通知）
+    mkuser(1, "demo@example.com", "12345678", 1, t + 86400 * 2 + 3600, int(184 * GB), 200,
+           balance=0, commission=2350)
+    # 没有套餐的新用户
+    mkuser(2, "new@example.com", "12345678", None, None, 0, 0)
+    # 已到期用户
+    mkuser(3, "expired@example.com", "12345678", 1, t - 3600, int(20 * GB), 200)
+    # 有余额的用户（下单自动抵扣余额）
+    mkuser(4, "rich@example.com", "12345678", 2, t + 86400 * 200, int(10 * GB), 500, balance=100000)
+
+    return {
+        "plans": plans,
+        "users": users,
+        "sessions": {},      # auth token -> {id, email, created_at, last_used_at, name}
+        "next_session": 100,
+        "orders": [],        # Xboard Order 行
+        "pay_at": {},        # trade_no -> 到账时间
+        "payments": [
+            # 支付宝当面付风格：返回二维码内容（type 0）
+            {"id": 1, "name": "支付宝", "payment": "AlipayF2F", "icon": None,
+             "handling_fee_fixed": None, "handling_fee_percent": None, "sort": 1},
+            # 易支付风格：返回跳转链接（type 1）
+            {"id": 2, "name": "微信支付", "payment": "EPay", "icon": None,
+             "handling_fee_fixed": None, "handling_fee_percent": None, "sort": 2},
+            # BEpusdt（易支付兼容）：跳转收银台（type 1），带 1% 手续费测试手续费显示
+            {"id": 3, "name": "USDT (TRC20)", "payment": "EPay", "icon": None,
+             "handling_fee_fixed": None, "handling_fee_percent": "1.00", "sort": 3},
+        ],
+        "coupons": [
+            {"id": 1, "name": "九折券", "code": "SAVE10", "type": 2, "value": 10,
+             "show": False, "limit_use": None, "limit_use_with_user": None,
+             "limit_plan_ids": None, "limit_period": None,
+             "started_at": t - 86400, "ended_at": t + 86400 * 30,
+             "created_at": t - 86400, "updated_at": t - 86400},
+            {"id": 2, "name": "立减 5 元", "code": "MINUS5", "type": 1, "value": 500,
+             "show": False, "limit_use": None, "limit_use_with_user": None,
+             "limit_plan_ids": ["1"], "limit_period": ["month_price"],
+             "started_at": t - 86400, "ended_at": t + 86400 * 30,
+             "created_at": t - 86400, "updated_at": t - 86400},
+            {"id": 3, "name": "已过期券", "code": "OLD", "type": 1, "value": 500,
+             "show": False, "limit_use": None, "limit_use_with_user": None,
+             "limit_plan_ids": None, "limit_period": None,
+             "started_at": t - 86400 * 60, "ended_at": t - 86400,
+             "created_at": t - 86400 * 60, "updated_at": t - 86400 * 60},
+        ],
+        "notices": [
+            {"id": 3, "title": "春节活动：年付 8 折", "content": "<p>活动时间 1 月 20 日 – 2 月 10 日，下单使用优惠码 <b>SAVE10</b>。</p>",
+             "img_url": None, "tags": ["弹窗"], "show": True, "sort": None,
+             "created_at": t - 3600, "updated_at": t - 3600},
+            {"id": 2, "title": "香港节点维护通知", "content": "香港 03 节点今晚 02:00–04:00 维护，期间请使用其他节点。",
+             "img_url": None, "tags": ["维护"], "show": True, "sort": None,
+             "created_at": t - 86400 * 2, "updated_at": t - 86400 * 2},
+            {"id": 1, "title": "欢迎使用", "content": "## 欢迎\n遇到问题请先看 **使用教程**，或提交工单。",
+             "img_url": None, "tags": [], "show": True, "sort": None,
+             "created_at": t - 86400 * 30, "updated_at": t - 86400 * 30},
+        ],
+        "knowledge": [
+            {"id": 1, "category": "使用教程", "title": "Android 使用教程", "language": "zh-CN",
+             "body": "## 第一步\n登录后点击 **连接**。\n\n## 后台被杀？\n请看「我的 → 后台保活设置」。",
+             "show": True, "sort": 1, "updated_at": t - 86400 * 3},
+            {"id": 2, "category": "使用教程", "title": "Windows 使用教程", "language": "zh-CN",
+             "body": "<p>下载安装后登录，点击连接即可。虚拟网卡模式需要管理员授权。</p>",
+             "show": True, "sort": 2, "updated_at": t - 86400 * 3},
+            {"id": 3, "category": "常见问题", "title": "连接后打不开网页怎么办", "language": "zh-CN",
+             "body": "1. 切换节点\n2. 更新订阅\n3. 重启 App",
+             "show": True, "sort": 3, "updated_at": t - 86400 * 5},
+            {"id": 4, "category": "FAQ", "title": "How to connect", "language": "en-US",
+             "body": "Tap Connect.", "show": True, "sort": 1, "updated_at": t - 86400 * 5},
+        ],
+        "tickets": [],
+        "ticket_messages": [],
+        "next_ticket": 1,
+        "next_msg": 1,
+        "invite_codes": {1: [{"user_id": 1, "code": "MOCK8888", "pv": 12, "status": 0,
+                               "created_at": t - 86400 * 10, "updated_at": t - 86400 * 10}]},
+        "commission_logs": {1: [
+            {"id": i, "order_amount": 1500 * (i % 3 + 1), "trade_no": f"2026120{i}0000{i}",
+             "get_amount": 150 * (i % 3 + 1), "created_at": t - 86400 * i}
+            for i in range(1, 26)
+        ]},
+        "next_order": 1,
+        # 礼品卡：type 1 通用 / 2 套餐 / 3 盲盒；rewards 字段同 Xboard GiftCardTemplate
+        "gift_cards": {
+            "GIFT10": {"name": "新人礼包", "description": "余额 10 元 + 50 GB 流量 + 7 天", "type": 1,
+                       "type_name": "通用礼品卡",
+                       "rewards": {"balance": 1000, "transfer_enable": 50 * GB, "expire_days": 7}},
+            "PLAN30": {"name": "高级版月卡", "description": "开通高级版 30 天", "type": 2,
+                       "type_name": "套餐礼品卡",
+                       "rewards": {"plan_id": 2, "plan_validity_days": 30}},
+            "RESET": {"name": "流量重置卡", "description": "清空已用流量", "type": 1,
+                      "type_name": "通用礼品卡", "rewards": {"reset_package": True}},
+        },
+        "gift_used": set(),  # (email, code)
+        "gift_history": [],
+    }
+
+
+STATE = initial_state()
+
+
+# ---------------------------------------------------------------------------
+# 订阅内容（Clash Meta / mihomo 格式；全部是假节点，地址用 TEST-NET 保留段）
+# ---------------------------------------------------------------------------
+def clash_yaml(user):
+    uid = user["uuid"]
+    pw = hashlib.sha256(user["token"].encode()).hexdigest()[:16]
+    g = str(user_group(user))
+    prem = [(n, j) for j, (n, _t, _r, groups) in enumerate(PREMIUM) if g in groups]
+    premium_lines = "".join(
+        f'  - {{name: "{n}", type: trojan, server: 198.51.100.{10 + j}, port: 443, password: {pw}, sni: p{j}.example.com, udp: true}}\n'
+        for n, j in prem)
+    premium_names = "".join(f', "{n}"' for n, _ in prem)
+    return f"""# Mock Xboard 订阅（假节点，不能真正连接）
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+proxies:
+  - {{name: "🇭🇰 香港 01 | SS", type: ss, server: 192.0.2.11, port: 30001, cipher: 2022-blake3-aes-128-gcm, password: "{pw}AAAAAAAA==", udp: true}}
+  - {{name: "🇯🇵 日本 01 | VMess", type: vmess, server: 192.0.2.12, port: 30002, uuid: {uid}, alterId: 0, cipher: auto, network: ws, tls: true, servername: jp1.example.com, ws-opts: {{path: /vm, headers: {{Host: jp1.example.com}}}}}}
+  - {{name: "🇸🇬 新加坡 01 | VLESS Reality", type: vless, server: 192.0.2.13, port: 443, uuid: {uid}, network: tcp, tls: true, udp: true, flow: xtls-rprx-vision, servername: www.microsoft.com, client-fingerprint: chrome, reality-opts: {{public-key: Z84J2IelR9ch3k8VtlVhhs5ycBUlXA7wHBWcBrjqnAw, short-id: 6ba85179e30d4fc2}}}}
+  - {{name: "🇺🇸 美国 01 | VLESS xhttp", type: vless, server: 192.0.2.14, port: 443, uuid: {uid}, network: xhttp, tls: true, servername: us1.example.com, client-fingerprint: chrome, xhttp-opts: {{path: /xh, mode: auto}}}}
+  - {{name: "🇹🇼 台湾 01 | Trojan", type: trojan, server: 192.0.2.15, port: 443, password: {pw}, sni: tw1.example.com, udp: true}}
+  - {{name: "🇰🇷 韩国 01 | Hysteria2", type: hysteria2, server: 192.0.2.16, port: 443, password: {pw}, sni: kr1.example.com, up: "50 Mbps", down: "200 Mbps"}}
+  - {{name: "🇩🇪 德国 01 | TUIC", type: tuic, server: 192.0.2.17, port: 443, uuid: {uid}, password: {pw}, sni: de1.example.com, alpn: [h3], congestion-controller: bbr, udp-relay-mode: native}}
+  - {{name: "🇬🇧 英国 01 | AnyTLS", type: anytls, server: 192.0.2.18, port: 443, password: {pw}, sni: uk1.example.com, client-fingerprint: chrome, udp: true}}
+  - {{name: "🇫🇷 法国 01 | mieru", type: mieru, server: 192.0.2.19, port: 2999, transport: TCP, username: u{user['id']}, password: {pw}, multiplexing: MULTIPLEXING_LOW}}
+{premium_lines}proxy-groups:
+  - name: 节点选择
+    type: select
+    proxies: [自动选择, "🇭🇰 香港 01 | SS", "🇯🇵 日本 01 | VMess", "🇸🇬 新加坡 01 | VLESS Reality", "🇺🇸 美国 01 | VLESS xhttp", "🇹🇼 台湾 01 | Trojan", "🇰🇷 韩国 01 | Hysteria2", "🇩🇪 德国 01 | TUIC", "🇬🇧 英国 01 | AnyTLS", "🇫🇷 法国 01 | mieru"{premium_names}]
+  - name: 自动选择
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    proxies: ["🇭🇰 香港 01 | SS", "🇯🇵 日本 01 | VMess", "🇸🇬 新加坡 01 | VLESS Reality", "🇹🇼 台湾 01 | Trojan", "🇰🇷 韩国 01 | Hysteria2"]
+rules:
+  - GEOIP,LAN,DIRECT,no-resolve
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,节点选择
+"""
+
+
+# ---------------------------------------------------------------------------
+# 工具
+# ---------------------------------------------------------------------------
+class Fail(Exception):
+    def __init__(self, message, code=400, error=None):
+        super().__init__(message)
+        self.message, self.code, self.error = message, code, error
+
+
+def ok(data):
+    return 200, {"status": "success", "message": "操作成功", "data": data, "error": None}
+
+
+def raw(obj, code=200):
+    return code, obj
+
+
+def to_int(v, default=0):
+    try:
+        return int(float(v))
+    except (TypeError, ValueError):
+        return default
+
+
+def period_days(period):
+    return {"month_price": 30, "quarter_price": 90, "half_year_price": 180, "year_price": 365,
+            "two_year_price": 730, "three_year_price": 1095, "onetime_price": 3650}.get(period, 0)
+
+
+def find_plan(pid):
+    return next((p for p in STATE["plans"] if p["id"] == to_int(pid)), None)
+
+
+def user_orders(u):
+    return [o for o in STATE["orders"] if o["user_id"] == u["id"]]
+
+
+def settle_orders():
+    """到时间的订单自动变成已完成，并给用户开通。"""
+    t = now()
+    for o in STATE["orders"]:
+        due = STATE["pay_at"].get(o["trade_no"])
+        if o["status"] == 0 and due is not None and t >= due:
+            mark_paid(o)
+
+
+def mark_paid(o):
+    if o["status"] != 0:
+        return
+    o["status"] = 3
+    o["paid_at"] = now()
+    o["updated_at"] = now()
+    STATE["pay_at"].pop(o["trade_no"], None)
+    u = next(x for x in STATE["users"].values() if x["id"] == o["user_id"])
+    p = find_plan(o["plan_id"])
+    if o["period"] == "reset_price":
+        u["u"] = u["d"] = 0
+        return
+    base = u["expired_at"] if (u["expired_at"] and u["expired_at"] > now() and u["plan_id"] == p["id"]) else now()
+    u["plan_id"] = p["id"]
+    u["transfer_enable"] = p["transfer_enable"] * GB
+    u["device_limit"] = p["device_limit"]
+    u["expired_at"] = base + period_days(o["period"]) * 86400
+    if o["type"] in (1, 3):
+        u["u"] = u["d"] = 0
+    log(f"订单 {o['trade_no']} 已支付，{u['email']} 开通「{p['name']}」")
+
+
+def order_out(o, with_payment=False):
+    d = dict(o)
+    d["plan"] = find_plan(o["plan_id"])
+    if with_payment:
+        pay = next((p for p in STATE["payments"] if p["id"] == o.get("payment_id")), None)
+        d["payment"] = None if not pay else {k: pay[k] for k in ("id", "name", "payment", "icon")}
+        d["try_out_plan_id"] = 3
+    return d
+
+
+def log(msg):
+    if not FLAGS["quiet"]:
+        print(time.strftime("%H:%M:%S"), msg, flush=True)
+
+
+def gen_trade_no():
+    STATE["next_order"] += 1
+    return time.strftime("%Y%m%d%H%M%S") + "%04d" % STATE["next_order"] + "".join(random.choices(string.digits, k=4))
+
+
+# ---------------------------------------------------------------------------
+# 路由
+# ---------------------------------------------------------------------------
+ROUTES = {}
+
+
+def route(method, path, auth=True):
+    def deco(fn):
+        ROUTES[(method, path)] = (fn, auth)
+        return fn
+    return deco
+
+
+# ---------- guest
+@route("GET", "/guest/comm/config", auth=False)
+def guest_config(req, p, u):
+    return ok({
+        "tos_url": "https://example.com/tos",
+        "is_email_verify": 1 if FLAGS["email_verify"] else 0,
+        "is_invite_force": 1 if FLAGS["invite_force"] else 0,
+        "email_whitelist_suffix": 0,
+        "is_captcha": 1 if FLAGS["captcha"] else 0,
+        "captcha_type": "recaptcha",
+        "recaptcha_site_key": None, "recaptcha_v3_site_key": None,
+        "recaptcha_v3_score_threshold": 0.5, "turnstile_site_key": None,
+        "app_description": "Mock Xboard 测试面板", "app_url": req.public_base(),
+        "logo": None, "is_recaptcha": 1 if FLAGS["captcha"] else 0,
+    })
+
+
+@route("GET", "/guest/plan/fetch", auth=False)
+def guest_plans(req, p, u):
+    return ok(STATE["plans"])
+
+
+# ---------- passport
+def new_session(user, req):
+    sid = STATE["next_session"]
+    STATE["next_session"] += 1
+    token = f"{sid}|" + secrets.token_urlsafe(30)
+    STATE["sessions"][token] = {
+        "id": sid, "email": user["email"], "created_at": now(), "last_used_at": now(),
+        "name": "Mock-Session", "ua": req.headers.get("User-Agent", ""),
+    }
+    return {"token": user["token"], "auth_data": "Bearer " + token, "is_admin": False}
+
+
+@route("POST", "/passport/auth/login", auth=False)
+def login(req, p, u):
+    email, pw = p.get("email", "").strip().lower(), p.get("password", "")
+    user = STATE["users"].get(email)
+    if not user or user["password"] != pw:
+        raise Fail("邮箱或密码错误")
+    if user["banned"]:
+        raise Fail("该账户已被停止使用")
+    user["last_login_at"] = now()
+    return ok(new_session(user, req))
+
+
+@route("POST", "/passport/auth/register", auth=False)
+def register(req, p, u):
+    email, pw = p.get("email", "").strip().lower(), p.get("password", "")
+    if "@" not in email or "." not in email.split("@")[-1]:
+        raise Fail("邮箱格式不正确", 422, {"email": ["邮箱格式不正确"]})
+    if len(pw) < 8:
+        raise Fail("密码必须大于8个字符", 422, {"password": ["密码必须大于8个字符"]})
+    if email in STATE["users"]:
+        raise Fail("邮箱已在系统中存在")
+    if FLAGS["email_verify"] and p.get("email_code") != EMAIL_CODE:
+        raise Fail("邮箱验证码有误")
+    inviter = None
+    code = p.get("invite_code", "")
+    if code:
+        for uid, codes in STATE["invite_codes"].items():
+            if any(c["code"] == code for c in codes):
+                inviter = uid
+        if inviter is None:
+            raise Fail("邀请码有误")
+    elif FLAGS["invite_force"]:
+        raise Fail("必须使用邀请码才可以注册")
+    uid = max(x["id"] for x in STATE["users"].values()) + 1
+    STATE["users"][email] = {
+        "id": uid, "email": email, "password": pw, "token": secrets.token_hex(16),
+        "uuid": str(__import__("uuid").uuid4()), "balance": 0, "commission_balance": 0,
+        "plan_id": None, "expired_at": None, "u": 0, "d": 0, "transfer_enable": 0,
+        "created_at": now(), "last_login_at": now(), "banned": 0,
+        "remind_expire": 1, "remind_traffic": 1, "discount": None, "commission_rate": None,
+        "telegram_id": None, "device_limit": None, "speed_limit": None, "next_reset_at": None,
+        "invite_user_id": inviter,
+    }
+    log(f"新用户注册 {email}（邀请人 {inviter}）")
+    return ok(new_session(STATE["users"][email], req))
+
+
+@route("POST", "/passport/comm/sendEmailVerify", auth=False)
+def send_code(req, p, u):
+    email = p.get("email", "")
+    if "@" not in email:
+        raise Fail("邮箱格式不正确", 422, {"email": ["邮箱格式不正确"]})
+    log(f"[邮箱验证码] {email} -> {EMAIL_CODE}")
+    return ok(True)
+
+
+@route("POST", "/passport/auth/forget", auth=False)
+def forget(req, p, u):
+    user = STATE["users"].get(p.get("email", "").strip().lower())
+    if p.get("email_code") != EMAIL_CODE:
+        raise Fail("邮箱验证码有误")
+    if not user:
+        raise Fail("该邮箱不存在系统中")
+    if len(p.get("password", "")) < 8:
+        raise Fail("密码必须大于8个字符", 422, {"password": ["密码必须大于8个字符"]})
+    user["password"] = p["password"]
+    # Xboard 重置密码后会注销该用户所有会话
+    for k in [k for k, s in STATE["sessions"].items() if s["email"] == user["email"]]:
+        del STATE["sessions"][k]
+    return ok(True)
+
+
+# ---------- user
+@route("GET", "/user/info")
+def info(req, p, u):
+    keys = ["email", "transfer_enable", "last_login_at", "created_at", "banned", "remind_expire",
+            "remind_traffic", "expired_at", "balance", "commission_balance", "plan_id", "discount",
+            "commission_rate", "telegram_id", "uuid"]
+    d = {k: u[k] for k in keys}
+    d["avatar_url"] = "https://cdn.v2ex.com/gravatar/" + hashlib.md5(u["email"].encode()).hexdigest() + "?s=64&d=identicon"
+    return ok(d)
+
+
+@route("GET", "/user/getSubscribe")
+def get_subscribe(req, p, u):
+    keys = ["plan_id", "token", "expired_at", "u", "d", "transfer_enable", "email", "uuid",
+            "device_limit", "speed_limit", "next_reset_at"]
+    d = {k: u[k] for k in keys}
+    if u["plan_id"]:
+        d["plan"] = find_plan(u["plan_id"])
+    d["subscribe_url"] = f"{req.public_base()}/s/{u['token']}"
+    d["reset_day"] = max(0, (u["next_reset_at"] - now()) // 86400) if u["next_reset_at"] else None
+    return ok(d)
+
+
+@route("GET", "/user/getStat")
+def get_stat(req, p, u):
+    return ok([
+        sum(1 for o in user_orders(u) if o["status"] == 0),
+        sum(1 for t in STATE["tickets"] if t["user_id"] == u["id"] and t["status"] == 0),
+        sum(1 for x in STATE["users"].values() if x["invite_user_id"] == u["id"]),
+    ])
+
+
+@route("GET", "/user/checkLogin")
+def check_login(req, p, u):
+    return ok({"is_login": True, "is_admin": False})
+
+
+@route("POST", "/user/changePassword")
+def change_password(req, p, u):
+    if p.get("old_password") != u["password"]:
+        raise Fail("旧密码有误")
+    if len(p.get("new_password", "")) < 8:
+        raise Fail("密码必须大于8个字符", 422, {"new_password": ["密码必须大于8个字符"]})
+    u["password"] = p["new_password"]
+    return ok(True)
+
+
+@route("GET", "/user/resetSecurity")
+def reset_security(req, p, u):
+    u["token"] = secrets.token_hex(16)
+    u["uuid"] = str(__import__("uuid").uuid4())
+    return ok(f"{req.public_base()}/s/{u['token']}")
+
+
+@route("POST", "/user/update")
+def user_update(req, p, u):
+    for k in ("remind_expire", "remind_traffic"):
+        if k in p:
+            u[k] = 1 if str(p[k]) in ("1", "true", "True") else 0
+    return ok(True)
+
+
+@route("POST", "/user/transfer")
+def transfer(req, p, u):
+    amount = to_int(p.get("transfer_amount"))
+    if amount <= 0:
+        raise Fail("推广佣金划转金额有误", 422)
+    if amount > u["commission_balance"]:
+        raise Fail("推广佣金余额不足")
+    u["commission_balance"] -= amount
+    u["balance"] += amount
+    return ok(True)
+
+
+@route("POST", "/user/getQuickLoginUrl")
+def quick_login(req, p, u):
+    return ok(f"{req.public_base()}/#/login?verify=mock&redirect=dashboard")
+
+
+@route("GET", "/user/getActiveSession")
+def active_sessions(req, p, u):
+    out = []
+    for tok, s in STATE["sessions"].items():
+        if s["email"] != u["email"]:
+            continue
+        # Laravel Sanctum personal_access_tokens 行（toArray 后时间是 ISO 字符串）
+        iso = lambda ts: time.strftime("%Y-%m-%dT%H:%M:%S.000000Z", time.gmtime(ts))
+        out.append({
+            "id": s["id"], "tokenable_type": "App\\Models\\User", "tokenable_id": u["id"],
+            "name": s["name"], "abilities": ["*"],
+            "last_used_at": iso(s["last_used_at"]), "expires_at": None,
+            "created_at": iso(s["created_at"]), "updated_at": iso(s["last_used_at"]),
+        })
+    return ok(out)
+
+
+@route("POST", "/user/removeActiveSession")
+def remove_session(req, p, u):
+    sid = to_int(p.get("session_id"))
+    for tok in [t for t, s in STATE["sessions"].items() if s["email"] == u["email"] and s["id"] == sid]:
+        del STATE["sessions"][tok]
+    return ok(True)
+
+
+@route("GET", "/user/notice/fetch")
+def notices(req, p, u):
+    cur = max(1, to_int(p.get("current"), 1))
+    rows = [n for n in STATE["notices"] if n["show"]]
+    rows.sort(key=lambda n: -n["id"])
+    return raw({"data": rows[(cur - 1) * 5: cur * 5], "total": len(rows)})
+
+
+@route("GET", "/user/stat/getTrafficLog")
+def traffic_log(req, p, u):
+    t = time.localtime()
+    start = int(time.mktime((t.tm_year, t.tm_mon, 1, 0, 0, 0, 0, 0, -1)))
+    rows, day = [], start
+    i = 0
+    while day < now():
+        rows.append({"d": (3 + i % 5) * GB // 2, "u": (1 + i % 3) * GB // 20, "record_at": day,
+                     "server_rate": "1.00" if i % 4 else "1.50", "user_id": u["id"]})
+        day += 86400
+        i += 1
+    rows.reverse()
+    return ok(rows)
+
+
+@route("GET", "/user/server/fetch")
+def servers(req, p, u):
+    if not u["plan_id"]:
+        return ok([])
+    # 和 Xboard 一样：只返回 group_ids 包含用户套餐权限组的节点（不含地址）
+    g = str(user_group(u))
+    return ok([{"id": r["id"], "type": r["type"], "name": r["name"], "rate": r["rate"], "tags": r["tags"],
+                "is_online": 1, "cache_key": f"{r['type']}-{r['id']}", "last_check_at": now() - 30}
+               for r in xboard_server_rows() if r["show"] and g in r["group_ids"]])
+
+
+# ---------- shop
+@route("GET", "/user/plan/fetch")
+def plans(req, p, u):
+    if p.get("id"):
+        pl = find_plan(p["id"])
+        if not pl:
+            raise Fail("订阅计划不存在")
+        return ok(pl)
+    return ok([x for x in STATE["plans"] if x["show"]])
+
+
+def find_coupon(code, plan_id, period):
+    c = next((c for c in STATE["coupons"] if c["code"] == code), None)
+    if not c:
+        raise Fail("优惠券无效")
+    if not (c["started_at"] <= now() <= c["ended_at"]):
+        raise Fail("优惠券已过期" if now() > c["ended_at"] else "优惠券还未到可用时间")
+    if c["limit_plan_ids"] and str(plan_id) not in c["limit_plan_ids"]:
+        raise Fail("该订阅无法使用此优惠码")
+    if c["limit_period"] and period not in c["limit_period"]:
+        raise Fail("该订阅周期无法使用此优惠码")
+    return c
+
+
+@route("POST", "/user/coupon/check")
+def coupon_check(req, p, u):
+    if not p.get("code"):
+        raise Fail("优惠券不能为空", 422)
+    return ok(find_coupon(p["code"], to_int(p.get("plan_id")), p.get("period")))
+
+
+@route("POST", "/user/order/save")
+def order_save(req, p, u):
+    settle_orders()
+    pl = find_plan(p.get("plan_id"))
+    period = p.get("period", "")
+    if not pl:
+        raise Fail("订阅计划不存在", 422)
+    if any(o["status"] in (0, 1) for o in user_orders(u)):
+        raise Fail("您有未付款或开通中的订单，请稍后再试或将其取消")
+    if pl["capacity_limit"] == "Sold out":
+        raise Fail("当前商品已售罄")
+    price = pl.get(period)
+    if price is None:
+        raise Fail("该订阅周期无法进行购买，请选择其他周期")
+    if period == "reset_price" and not u["plan_id"]:
+        raise Fail("订阅已过期或无有效订阅，无法购买重置包")
+    if u["plan_id"] and u["plan_id"] != pl["id"] and period != "reset_price":
+        typ = 3
+    elif period == "reset_price":
+        typ = 4
+    elif u["plan_id"] == pl["id"]:
+        typ = 2
+    else:
+        typ = 1
+    discount = 0
+    coupon_id = None
+    if p.get("coupon_code"):
+        c = find_coupon(p["coupon_code"], pl["id"], period)
+        discount = round(price * c["value"] / 100) if c["type"] == 2 else c["value"]
+        discount = min(discount, price)
+        coupon_id = c["id"]
+    total = price - discount
+    balance_amount = 0
+    if u["balance"] > 0 and total > 0:
+        balance_amount = min(u["balance"], total)
+        u["balance"] -= balance_amount
+        total -= balance_amount
+    o = {
+        "id": len(STATE["orders"]) + 1, "invite_user_id": u["invite_user_id"], "user_id": u["id"],
+        "plan_id": pl["id"], "coupon_id": coupon_id, "payment_id": None, "type": typ,
+        "period": period, "trade_no": gen_trade_no(), "callback_no": None,
+        "total_amount": total, "handling_amount": None, "discount_amount": discount or None,
+        "surplus_amount": None, "refund_amount": None, "balance_amount": balance_amount or None,
+        "surplus_order_ids": None, "status": 0, "commission_status": 0,
+        "commission_balance": 0, "actual_commission_balance": None, "paid_at": None,
+        "created_at": now(), "updated_at": now(),
+    }
+    STATE["orders"].append(o)
+    log(f"下单 {o['trade_no']} {pl['name']} {period} 应付 {total} 分")
+    return ok(o["trade_no"])
+
+
+@route("GET", "/user/order/getPaymentMethod")
+def payment_methods(req, p, u):
+    keys = ("id", "name", "payment", "icon", "handling_fee_fixed", "handling_fee_percent")
+    return ok([{k: m[k] for k in keys} for m in sorted(STATE["payments"], key=lambda m: m["sort"])])
+
+
+@route("POST", "/user/order/checkout")
+def checkout(req, p, u):
+    settle_orders()
+    o = next((o for o in user_orders(u) if o["trade_no"] == p.get("trade_no") and o["status"] == 0), None)
+    if not o:
+        raise Fail("订单不存在或已支付")
+    if o["total_amount"] <= 0:
+        mark_paid(o)
+        return raw({"type": -1, "data": True})
+    m = next((m for m in STATE["payments"] if m["id"] == to_int(p.get("method"))), None)
+    if not m:
+        raise Fail("支付方式不可用")
+    o["payment_id"] = m["id"]
+    fee = None
+    if m["handling_fee_fixed"] or m["handling_fee_percent"]:
+        fee = round(o["total_amount"] * float(m["handling_fee_percent"] or 0) / 100 + (m["handling_fee_fixed"] or 0))
+    o["handling_amount"] = fee
+    if FLAGS["pay_after"] > 0:
+        STATE["pay_at"][o["trade_no"]] = now() + FLAGS["pay_after"]
+    base = req.public_base()
+    if m["payment"] == "AlipayF2F":
+        # 当面付：data 是二维码内容（App 自己画二维码）
+        return raw({"type": 0, "data": f"https://qr.alipay.com/mock{o['trade_no']}"})
+    return raw({"type": 1, "data": f"{base}/pay/{o['trade_no']}?method={m['id']}"})
+
+
+@route("GET", "/user/order/check")
+def order_check(req, p, u):
+    settle_orders()
+    o = next((o for o in user_orders(u) if o["trade_no"] == p.get("trade_no")), None)
+    if not o:
+        raise Fail("订单不存在")
+    return ok(o["status"])
+
+
+@route("GET", "/user/order/detail")
+def order_detail(req, p, u):
+    settle_orders()
+    o = next((o for o in user_orders(u) if o["trade_no"] == p.get("trade_no")), None)
+    if not o:
+        raise Fail("订单不存在或已支付")
+    return ok(order_out(o, with_payment=True))
+
+
+@route("GET", "/user/order/fetch")
+def order_fetch(req, p, u):
+    settle_orders()
+    rows = user_orders(u)
+    if p.get("status") not in (None, ""):
+        rows = [o for o in rows if o["status"] == to_int(p["status"])]
+    return ok([order_out(o) for o in sorted(rows, key=lambda o: -o["created_at"])])
+
+
+@route("POST", "/user/order/cancel")
+def order_cancel(req, p, u):
+    o = next((o for o in user_orders(u) if o["trade_no"] == p.get("trade_no")), None)
+    if not o:
+        raise Fail("订单不存在")
+    if o["status"] != 0:
+        raise Fail("只可以取消待支付订单")
+    o["status"] = 2
+    o["updated_at"] = now()
+    STATE["pay_at"].pop(o["trade_no"], None)
+    if o["balance_amount"]:
+        u["balance"] += o["balance_amount"]
+    return ok(True)
+
+
+# ---------- invite
+@route("GET", "/user/invite/fetch")
+def invite_fetch(req, p, u):
+    codes = [c for c in STATE["invite_codes"].get(u["id"], []) if c["status"] == 0]
+    logs = STATE["commission_logs"].get(u["id"], [])
+    return ok({"codes": codes, "stat": [
+        sum(1 for x in STATE["users"].values() if x["invite_user_id"] == u["id"]),
+        sum(l["get_amount"] for l in logs), 300, u["commission_rate"] or 10, u["commission_balance"],
+    ]})
+
+
+@route("GET", "/user/invite/save")
+def invite_save(req, p, u):
+    codes = STATE["invite_codes"].setdefault(u["id"], [])
+    if len([c for c in codes if c["status"] == 0]) >= 5:
+        raise Fail("已达到创建数量上限")
+    codes.append({"user_id": u["id"], "code": "".join(random.choices(string.ascii_letters + string.digits, k=8)),
+                  "pv": 0, "status": 0, "created_at": now(), "updated_at": now()})
+    return ok(True)
+
+
+@route("GET", "/user/invite/details")
+def invite_details(req, p, u):
+    cur = max(1, to_int(p.get("current"), 1))
+    size = max(10, to_int(p.get("page_size"), 10))
+    logs = sorted(STATE["commission_logs"].get(u["id"], []), key=lambda l: -l["created_at"])
+    return raw({"data": logs[(cur - 1) * size: cur * size], "total": len(logs)})
+
+
+# ---------- ticket
+def ticket_out(t, with_messages):
+    d = {k: t[k] for k in ("id", "level", "reply_status", "status", "subject", "created_at", "updated_at", "user_id")}
+    d["message"] = None
+    if with_messages:
+        d["message"] = [
+            {"id": m["id"], "ticket_id": t["id"], "is_me": m["user_id"] == t["user_id"],
+             "message": m["message"], "created_at": m["created_at"], "updated_at": m["created_at"]}
+            for m in STATE["ticket_messages"] if m["ticket_id"] == t["id"]
+        ]
+    return d
+
+
+def add_msg(ticket, user_id, text):
+    STATE["ticket_messages"].append({"id": STATE["next_msg"], "ticket_id": ticket["id"],
+                                     "user_id": user_id, "message": text, "created_at": now()})
+    STATE["next_msg"] += 1
+    ticket["updated_at"] = now()
+
+
+def staff_autoreply():
+    """用户发言 5 秒后客服自动回复一次，方便测「已回复」状态和刷新。"""
+    for t in STATE["tickets"]:
+        msgs = [m for m in STATE["ticket_messages"] if m["ticket_id"] == t["id"]]
+        if t["status"] == 0 and msgs and msgs[-1]["user_id"] == t["user_id"] and now() - msgs[-1]["created_at"] >= 5:
+            add_msg(t, 0, "您好，这里是客服（Mock 自动回复）。请问使用的是什么设备和系统版本？")
+            t["reply_status"] = 1
+
+
+def my_ticket(u, tid):
+    t = next((t for t in STATE["tickets"] if t["id"] == to_int(tid) and t["user_id"] == u["id"]), None)
+    if not t:
+        raise Fail("工单不存在")
+    return t
+
+
+@route("GET", "/user/ticket/fetch")
+def ticket_fetch(req, p, u):
+    staff_autoreply()
+    if p.get("id"):
+        return ok(ticket_out(my_ticket(u, p["id"]), True))
+    rows = sorted([t for t in STATE["tickets"] if t["user_id"] == u["id"]], key=lambda t: -t["created_at"])
+    return ok([ticket_out(t, False) for t in rows])
+
+
+@route("POST", "/user/ticket/save")
+def ticket_save(req, p, u):
+    if not p.get("subject") or not p.get("message"):
+        raise Fail("工单主题和内容不能为空", 422)
+    if any(t["status"] == 0 and t["user_id"] == u["id"] for t in STATE["tickets"]):
+        raise Fail("存在未关闭的工单")
+    t = {"id": STATE["next_ticket"], "user_id": u["id"], "subject": p["subject"],
+         "level": to_int(p.get("level")), "status": 0, "reply_status": 0,
+         "created_at": now(), "updated_at": now()}
+    STATE["next_ticket"] += 1
+    STATE["tickets"].append(t)
+    add_msg(t, u["id"], p["message"])
+    return ok(True)
+
+
+@route("POST", "/user/ticket/reply")
+def ticket_reply(req, p, u):
+    t = my_ticket(u, p.get("id"))
+    if not p.get("message"):
+        raise Fail("消息不能为空", 422)
+    if t["status"] == 1:
+        raise Fail("工单已关闭，无法回复")
+    add_msg(t, u["id"], p["message"])
+    t["reply_status"] = 0
+    return ok(True)
+
+
+@route("POST", "/user/ticket/close")
+def ticket_close(req, p, u):
+    t = my_ticket(u, p.get("id"))
+    t["status"] = 1
+    t["updated_at"] = now()
+    return ok(True)
+
+
+@route("POST", "/user/ticket/withdraw")
+def ticket_withdraw(req, p, u):
+    return ticket_close(req, p, u)
+
+
+# ---------- gift card
+def gift_card(code):
+    g = STATE["gift_cards"].get((code or "").strip().upper())
+    if not g:
+        raise Fail("礼品卡不存在")
+    return g
+
+
+def gift_info(code, g):
+    info = {"code": code.upper(), "template": {
+        "name": g["name"], "description": g["description"], "type": g["type"],
+        "type_name": g["type_name"], "icon": None, "background_image": None, "theme_color": "#3B82F6"},
+        "status": 0, "status_name": "未使用", "expires_at": now() + 86400 * 30,
+        "usage_count": 0, "max_usage": 100}
+    if g["type"] == 2:
+        info["plan_info"] = find_plan(g["rewards"]["plan_id"])
+    return info
+
+
+@route("POST", "/user/gift-card/check")
+def gift_check(req, p, u):
+    code = p.get("code", "")
+    g = gift_card(code)
+    used = (u["email"], code.upper()) in STATE["gift_used"]
+    return ok({"code_info": gift_info(code, g), "reward_preview": dict(g["rewards"]),
+               "can_redeem": not used, "reason": "您已经使用过该礼品卡" if used else None})
+
+
+@route("POST", "/user/gift-card/redeem")
+def gift_redeem(req, p, u):
+    code = p.get("code", "").strip().upper()
+    g = gift_card(code)
+    if (u["email"], code) in STATE["gift_used"]:
+        raise Fail("您已经使用过该礼品卡")
+    r = g["rewards"]
+    u["balance"] += r.get("balance", 0)
+    u["transfer_enable"] += r.get("transfer_enable", 0)
+    if r.get("reset_package"):
+        u["u"] = u["d"] = 0
+    if r.get("plan_id"):
+        pl = find_plan(r["plan_id"])
+        u["plan_id"] = pl["id"]
+        u["transfer_enable"] = pl["transfer_enable"] * GB
+        u["expired_at"] = max(u["expired_at"] or 0, now()) + r.get("plan_validity_days", 0) * 86400
+    if r.get("expire_days") and u["expired_at"]:
+        u["expired_at"] += r["expire_days"] * 86400
+    STATE["gift_used"].add((u["email"], code))
+    STATE["gift_history"].append({"code": code, "user_id": u["id"], "template_name": g["name"],
+                                  "rewards": r, "created_at": now()})
+    return ok({"message": "兑换成功！", "rewards": dict(r), "invite_rewards": None,
+               "template_name": g["name"]})
+
+
+@route("GET", "/user/gift-card/history")
+def gift_history(req, p, u):
+    rows = [h for h in STATE["gift_history"] if h["user_id"] == u["id"]]
+    return raw({"data": rows, "total": len(rows)})
+
+
+# ---------- knowledge / telegram / comm
+@route("GET", "/user/knowledge/fetch")
+def knowledge(req, p, u):
+    lang = p.get("language") or "zh-CN"
+    if p.get("id"):
+        k = next((k for k in STATE["knowledge"] if k["id"] == to_int(p["id"])), None)
+        if not k:
+            raise Fail("文章不存在", 500)
+        d = {x: k[x] for x in ("id", "category", "title", "body", "updated_at")}
+        # Xboard 会把正文里的 {{subscribeUrl}} 等替换掉；Mock 照做，测试 App 是否把订阅地址暴露在文章里
+        d["body"] = d["body"].replace("{{siteName}}", "Mock Xboard")
+        return ok(d)
+    kw = p.get("keyword") or ""
+    grouped = {}
+    for k in sorted(STATE["knowledge"], key=lambda k: k["sort"]):
+        if k["language"] != lang or not k["show"]:
+            continue
+        if kw and kw not in k["title"] and kw not in k["body"]:
+            continue
+        grouped.setdefault(k["category"], []).append(
+            {x: k[x] for x in ("id", "category", "title", "body", "updated_at")})
+    return ok(grouped)
+
+
+@route("GET", "/user/knowledge/getCategory")
+def knowledge_cat(req, p, u):
+    return ok(sorted({k["category"] for k in STATE["knowledge"]}))
+
+
+@route("GET", "/user/telegram/getBotInfo")
+def bot_info(req, p, u):
+    return ok({"username": "mock_xboard_bot"})
+
+
+@route("GET", "/user/comm/config")
+def user_comm_config(req, p, u):
+    return ok({"is_telegram": 1, "telegram_discuss_link": "https://t.me/mock_group",
+               "stripe_pk": None, "withdraw_methods": ["支付宝", "USDT"], "withdraw_close": 0,
+               "currency": "CNY", "currency_symbol": "¥", "commission_distribution_enable": 0,
+               "commission_distribution_l1": None, "commission_distribution_l2": None,
+               "commission_distribution_l3": None})
+
+
+# ---------------------------------------------------------------------------
+# HTTP
+# ---------------------------------------------------------------------------
+PAY_PAGE = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>模拟收银台</title>
+<style>body{{font-family:sans-serif;max-width:420px;margin:40px auto;padding:0 16px;text-align:center}}
+a.b{{display:block;margin:12px 0;padding:14px;border-radius:10px;background:#1677ff;color:#fff;text-decoration:none}}
+a.c{{background:#999}}</style></head><body>
+<h2>模拟收银台（{method}）</h2><p>订单号 {trade_no}</p><p style="font-size:28px">¥{amount}</p>
+<p>{hint}</p>
+<a class="b" href="/pay/{trade_no}/done">模拟支付成功</a>
+<a class="b c" href="/pay/{trade_no}/cancel">放弃支付（返回 App）</a>
+</body></html>"""
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "MockXboard/1.0"
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, fmt, *args):
+        if not FLAGS["quiet"]:
+            sys.stderr.write("%s %s\n" % (time.strftime("%H:%M:%S"), fmt % args))
+
+    def public_base(self):
+        if FLAGS["public_url"]:
+            return FLAGS["public_url"].rstrip("/")
+        proto = self.headers.get("X-Forwarded-Proto") or ("https" if getattr(self.server, "tls", False) else "http")
+        host = self.headers.get("X-Forwarded-Host") or self.headers.get("Host") or "127.0.0.1"
+        return f"{proto}://{host}"
+
+    def send(self, code, body, ctype="application/json; charset=utf-8", extra=None):
+        data = body if isinstance(body, bytes) else (
+            json.dumps(body, ensure_ascii=False).encode() if not isinstance(body, str) else body.encode())
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers",
+                         "Authorization, Content-Type, Accept, X-Client-Ts, X-Client-Nonce, X-Client-Sign, X-Client-Version")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Expose-Headers", "subscription-userinfo, Date")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(data)
+
+    def do_OPTIONS(self):
+        self.send(204, b"", "text/plain")
+
+    def do_HEAD(self):
+        self.do_GET()
+
+    def do_GET(self):
+        self.dispatch("GET")
+
+    def do_POST(self):
+        self.dispatch("POST")
+
+    def params(self, method):
+        u = urlparse(self.path)
+        p = {k: v[-1] for k, v in parse_qs(u.query, keep_blank_values=True).items()}
+        if method == "POST":
+            n = int(self.headers.get("Content-Length") or 0)
+            body = self.rfile.read(n).decode("utf-8", "replace") if n else ""
+            ctype = self.headers.get("Content-Type", "")
+            if "json" in ctype and body.strip():
+                try:
+                    j = json.loads(body)
+                    if isinstance(j, dict):
+                        p.update({k: ("" if v is None else v) for k, v in j.items()})
+                except ValueError:
+                    pass
+            elif body:
+                p.update({k: v[-1] for k, v in parse_qs(body, keep_blank_values=True).items()})
+        return u.path, p
+
+    def dispatch(self, method):
+        try:
+            path, p = self.params(method)
+            if FLAGS["slow"]:
+                time.sleep(float(FLAGS["slow"]))
+            if path.startswith("/__mock/"):
+                return self.mock_admin(path, p)
+            if path.startswith("/s/"):
+                return self.subscription(path[3:].split("/")[0])
+            if path.startswith("/pay/"):
+                return self.pay_page(path)
+            if path in ("/sites.json", "/sites.txt", "/api/v1/x/sites") and method == "GET":
+                if FLAGS["fail_rate"] and random.random() < float(FLAGS["fail_rate"]) and \
+                        (not FLAGS["fail_paths"] or "sites" in str(FLAGS["fail_paths"])):
+                    return self.send(500, "error\n", "text/plain")
+                return self.send(200, sites_envelope() + "\n", "text/plain; charset=utf-8",
+                                 {"Cache-Control": "public, max-age=300"})
+            if path in ("/nodes.json", "/nodes.txt", "/api/v1/x/nodes") and method == "GET":
+                if FLAGS["fail_rate"] and random.random() < float(FLAGS["fail_rate"]) and \
+                        (not FLAGS["fail_paths"] or "nodes" in str(FLAGS["fail_paths"])):
+                    return self.send(500, "error\n", "text/plain")
+                return self.send(200, nodes_envelope() + "\n", "text/plain; charset=utf-8",
+                                 {"Cache-Control": "public, max-age=300"})
+            if path.startswith(f"/api/v2/{MOCK_ADMIN_PATH}/"):
+                if self.headers.get("Authorization", "") != f"Bearer {MOCK_ADMIN_TOKEN}":
+                    return self.send(403, {"message": "Unauthorized"})
+                sub = path[len(f"/api/v2/{MOCK_ADMIN_PATH}"):]
+                if sub == "/server/manage/getNodes" and method == "GET":
+                    return self.send(200, {"status": "success", "message": "操作成功", "data": xboard_server_rows()})
+                if sub == "/server/group/fetch" and method == "GET":
+                    return self.send(200, {"status": "success", "message": "操作成功", "data": XB_GROUPS})
+                return self.send(404, {"message": "Not Found"})
+            if path in ("/", "/api/v1", "/api/v1/"):
+                return self.send(200, "Mock Xboard OK\n", "text/plain; charset=utf-8")
+            if not path.startswith("/api/v1/"):
+                return self.send(404, {"status": "fail", "message": "Not Found", "data": None, "error": None})
+            api = path[len("/api/v1"):]
+            entry = ROUTES.get((method, api))
+            if not entry:
+                other = "POST" if method == "GET" else "GET"
+                if (other, api) in ROUTES:
+                    return self.send(405, {"status": "fail", "message": "Method Not Allowed", "data": None, "error": None})
+                return self.send(404, {"status": "fail", "message": "Not Found", "data": None, "error": None})
+            if FLAGS["fail_rate"] and random.random() < float(FLAGS["fail_rate"]):
+                paths = [x for x in str(FLAGS["fail_paths"]).split(",") if x]
+                if not paths or any(x in api for x in paths):
+                    return self.send(500, {"status": "fail", "message": "服务器内部错误（Mock 注入）", "data": None, "error": None})
+            fn, need_auth = entry
+            with LOCK:
+                user = None
+                if need_auth:
+                    user = self.auth_user()
+                    if user is None:
+                        return self.send(403, {"status": "fail", "message": "未登录或登陆已过期", "data": None, "error": None})
+                try:
+                    code, body = fn(self, p, user)
+                except Fail as e:
+                    code, body = e.code, {"status": "fail", "message": e.message, "data": None, "error": e.error}
+            self.send(code, body)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        except Exception as e:  # noqa
+            import traceback
+            traceback.print_exc()
+            self.send(500, {"status": "fail", "message": f"Mock 内部错误: {e}", "data": None, "error": None})
+
+    def auth_user(self):
+        if FLAGS["expire_session"]:
+            return None
+        h = self.headers.get("Authorization", "")
+        tok = h[7:] if h.lower().startswith("bearer ") else h
+        s = STATE["sessions"].get(tok)
+        if not s:
+            return None
+        s["last_used_at"] = now()
+        return STATE["users"].get(s["email"])
+
+    def subscription(self, token):
+        with LOCK:
+            user = next((u for u in STATE["users"].values() if u["token"] == token), None)
+        if FLAGS["sub_status"] != 200:
+            return self.send(int(FLAGS["sub_status"]), "error\n", "text/plain")
+        if not user:
+            return self.send(403, {"status": "fail", "message": "token is error", "data": None, "error": None})
+        if not user["plan_id"] or (user["expired_at"] and user["expired_at"] < now()):
+            # Xboard 对无套餐 / 过期用户返回空节点列表的配置；Mock 用 403 区分
+            return self.send(403, {"status": "fail", "message": "订阅已过期", "data": None, "error": None})
+        body = "" if FLAGS["empty_sub"] else clash_yaml(user)
+        info = (f"upload={user['u']}; download={user['d']}; total={user['transfer_enable']}; "
+                f"expire={user['expired_at'] or 0}")
+        self.send(200, body, "text/yaml; charset=utf-8", {
+            "subscription-userinfo": info,
+            "profile-update-interval": "24",
+            "content-disposition": "attachment;filename*=UTF-8''Mock%20Xboard",
+        })
+
+    def pay_page(self, path):
+        parts = path.strip("/").split("/")
+        trade_no = parts[1] if len(parts) > 1 else ""
+        with LOCK:
+            o = next((o for o in STATE["orders"] if o["trade_no"] == trade_no), None)
+            if not o:
+                return self.send(404, "订单不存在", "text/plain; charset=utf-8")
+            if len(parts) > 2 and parts[2] == "done":
+                mark_paid(o)
+                return self.send(200, "<h2 style='text-align:center;margin-top:60px'>支付成功，请返回 App</h2>",
+                                 "text/html; charset=utf-8")
+            if len(parts) > 2 and parts[2] == "cancel":
+                return self.send(200, "<h2 style='text-align:center;margin-top:60px'>已放弃，请返回 App</h2>",
+                                 "text/html; charset=utf-8")
+            m = next((m for m in STATE["payments"] if m["id"] == o.get("payment_id")), {"name": "?"})
+            amount = (o["total_amount"] + (o["handling_amount"] or 0)) / 100
+            hint = ("USDT（TRC20）：请向收款地址 TMockAddressxxxxxxxxxxxxxxxxxxxx 转账 %.2f USDT（模拟）" % (amount / 7.2)
+                    if "USDT" in m["name"].upper() else
+                    ("%d 秒后自动到账（--pay-after）" % FLAGS["pay_after"] if FLAGS["pay_after"] else "需要手动点「模拟支付成功」"))
+            html = PAY_PAGE.format(method=m["name"], trade_no=trade_no, amount="%.2f" % amount, hint=hint)
+        self.send(200, html, "text/html; charset=utf-8")
+
+    def mock_admin(self, path, p):
+        global STATE
+        with LOCK:
+            if path == "/__mock/reset":
+                STATE = initial_state()
+                return self.send(200, {"ok": True})
+            if path == "/__mock/set":
+                for k, v in p.items():
+                    if k not in FLAGS:
+                        return self.send(400, {"ok": False, "error": f"unknown flag {k}"})
+                    cur = FLAGS[k]
+                    if isinstance(cur, bool):
+                        FLAGS[k] = v.lower() in ("1", "true", "yes", "on")
+                    elif isinstance(cur, int):
+                        FLAGS[k] = int(v)
+                    elif isinstance(cur, float):
+                        FLAGS[k] = float(v)
+                    else:
+                        FLAGS[k] = v
+                log(f"开关已更新：{p}")
+                return self.send(200, {"ok": True, "flags": FLAGS})
+            if path == "/__mock/state":
+                return self.send(200, {
+                    "flags": FLAGS,
+                    "users": {e: {k: u[k] for k in ("id", "plan_id", "expired_at", "balance", "commission_balance", "u", "d", "transfer_enable")}
+                              for e, u in STATE["users"].items()},
+                    "sessions": len(STATE["sessions"]),
+                    "orders": [{k: o[k] for k in ("trade_no", "status", "total_amount", "period")} for o in STATE["orders"]],
+                    "email_code": EMAIL_CODE,
+                })
+            if path.startswith("/__mock/pay/"):
+                o = next((o for o in STATE["orders"] if o["trade_no"] == path.rsplit("/", 1)[-1]), None)
+                if not o:
+                    return self.send(404, {"ok": False})
+                mark_paid(o)
+                return self.send(200, {"ok": True})
+        return self.send(404, {"ok": False})
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Mock Xboard 面板（测试用）")
+    ap.add_argument("--host", default="0.0.0.0")
+    ap.add_argument("--port", type=int, default=8787)
+    ap.add_argument("--public-url", default="", help="订阅 / 收银台链接的外部地址，例如 https://xxx.trycloudflare.com")
+    ap.add_argument("--slow", type=float, default=0.0, help="每个请求延迟秒数")
+    ap.add_argument("--fail-rate", type=float, default=0.0, help="随机 500 概率 0~1")
+    ap.add_argument("--fail-paths", default="", help="只对这些路径注入 500，逗号分隔，如 getSubscribe,order")
+    ap.add_argument("--empty-sub", action="store_true", help="订阅返回空内容")
+    ap.add_argument("--sub-status", type=int, default=200, help="订阅接口状态码")
+    ap.add_argument("--expire-session", action="store_true", help="所有登录接口返回 403")
+    ap.add_argument("--pay-after", type=int, default=8, help="checkout 后几秒自动到账，0=只能手动")
+    ap.add_argument("--email-verify", action="store_true", help="注册需要邮箱验证码（固定 123456）")
+    ap.add_argument("--invite-force", action="store_true", help="注册必须填邀请码（MOCK8888）")
+    ap.add_argument("--tls-cert", default="", help="可选：证书文件，开启 https")
+    ap.add_argument("--tls-key", default="", help="可选：私钥文件")
+    ap.add_argument("--quiet", action="store_true")
+    a = ap.parse_args()
+    FLAGS.update(slow=a.slow, fail_rate=a.fail_rate, fail_paths=a.fail_paths, empty_sub=a.empty_sub,
+                 sub_status=a.sub_status, expire_session=a.expire_session, pay_after=a.pay_after,
+                 email_verify=a.email_verify, invite_force=a.invite_force, public_url=a.public_url,
+                 quiet=a.quiet)
+    srv = ThreadingHTTPServer((a.host, a.port), Handler)
+    srv.tls = False
+    if a.tls_cert:
+        import ssl
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx.load_cert_chain(a.tls_cert, a.tls_key or None)
+        srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
+        srv.tls = True
+    scheme = "https" if srv.tls else "http"
+    print(f"Mock Xboard 已启动：{scheme}://{a.host}:{a.port}   测试账号 demo@example.com / 12345678", flush=True)
+    print(f"「发现」页站点文档测试公钥（SITES_PUBKEY）：{SITES_TEST_PUBKEY}", flush=True)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == "__main__":
+    main()

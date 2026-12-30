@@ -14,17 +14,27 @@ import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/flclash_bridge.dart' show FlClashBridge, qaTickProvider;
+
 class FlClashExtras {
   FlClashExtras._();
 
   /// 已连接时长；未连接返回 null。每秒刷新（FlClash 自己的计时器）。
   static Duration? watchRunTime(WidgetRef ref) {
+    if (FlClashBridge.qa case final q?) {
+      ref.watch(qaTickProvider);
+      return q.running ? const Duration(minutes: 12, seconds: 34) : null;
+    }
     final ms = ref.watch(runTimeProvider);
     return ms == null ? null : Duration(milliseconds: ms);
   }
 
   /// 实时网速（字节/秒）。只在 App 前台可见时有数据（FlClash 后台会停采样）。
   static ({num up, num down}) watchSpeed(WidgetRef ref) {
+    if (FlClashBridge.qa case final q?) {
+      ref.watch(qaTickProvider);
+      return q.running ? (up: 48 * 1024, down: 2621440) : (up: 0, down: 0);
+    }
     final list = ref.watch(trafficsProvider).list;
     if (list.isEmpty) return (up: 0, down: 0);
     final last = list.last;
@@ -33,6 +43,10 @@ class FlClashExtras {
 
   /// 「绕过国内常用应用」是否开启（分应用代理 = 黑名单模式，且包含预设里的 App）。
   static bool watchBypassApps(WidgetRef ref, List<String> packages) {
+    if (FlClashBridge.qa case final q?) {
+      ref.watch(qaTickProvider);
+      return q.bypassApps;
+    }
     final ac = ref.watch(
       vpnSettingProvider.select((s) => s.accessControlProps),
     );
@@ -45,6 +59,11 @@ class FlClashExtras {
   /// 在高级界面里自己加的）。关闭：只移除 [packages]，列表空了就关掉分应用代理。
   /// 改完要断开再连接才生效（VPN 建立时才读取这个列表）。
   static void setBypassApps(WidgetRef ref, List<String> packages, bool enable) {
+    if (FlClashBridge.qa case final q?) {
+      q.bypassApps = enable;
+      ref.read(qaTickProvider.notifier).bump();
+      return;
+    }
     ref.read(vpnSettingProvider.notifier).update((s) {
       final ac = s.accessControlProps;
       final set = {...ac.rejectList};

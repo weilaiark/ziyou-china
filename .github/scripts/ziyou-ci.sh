@@ -23,6 +23,11 @@ case "$phase" in
         dart --packages=.dart_tool/package_config.json "$t" || { echo "FAILED: $t"; fail=1; }
       done
       exit $fail'
+    rc=$?
+    # Widget / screenshot / flow tests against the mock panel. Their result is
+    # in the report (qa step) but doesn't block the builds.
+    bash .github/scripts/ziyou-qa.sh || echo "::warning::QA tests reported problems, see the build report"
+    exit $rc
     ;;
   signing)
     if [ "${PLATFORM:-}" = "android" ] && [ -n "${KEYSTORE_BASE64:-}" ]; then

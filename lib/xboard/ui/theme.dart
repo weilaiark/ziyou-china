@@ -196,6 +196,13 @@ class XbText {
   );
 }
 
+/// Tests only (test/xboard_qa): font family bundled by the screenshot tests,
+/// so text renders as real glyphs instead of test boxes. null in the app.
+String? debugXbFontFamily;
+
+/// Tests only: extra fallback families (e.g. an emoji font). Empty in the app.
+List<String> debugXbFontFallback = const [];
+
 ThemeData xbThemeData(Brightness brightness) {
   final x = XbPalette.of(brightness);
   final scheme = ColorScheme.fromSeed(
@@ -207,7 +214,10 @@ ThemeData xbThemeData(Brightness brightness) {
     useMaterial3: true,
     // Round 7: system fonts first; these only help desktops missing a
     // script (Persian / Arabic / Thai). Nothing is bundled.
-    fontFamilyFallback: kFontFallback,
+    fontFamily: debugXbFontFamily,
+    fontFamilyFallback: debugXbFontFallback.isEmpty
+        ? kFontFallback
+        : [...kFontFallback, ...debugXbFontFallback],
     colorScheme: scheme,
     brightness: brightness,
     scaffoldBackgroundColor: x.bg,
