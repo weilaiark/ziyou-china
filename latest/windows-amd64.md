@@ -1,8 +1,8 @@
 # windows-amd64: success
 
-- commit: d7e85d32707d733ad49ae3c158e695ecffaa601e
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52791200912 (attempt 1)
-- time: 2026-12-30T17:01:50Z
+- commit: 50b1c5664f1a8c67a23dcc31b18fe265d37b8728
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52805447402 (attempt 1)
+- time: 2026-12-30T18:09:07Z
 
 ## steps
 ```
@@ -21,7 +21,7 @@ package: success
 upload: success
 ```
 
-## deps (exit 0, 82 lines)
+## deps (exit 0, 73 lines)
 ```
   sqflite_platform_interface 2.4.4 (2.4.4+1 available)
   sqlite3 3.9.3 (3.9.5 available)
@@ -40,7 +40,7 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## package (exit 0, 6059 lines)
+## package (exit 0, 6046 lines)
 ```
 Warning: A message named "StopExtraction" has not been defined for the "chineseSimplified" language. Will use the English message from Default.isl.
 Warning: A message named "VerificationFileHashIncorrect" has not been defined for the "chineseSimplified" language. Will use the English message from Default.isl.
@@ -51,21 +51,21 @@ Warning: A message named "VerificationKeyNotFound" has not been defined for the 
 Warning: A message named "VerificationSignatureDoesntExist" has not been defined for the "chineseSimplified" language. Will use the English message from Default.isl.
 Warning: A message named "VerificationSignatureInvalid" has not been defined for the "chineseSimplified" language. Will use the English message from Default.isl.
 
-Successful compile (29.828 sec). Resulting Setup program filename is:
-D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261230.d7e85d3-windows-amd64-setup.exe
-# remove D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261230.d7e85d3-windows-amd64-setup_exe and D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261230.d7e85d3-windows-amd64-setup.iss
-# zip the contents of D:\a\ziyou-china\ziyou-china\build/windows/x64/runner/Release into D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261230.d7e85d3-windows-amd64-portable.zip
-56b16b3c50c3509742907c9eb1b5e1d0b02a4d3650e2253cae3e6112ba3dd7c2  FlClash-0.9.7-nightly.20261230.d7e85d3-windows-amd64-setup.exe
-0dcfd1c3cd231f9b33e1ed14dc1ed7a661ed9ccadc270b837a677689ef84e0df  FlClash-0.9.7-nightly.20261230.d7e85d3-windows-amd64-portable.zip
+Successful compile (27.875 sec). Resulting Setup program filename is:
+D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261230.50b1c56-windows-amd64-setup.exe
+# remove D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261230.50b1c56-windows-amd64-setup_exe and D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261230.50b1c56-windows-amd64-setup.iss
+# zip the contents of D:\a\ziyou-china\ziyou-china\build/windows/x64/runner/Release into D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261230.50b1c56-windows-amd64-portable.zip
+8986592fc908879e2cebdc2d3615e288581ffc9dcd1eb00646c065873879b83e  FlClash-0.9.7-nightly.20261230.50b1c56-windows-amd64-setup.exe
+b9b6d30ed98bb5da7ba21ad393c520f99a3199bd624cae515c3912e935c93378  FlClash-0.9.7-nightly.20261230.50b1c56-windows-amd64-portable.zip
 ```
 
 ## dist
 ```
-total 96793
-drwxr-xr-x 1 runneradmin 197121        0 Dec 30 17:01 .
-drwxr-xr-x 1 runneradmin 197121        0 Dec 30 17:00 ..
--rw-r--r-- 1 runneradmin 197121      261 Dec 30 17:01 FlClash-0.9.7-nightly.20261230.d7e85d3-SHA256SUMS
--rw-r--r-- 1 runneradmin 197121 59858622 Dec 30 17:01 FlClash-0.9.7-nightly.20261230.d7e85d3-windows-amd64-portable.zip
--rwxr-xr-x 1 runneradmin 197121 39238722 Dec 30 17:01 FlClash-0.9.7-nightly.20261230.d7e85d3-windows-amd64-setup.exe
--rw-r--r-- 1 runneradmin 197121      912 Dec 30 17:01 manifest.json
+total 96789
+drwxr-xr-x 1 runneradmin 197121        0 Dec 30 18:09 .
+drwxr-xr-x 1 runneradmin 197121        0 Dec 30 18:07 ..
+-rw-r--r-- 1 runneradmin 197121      261 Dec 30 18:09 FlClash-0.9.7-nightly.20261230.50b1c56-SHA256SUMS
+-rw-r--r-- 1 runneradmin 197121 59851406 Dec 30 18:09 FlClash-0.9.7-nightly.20261230.50b1c56-windows-amd64-portable.zip
+-rwxr-xr-x 1 runneradmin 197121 39236060 Dec 30 18:09 FlClash-0.9.7-nightly.20261230.50b1c56-windows-amd64-setup.exe
+-rw-r--r-- 1 runneradmin 197121      912 Dec 30 18:09 manifest.json
 ```
