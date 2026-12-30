@@ -258,10 +258,12 @@ Future<void> _screens(
     if (card.evaluate().isEmpty) {
       QaReport.fail('home: current node card not found');
     } else {
+      await catalogDiag(t, '$tag nodes sheet');
       await t.tap(card.first);
       await settle(t, frames: 12);
       await snap('nodes_sheet');
       final locked = find.byType(LockedNodeTile);
+      await scrollTo(t, locked);
       if (locked.evaluate().isEmpty) {
         QaReport.fail('nodes sheet: no locked premium nodes shown');
       } else {
@@ -407,7 +409,7 @@ Future<void> _screens(
 
   // -------------------------------------------------------------- discover
   if (want('discover')) {
-    await open(const DiscoverTab(), frames: 25);
+    await open(const Scaffold(body: DiscoverTab()), frames: 25);
     await snap('discover');
   }
 

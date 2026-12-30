@@ -200,8 +200,11 @@ class XbText {
 /// so text renders as real glyphs instead of test boxes. null in the app.
 String? debugXbFontFamily;
 
-/// Tests only: extra fallback families (e.g. an emoji font). Empty in the app.
-List<String> debugXbFontFallback = const [];
+/// Tests only: replaces the fallback list with the families the tests
+/// actually loaded. (In `flutter test` an unknown family such as 'Noto Sans'
+/// resolves to the box-glyph test font, which then hides the CJK font.)
+/// null in the app.
+List<String>? debugXbFontFallback;
 
 ThemeData xbThemeData(Brightness brightness) {
   final x = XbPalette.of(brightness);
@@ -215,9 +218,7 @@ ThemeData xbThemeData(Brightness brightness) {
     // Round 7: system fonts first; these only help desktops missing a
     // script (Persian / Arabic / Thai). Nothing is bundled.
     fontFamily: debugXbFontFamily,
-    fontFamilyFallback: debugXbFontFallback.isEmpty
-        ? kFontFallback
-        : [...kFontFallback, ...debugXbFontFallback],
+    fontFamilyFallback: debugXbFontFallback ?? kFontFallback,
     colorScheme: scheme,
     brightness: brightness,
     scaffoldBackgroundColor: x.bg,

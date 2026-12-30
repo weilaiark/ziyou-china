@@ -127,53 +127,69 @@ Future<void> _flow(WidgetTester t, IssueCollector issues) async {
   await t.pump();
   await snap('register_filled');
   await tapText(t, tr('注册并登录'), step: 'register submit');
-  await settle(t, frames: 30);
+  await waitFor(t, () => session.loggedIn);
+  await settle(t, frames: 10);
   check(session.loggedIn, 'registered and logged in ($email)');
   await snap('home_no_plan');
+  // Announcement popup (mock notice with popup tag) covers the home page.
+  if (await waitFor(t, () => hasText(tr('知道了')), frames: 20)) {
+    await tapText(t, tr('知道了'), last: true, step: 'close notice popup');
+    await settle(t, frames: 6);
+  }
 
   // 3. no plan -> connect sends to store
   final btn = byTypeName('_ConnectButton');
   if (btn.evaluate().isNotEmpty) {
     await t.tap(btn.first);
-    await settle(t, frames: 10);
+    await waitFor(t, () => find.byType(StoreTab).evaluate().isNotEmpty);
+    await settle(t, frames: 25); // toast fades, plans load
   } else {
     QaReport.fail('connect button not found');
   }
   check(
-    find.byType(StoreTab).evaluate().isNotEmpty && hasText(tr('立即订购')),
+    find.byType(StoreTab).evaluate().isNotEmpty,
     'no plan: connect opens the store',
+  );
+  check(
+    await waitFor(t, () => hasText(tr('立即订购'))),
+    'store shows the order button',
   );
   await snap('store');
 
   // 4. buy plan 1 (Alipay QR)
   await tapText(t, tr('立即订购'), step: 'order plan');
-  await settle(t, frames: 12);
-  check(find.byType(CheckoutPage).evaluate().isNotEmpty, 'checkout page');
+  check(
+    await waitFor(t, () => find.byType(CheckoutPage).evaluate().isNotEmpty),
+    'checkout page',
+  );
+  await settle(t, frames: 6);
   await snap('checkout');
   await tapText(t, tr('提交订单'), step: 'submit order');
-  await settle(t, frames: 15);
   check(
-    find.byType(PayPage).evaluate().isNotEmpty,
+    await waitFor(t, () => find.byType(PayPage).evaluate().isNotEmpty),
     'order created -> pay page',
   );
+  await waitFor(t, () => hasText('支付宝'), frames: 40);
   await tapText(t, '支付宝', step: 'choose alipay');
   await tapText(t, tr('立即支付'), step: 'pay now');
   await settle(t, frames: 12);
   await snap('pay_qr');
   check(mockPayLatest() != null, 'mock marks the order paid');
-  await settle(t, frames: 40);
-  check(hasText(tr('支付成功')), 'app notices the payment');
+  check(
+    await waitFor(t, () => hasText(tr('支付成功')), frames: 150),
+    'app notices the payment',
+  );
   await snap('paid');
   if (hasText(tr('好的'))) await tapText(t, tr('好的'));
-  await settle(t, frames: 30);
   check(
-    session.subscribe?.hasPlan ?? false,
+    await waitFor(t, () => session.subscribe?.hasPlan ?? false),
     'subscription has a plan after paying',
   );
   check(
-    core.nodes.isNotEmpty,
+    await waitFor(t, () => core.nodes.isNotEmpty, frames: 120),
     'nodes synced after paying (${core.nodes.length})',
   );
+  await catalogDiag(t, 'flow after paying');
   check(
     !core.nodes.any((x) => x.name.contains('IPLC')),
     'basic plan: premium nodes not in the config',
@@ -185,12 +201,16 @@ Future<void> _flow(WidgetTester t, IssueCollector issues) async {
   if (btn.evaluate().isNotEmpty) {
     await t.tap(btn.first);
     await settle(t, frames: 8);
-    if (hasText(tr('知道了，继续'))) {
+    if (await waitFor(
+          t,
+          () => hasText(tr('知道了，继续')) || core.running,
+          frames: 30,
+        ) &&
+        hasText(tr('知道了，继续'))) {
       await tapText(t, tr('知道了，继续'));
-      await settle(t, frames: 12);
     }
   }
-  check(core.running, 'connected');
+  check(await waitFor(t, () => core.running), 'connected');
   await snap('connected');
 
   // 6. node list with locked premium nodes -> unlock -> upgrade
@@ -200,6 +220,7 @@ Future<void> _flow(WidgetTester t, IssueCollector issues) async {
     await settle(t, frames: 15);
   }
   final locked = find.byType(LockedNodeTile);
+  await scrollTo(t, locked);
   check(
     locked.evaluate().isNotEmpty,
     'locked premium nodes listed (${locked.evaluate().length})',
@@ -220,18 +241,26 @@ Future<void> _flow(WidgetTester t, IssueCollector issues) async {
     );
     await snap('upgrade_checkout');
     await tapText(t, tr('提交订单'), step: 'submit upgrade');
-    await settle(t, frames: 15);
+    await waitFor(t, () => hasText('支付宝'), frames: 60);
     await tapText(t, '支付宝', step: 'choose alipay 2');
     await tapText(t, tr('立即支付'), step: 'pay now 2');
     await settle(t, frames: 12);
     check(mockPayLatest() != null, 'upgrade order paid');
-    await settle(t, frames: 40);
-    check(hasText(tr('支付成功')), 'upgrade payment noticed');
-    if (hasText(tr('好的'))) await tapText(t, tr('好的'));
-    await settle(t, frames: 40);
-    check(session.subscribe?.plan?.id == 2, 'plan is now 高级版 (id 2)');
     check(
-      core.nodes.any((x) => x.name.contains('IPLC')),
+      await waitFor(t, () => hasText(tr('支付成功')), frames: 150),
+      'upgrade payment noticed',
+    );
+    if (hasText(tr('好的'))) await tapText(t, tr('好的'));
+    check(
+      await waitFor(t, () => session.subscribe?.plan?.id == 2),
+      'plan is now 高级版 (id 2)',
+    );
+    check(
+      await waitFor(
+        t,
+        () => core.nodes.any((x) => x.name.contains('IPLC')),
+        frames: 120,
+      ),
       'premium nodes in the synced config after upgrade',
     );
     final ev = NodeCatalogService.instance.unlockEvent;
@@ -270,8 +299,8 @@ Future<void> _flow(WidgetTester t, IssueCollector issues) async {
   if (hasText(tr('退出登录'))) {
     await tapText(t, tr('退出登录'), last: true, step: 'logout confirm');
   }
-  await settle(t, frames: 20);
-  check(!session.loggedIn, 'logged out');
+  check(await waitFor(t, () => !session.loggedIn), 'logged out');
+  await settle(t, frames: 10);
   check(
     !core.running && core.nodes.isEmpty,
     'core stopped and nodes cleared on logout',

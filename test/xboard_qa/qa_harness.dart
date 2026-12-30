@@ -13,7 +13,9 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:fl_clash/xboard/core/flclash_bridge.dart';
 import 'package:fl_clash/xboard/core/geodata.dart';
+import 'package:fl_clash/xboard/core/anti_block.dart' show PanelDomains;
 import 'package:fl_clash/xboard/core/net_security.dart';
+import 'package:fl_clash/xboard/core/node_catalog.dart';
 import 'package:fl_clash/xboard/core/session.dart';
 import 'package:fl_clash/xboard/core/telemetry.dart';
 import 'package:fl_clash/xboard/l10n/strings.dart';
@@ -228,8 +230,15 @@ Future<void> loadQaFonts() async {
     }
   }
   if (loaded.contains('QaSans')) debugXbFontFamily = 'QaSans';
+  // Only families that are really loaded: an unknown name falls back to the
+  // test font (boxes) before the CJK font gets a chance (iteration 3 shots).
   debugXbFontFallback = [
-    if (loaded.contains('Noto Color Emoji')) 'Noto Color Emoji',
+    for (final f in [
+      'Noto Sans CJK SC',
+      'Noto Sans Arabic',
+      'Noto Color Emoji',
+    ])
+      if (loaded.contains(f)) f,
   ];
   // ignore: avoid_print
   print('QA fonts loaded: $loaded');
@@ -361,6 +370,22 @@ Future<void> settle(WidgetTester t, {int frames = 12}) async {
   }
 }
 
+/// Pumps (100 ms frames + real I/O ticks) until [cond] holds or [frames]
+/// frames passed. Network-backed steps (order, payment polling, sync) finish
+/// after a varying number of frames, a fixed settle() was too short.
+Future<bool> waitFor(
+  WidgetTester t,
+  bool Function() cond, {
+  int frames = 80,
+}) async {
+  for (var i = 0; i < frames; i++) {
+    if (cond()) return true;
+    await t.pump(const Duration(milliseconds: 100));
+    await realTick(t);
+  }
+  return cond();
+}
+
 /// A few real milliseconds for pending real I/O.
 Future<void> realTick(WidgetTester t) async {
   await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 3)));
@@ -437,8 +462,15 @@ Future<void> shot(WidgetTester t, String name, IssueCollector issues) async {
     QaReport.add(
       'shot $name${found.isEmpty ? '' : '  ISSUES: ${found.join(' | ')}'}',
     );
-  } catch (e) {
-    QaReport.fail('shot $name: ${'$e'.split('\n').first}');
+  } catch (e, st) {
+    final where = '$st'
+        .split('\n')
+        .where(
+          (l) => l.contains('package:fl_clash') || l.contains('flutter/src'),
+        )
+        .take(4)
+        .join(' <- ');
+    QaReport.fail('shot $name: ${'$e'.split('\n').first}  AT $where');
   }
   if (found.isNotEmpty) QaReport.failures++;
 }
@@ -532,4 +564,38 @@ void qaMockChannels(WidgetTester t) {
     const MethodChannel('plugins.flutter.io/path_provider'),
     (call) async => tmp,
   );
+}
+
+// ---------------------------------------------------------- diagnostics
+
+/// Forces a node-catalog refresh and reports what the app sees (locked
+/// premium nodes need: catalog doc + plans + the user's group).
+Future<void> catalogDiag(WidgetTester t, String where) async {
+  final c = NodeCatalogService.instance;
+  try {
+    await drive(t, c.refresh(force: true), maxSteps: 600);
+  } catch (e) {
+    QaReport.add('catalog[$where] refresh threw: $e');
+  }
+  await settle(t, frames: 4);
+  QaReport.add(
+    'catalog[$where] enabled=${c.enabled} urls=${NodeCatalogService.urls} '
+    'panels=${PanelDomains.all} doc=${c.doc?.nodes.length} '
+    'failed=${c.lastRefreshFailed} plans=${c.plans.length} '
+    'group=${c.userGroupId} active=${c.planActive}',
+  );
+}
+
+/// The node sheet's list is lazy: locked premium nodes sit below the usable
+/// ones and are not built until scrolled to. Scrolls the last Scrollable
+/// until [f] shows up; false when it never does.
+Future<bool> scrollTo(WidgetTester t, Finder f, {int steps = 15}) async {
+  for (var i = 0; i < steps; i++) {
+    if (f.evaluate().isNotEmpty) return true;
+    final s = find.byType(Scrollable);
+    if (s.evaluate().isEmpty) return false;
+    await t.drag(s.last, const Offset(0, -300), warnIfMissed: false);
+    await t.pump(const Duration(milliseconds: 100));
+  }
+  return f.evaluate().isNotEmpty;
 }

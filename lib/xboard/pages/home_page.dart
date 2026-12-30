@@ -642,7 +642,15 @@ class _LiveStats extends ConsumerWidget {
             children: [
               Icon(icon, size: 14, color: c),
               const SizedBox(width: 4),
-              Text(label, style: XbText.caption(context)),
+              // QA (ru / fa): long labels overflowed the third of the card.
+              Flexible(
+                child: Text(
+                  label,
+                  style: XbText.caption(context),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 4),
@@ -754,14 +762,20 @@ class _ModeSwitch extends StatelessWidget {
                                 color: i == sel ? x.onPrimary : x.textMuted,
                               ),
                               const SizedBox(width: 6),
-                              AnimatedDefaultTextStyle(
-                                duration: XbMotion.fast,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  color: i == sel ? x.onPrimary : x.textMuted,
+                              Flexible(
+                                child: AnimatedDefaultTextStyle(
+                                  duration: XbMotion.fast,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    color: i == sel ? x.onPrimary : x.textMuted,
+                                  ),
+                                  child: Text(
+                                    items[i].$3,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
-                                child: Text(items[i].$3),
                               ),
                             ],
                           ),
@@ -959,11 +973,20 @@ class _NodeSheetState extends ConsumerState<_NodeSheet> {
                     style: XbText.title(context),
                   ),
                 ),
-                TextButton.icon(
-                  onPressed: testing || nodes.isEmpty ? null : _fastest,
-                  icon: const Icon(Icons.bolt_rounded, size: 18),
-                  label: Text(tr('自动选最快')),
-                ),
+                // QA (ru / fa): next to a long title the labelled button
+                // squeezed the title to one word per line. Phones: icon only.
+                if (MediaQuery.sizeOf(context).width < 480)
+                  IconButton(
+                    tooltip: tr('自动选最快'),
+                    onPressed: testing || nodes.isEmpty ? null : _fastest,
+                    icon: const Icon(Icons.bolt_rounded),
+                  )
+                else
+                  TextButton.icon(
+                    onPressed: testing || nodes.isEmpty ? null : _fastest,
+                    icon: const Icon(Icons.bolt_rounded, size: 18),
+                    label: Text(tr('自动选最快')),
+                  ),
                 IconButton(
                   tooltip: tr('测速'),
                   onPressed: testing || nodes.isEmpty ? null : _testAll,

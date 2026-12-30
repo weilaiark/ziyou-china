@@ -184,7 +184,12 @@ class XboardSession extends ChangeNotifier {
       subscribe = newSub;
       user = results[1] as UserInfo;
       notifyListeners();
-      if (newSub.subscribeUrl.isNotEmpty) {
+      // QA iteration 3: without an active plan Xboard still returns a
+      // subscribe_url, but downloading it fails, so a brand-new user saw
+      // 「节点暂时没能更新」 next to 「还没有套餐」. Nothing to sync then.
+      if (newSub.subscribeUrl.isNotEmpty &&
+          newSub.hasPlan &&
+          !newSub.isExpired) {
         // Always hand it over: the bridge decides between "add" and "update".
         lastSyncError = null;
         try {
