@@ -1,8 +1,8 @@
 # android-arm64: cancelled
 
-- commit: 4c6bc8275f50086b144e27e26e55dbddcc39beb4
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52932854226 (attempt 1)
-- time: 2026-12-31T09:14:54Z
+- commit: 8d4946680b3a1d52d3fb76c3e693081ad9f2b6e8
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52937806535 (attempt 1)
+- time: 2026-12-31T09:55:34Z
 
 ## steps
 ```
@@ -46,20 +46,20 @@ Try `flutter pub outdated` for more information.
 [        ] Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 [        ] You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
 [        ] For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-[        ] BUILD SUCCESSFUL in 16m 59s
+[        ] BUILD SUCCESSFUL in 14m 15s
 [        ] 720 actionable tasks: 720 executed
-[ +435 ms] Running Gradle task 'assembleRelease'... (completed in 1020.5s)
-[   +1 ms] Calculate SHA1: LocalDirectory: '/home/runner/work/ziyou-china/ziyou-china/build/app/outputs/flutter-apk'/app-arm64-v8a-release.apk
-[ +410 ms] ✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-release.apk (51.0MB)
-[   +4 ms] "flutter apk" took 1,021,534ms.
-[   +1 ms] Running 2 shutdown hooks
-[        ] Shutdown hooks complete
-[        ] exiting with code 0
+[ +804 ms] Running Gradle task 'assembleRelease'... (completed in 856.1s)
+[  +62 ms] Calculate SHA1: LocalDirectory: '/home/runner/work/ziyou-china/ziyou-china/build/app/outputs/flutter-apk'/app-arm64-v8a-release.apk
+[ +434 ms] ✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-release.apk (51.0MB)
+[  +46 ms] "flutter apk" took 857,203ms.
+[  +15 ms] Running 2 shutdown hooks
+[   +4 ms] Shutdown hooks complete
+[   +4 ms] exiting with code 0
 # copy app-arm64-v8a-release.apk from build/app/outputs/flutter-apk into /home/runner/work/ziyou-china/ziyou-china/dist
-40f2311f545e6b38bc2210a3f64b111355cf59653c76caf9fa7a9b051b251913  FlClash-0.9.7-nightly.20261231.4c6bc82-android-arm64.apk
+4a87bcd4e119eeec0d57a50ade4b0887ae859456b3437409e176d8810cd8a1b7  FlClash-0.9.7-nightly.20261231.8d49466-android-arm64.apk
 ```
 
-## perf (exit running, 5 lines)
+## perf (exit running, 14 lines)
 
 ### error lines
 ```
@@ -67,19 +67,28 @@ Try `flutter pub outdated` for more information.
 
 ### last 250 lines
 ```
-/dev/root       145G   81G   65G  56% /
+/dev/root       145G   80G   65G  56% /
 /dev/root       145G   69G   76G  48% /
-[perf +33s] kvm ok (crw-rw-rw- 1 root kvm 10, 232 Dec 31 09:08 /dev/kvm)
+[perf +21s] kvm ok (crw-rw-rw- 1 root kvm 10, 232 Dec 31 09:39 /dev/kvm)
 yes: standard output: Broken pipe
 yes: standard output: Broken pipe
+[perf +516s] build perf-test-B ok in 495s (68M)
+[perf +604s] build app-B ok in 88s (81M)
+[perf +658s] build perf-test-A ok in 54s (68M)
+[perf +741s] build app-A ok in 83s (81M)
+[perf +741s] sdk: Unzipping emulator... [#########################################################] 100% ( 851.6 MB/ 851.6 MB) ETA: -----  Unzipping system-images/android-34/google_apis/x86_64... [######################] 100% (   4.2 GB/   4.2 GB) ETA: -----  exit 0 
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+[perf +783s] emulator booted at +783s
+8787
 ```
 
 ## dist
 ```
-total 49780
-drwxr-xr-x  2 runner runner     4096 Dec 31 09:07 .
-drwxr-xr-x 32 runner runner     4096 Dec 31 08:50 ..
--rw-r--r--  1 runner runner      123 Dec 31 09:07 FlClash-0.9.7-nightly.20261231.4c6bc82-SHA256SUMS
--rw-r--r--  1 runner runner 50950692 Dec 31 09:07 FlClash-0.9.7-nightly.20261231.4c6bc82-android-arm64.apk
--rw-r--r--  1 runner runner      490 Dec 31 09:07 manifest.json
+total 49776
+drwxr-xr-x  2 runner runner     4096 Dec 31 09:39 .
+drwxr-xr-x 32 runner runner     4096 Dec 31 09:24 ..
+-rw-r--r--  1 runner runner      123 Dec 31 09:39 FlClash-0.9.7-nightly.20261231.8d49466-SHA256SUMS
+-rw-r--r--  1 runner runner 50950752 Dec 31 09:39 FlClash-0.9.7-nightly.20261231.8d49466-android-arm64.apk
+-rw-r--r--  1 runner runner      490 Dec 31 09:39 manifest.json
 ```
