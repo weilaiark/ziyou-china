@@ -1,8 +1,8 @@
 # check: success
 
-- commit: 409ce176d964cf2cd54d458897ce00933e5c83dc
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52883140744 (attempt 1)
-- time: 2026-12-31T02:10:15Z
+- commit: abcd000235ded61c161d1fc24a066e3d8c044d00
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52884384736 (attempt 1)
+- time: 2026-12-31T02:20:28Z
 
 ## steps
 ```
@@ -30,7 +30,7 @@ tests: success
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-94 issues found. (ran in 42.5s)
+94 issues found. (ran in 38.6s)
 ```
 
 ## core (exit 0, 60 lines)
@@ -73,21 +73,21 @@ Try `flutter pub outdated` for more information.
 
 ## qa (exit 0, 221 lines)
 ```
-[QA] PASS plan is now 高级版 (id 2)
-[QA] PASS premium nodes in the synced config after upgrade
-[QA] unlock event: (consumed or none)
-[QA] shot flow_12_after_upgrade
-[QA] PASS no locked nodes left after upgrade
-[QA] shot flow_13_nodes_unlocked
-[QA] shot flow_14_wide_home
-[QA] shot flow_15_wide_store
-[QA] shot flow_16_me
-[QA] PASS logged out
-[QA] PASS core stopped and nodes cleared on logout
-[QA] PASS back on the login page
-[QA] shot flow_17_logged_out
-01:03 +6: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/flow_test.dart: (tearDownAll)
-01:03 +6: All tests passed!
+[QA] shot ru_light__store_selected
+[QA] shot ru_light__checkout_coupon
+[QA] shot ru_light__pay_alipay_qr
+dns patch: [inject-dns]
+[QA] shot ru_light__pay_paid
+[QA] shot ru_light__me
+[QA] shot ru_light__invite
+[QA] shot ru_light__ticket_new
+[QA] shot ru_light__knowledge
+[QA] shot ru_light__discover
+[QA] shot ru_light__settings
+[QA] shot ru_light__keepalive
+[QA] shot ru_light__update
+00:51 +6: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/pages_test.dart: (tearDownAll)
+00:51 +6: All tests passed!
 ```
 
 ## tests (exit 0, 330 lines)
@@ -117,15 +117,15 @@ core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.1
 
 | protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
 |---|---|---|---|---|---|---|---|
-| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 1284.9 | PASS | **PASS** |
-| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 1268.1 | PASS | **PASS** |
-| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 1179.0 | PASS | **PASS** |
-| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 976.8 | PASS | **PASS** |
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 1483.6 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 1450.4 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 1361.4 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 1538.5 | PASS | **PASS** |
 | VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
-| Trojan (TLS) | PASS | 1 | PASS | PASS | 1077.8 | PASS | **PASS** |
-| Hysteria2 | PASS | 1 | PASS | PASS | 659.6 | PASS | **PASS** |
-| TUIC v5 | PASS | 1 | PASS | PASS | 678.3 | PASS | **PASS** |
-| AnyTLS | PASS | 1 | PASS | PASS | 1009.8 | PASS | **PASS** |
+| Trojan (TLS) | PASS | 1 | PASS | PASS | 1405.2 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 600.9 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 601.4 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 1530.2 | PASS | **PASS** |
 
 - KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
 - VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
@@ -153,7 +153,7 @@ PASS first launch shows onboarding
 shot flow_01_onboarding
 PASS auth page after onboarding
 shot flow_02_register_filled
-PASS registered and logged in (flow58391@example.com)
+PASS registered and logged in (flow2825@example.com)
 shot flow_03_home_no_plan
 PASS no plan: connect opens the store
 PASS store shows the order button
