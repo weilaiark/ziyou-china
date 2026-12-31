@@ -39,6 +39,7 @@ class UpdateInfo {
 
 Future<void> showUpdateDialog(BuildContext context, {bool force = false}) {
   return showDialog<void>(
+    useRootNavigator: false,
     context: context,
     barrierDismissible: !force,
     builder: (c) => PopScope(
@@ -224,6 +225,7 @@ class _UpdateDialogState extends State<_UpdateDialog> {
 Future<void> showTamperedDialog(BuildContext context) {
   final mirrors = UpdateInfo.mirrors;
   return showDialog<void>(
+    useRootNavigator: false,
     context: context,
     barrierDismissible: false,
     builder: (c) => AlertDialog(

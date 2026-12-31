@@ -363,6 +363,7 @@ class _PayPageState extends State<PayPage> with WidgetsBindingObserver {
     if (status == 1 || status == 3 || status == 4) {
       XboardSession.instance.refreshAll(silent: true);
       showDialog<void>(
+        useRootNavigator: false,
         context: context,
         barrierDismissible: false,
         builder: (c) => AlertDialog(

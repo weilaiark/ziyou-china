@@ -242,6 +242,7 @@ Future<bool> showVpnPermissionExplainer(
   if (!force && (prefs.getBool(_kVpnExplained) ?? false)) return true;
   if (!context.mounted) return false;
   final ok = await showDialog<bool>(
+    useRootNavigator: false,
     context: context,
     barrierDismissible: false,
     builder: (c) => AlertDialog(
@@ -429,6 +430,7 @@ class LanguageButton extends StatelessWidget {
 Future<void> showLanguagePicker(BuildContext context) async {
   final l = XLocale.instance;
   final picked = await showDialog<String>(
+    useRootNavigator: false,
     context: context,
     builder: (c) => SimpleDialog(
       title: Text(tr('语言')),

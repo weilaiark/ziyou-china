@@ -90,6 +90,7 @@ class _HomeTabState extends ConsumerState<HomeTab> {
   }
 
   Future<void> _showNotice(Notice n) => showDialog<void>(
+    useRootNavigator: false,
     context: context,
     builder: (c) => AlertDialog(
       title: Text(n.title),

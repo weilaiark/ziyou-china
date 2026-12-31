@@ -15,6 +15,7 @@ import 'package:fl_clash/xboard/pages/locked_nodes.dart';
 import 'package:fl_clash/xboard/pages/onboarding_page.dart';
 import 'package:fl_clash/xboard/pages/pay_page.dart';
 import 'package:fl_clash/xboard/pages/store_page.dart';
+import 'package:fl_clash/xboard/ui/kit.dart';
 import 'package:fl_clash/xboard/xboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -177,6 +178,15 @@ Future<void> _flow(WidgetTester t, IssueCollector issues) async {
   await tapText(t, '支付宝', step: 'choose alipay');
   await tapText(t, tr('立即支付'), step: 'pay now');
   await settle(t, frames: 12);
+  await waitFor(
+    t,
+    () => find.byType(XbBusyCard).evaluate().isEmpty,
+    frames: 60,
+  );
+  QaReport.add(
+    'diag after pay now: busy=${find.byType(XbBusyCard).evaluate().length} '
+    'payPage=${find.byType(PayPage).evaluate().length}',
+  );
   await snap('pay_qr');
   check(mockPayLatest() != null, 'mock marks the order paid');
   check(

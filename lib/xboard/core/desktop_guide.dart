@@ -104,6 +104,7 @@ class DesktopGuide {
 
   /// 「我的 → 使用说明」也可以随时打开。
   static Future<void> show(BuildContext context) => showDialog<void>(
+    useRootNavigator: false,
     context: context,
     builder: (_) => const DesktopGuideDialog(),
   );

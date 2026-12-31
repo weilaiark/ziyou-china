@@ -145,6 +145,7 @@ Future<void> copyText(
 /// Run [task] with a blocking spinner; shows the error as a toast.
 Future<T?> runBusy<T>(BuildContext context, Future<T> Function() task) async {
   showDialog<void>(
+    useRootNavigator: false,
     context: context,
     barrierDismissible: false,
     builder: (_) => const XbBusyCard(),
@@ -169,6 +170,7 @@ Future<bool> confirm(
   String? ok,
 }) async {
   final r = await showDialog<bool>(
+    useRootNavigator: false,
     context: context,
     builder: (c) => AlertDialog(
       title: Text(title),

@@ -350,6 +350,7 @@ class _GiftCardPageState extends State<GiftCardPage> {
     if (r == null || !mounted) return;
     final lines = r.rewards.describe(money, formatBytes);
     await showDialog<void>(
+      useRootNavigator: false,
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('兑换成功')),
