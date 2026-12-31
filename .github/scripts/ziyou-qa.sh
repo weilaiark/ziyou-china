@@ -42,9 +42,11 @@ curl -fs "http://127.0.0.1:$port/" > /dev/null || { echo "mock panel did not sta
 
 export QA_MOCK_PORT="$port" QA_FONTS_DIR="$fonts" QA_SHOTS_DIR="$root/build/qa_shots"
 # Test key of the mock (32 bytes 0x42) - signs the mock's sites / node catalog.
+# pages_test and flow_test share one mock panel and both reset it: run them one
+# after the other (parallel runs wiped the flow user's session mid-test).
 pub='IVL40Zt5HSRFMkLhXy6rbLfP+ntqXtMAl5YOBpiB2xI='
 bash .github/scripts/ziyou-step.sh qa -- flutter test test/xboard_qa --update-goldens \
-  --dart-define=SITES_PUBKEY="$pub" -r expanded
+  --concurrency=1 --dart-define=SITES_PUBKEY="$pub" -r expanded
 rc=$?
 
 kill "$mock_pid" 2>/dev/null
