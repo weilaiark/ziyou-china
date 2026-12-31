@@ -1,8 +1,8 @@
 # check: success
 
-- commit: d257fae01637986c7a1c0a1b8c4b8e5719f1658a
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/53001478028 (attempt 1)
-- time: 2026-12-31T16:53:08Z
+- commit: f89a482aa6a39eae180bc8dede86272a59fc61cb
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/53005800871 (attempt 1)
+- time: 2026-12-31T17:21:49Z
 
 ## steps
 ```
@@ -14,7 +14,7 @@ analyze: success
 tests: success
 ```
 
-## analyze (exit 0, 177 lines)
+## analyze (exit 0, 176 lines)
 ```
    info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • test/xboard_qa/scenarios_test.dart:109:18 • prefer_const_constructors
    info • Local variables should be final. Try making the variable final • test/xboard_qa/scenarios_test.dart:1035:3 • prefer_final_locals
@@ -30,7 +30,7 @@ tests: success
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-108 issues found. (ran in 67.8s)
+107 issues found. (ran in 59.5s)
 ```
 
 ## core (exit 0, 60 lines)
@@ -71,7 +71,7 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## qa (exit 0, 832 lines)
+## qa (exit 0, 828 lines)
 ```
 [QA] tab 商店 (first): rebuilds=311 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×17, _StatusTransitionWidgetBuilder×12
 [QA] tab 发现 (first): rebuilds=323 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×19, _StatusTransitionWidgetBuilder×12
@@ -86,8 +86,8 @@ Try `flutter pub outdated` for more information.
 [QA] live ticker, 5 ticks: rebuilds=230 (46.0/tick) paints=540 (108.0/tick)  HomeTab rebuilt: false  top: Container×35, Text×30, Icon×20, Expanded×15, Flexible×15, AnimatedContainer×10
 [QA] node sheet open (110 nodes): node rows built=13 rebuilds=751
 [QA] pay page, 3 countdown seconds: rebuilds=75 (25.0/s) paints=186 QR rebuilt: false PayPage rebuilt: false  top: Text×9, ValueListenableBuilder<int>×3, XbCard×3, Container×3, Material×3, _ShapeBorderPaint×3
-06:53 +40: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/perf_counts_test.dart: (tearDownAll)
-06:53 +40: All tests passed!
+05:27 +40: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/perf_counts_test.dart: (tearDownAll)
+05:27 +40: All tests passed!
 ```
 
 ## tests (exit 0, 330 lines)
@@ -113,19 +113,19 @@ ALL PASSED
 ```
 ## core connection test
 
-core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 35 s
+core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 32 s
 
 | protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
 |---|---|---|---|---|---|---|---|
-| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 611.1 | PASS | **PASS** |
-| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 583.2 | PASS | **PASS** |
-| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 675.9 | PASS | **PASS** |
-| VLESS + REALITY + Vision | PASS | 2 | PASS | PASS | 681.4 | PASS | **PASS** |
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 878.8 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 1016.0 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 938.1 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 2 | PASS | PASS | 842.2 | PASS | **PASS** |
 | VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
-| Trojan (TLS) | PASS | 1 | PASS | PASS | 638.7 | PASS | **PASS** |
-| Hysteria2 | PASS | 1 | PASS | PASS | 316.4 | PASS | **PASS** |
-| TUIC v5 | PASS | 1 | PASS | PASS | 329.0 | PASS | **PASS** |
-| AnyTLS | PASS | 1 | PASS | PASS | 602.9 | PASS | **PASS** |
+| Trojan (TLS) | PASS | 2 | PASS | PASS | 849.7 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 356.4 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 383.7 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 804.2 | PASS | **PASS** |
 
 - KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
 - VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
@@ -153,7 +153,7 @@ PASS first launch shows onboarding
 shot flow_01_onboarding
 PASS auth page after onboarding
 shot flow_02_register_filled
-PASS registered and logged in (flow27821@example.com)
+PASS registered and logged in (flow36282@example.com)
 shot flow_03_home_no_plan
 PASS no plan: connect opens the store
 PASS store shows the order button
@@ -395,7 +395,7 @@ shot gift_flow_self_03_my_cards
 PASS reopening a redeemed self card does not redeem again
 
 ## flow gift
-PASS gateway notify accepted by the shop (GC20270101004734911276)
+PASS gateway notify accepted by the shop (GC20270101011622420515)
 PASS gift: card page shows the code
 PASS gift: buyer balance unchanged
 shot gift_flow_gift_01_card
@@ -438,11 +438,9 @@ PASS session expired on 「我的礼品卡」: no crash
 
 ## r12 sizes
 PASS [320_font2] store: gift tiers reachable
-shot gift_r12_320_font2__store  ISSUES: A RenderFlex overflowed by 118 pixels on the right. (during layout) | A RenderFlex overflowed by 59 pixels on the right. (during layout)
+shot gift_r12_320_font2__store
 shot gift_r12_320_font2__buy
-FAIL [320_font2] buy page: 「立即支付」 reachable
-  last requests: GET /api/v1/user/plan/fetch -> 200 | GET /api/v1/user/getSubscribe -> 200 | GET /api/v1/user/info -> 200 | GET /s/7d68b20383d23bc9ad9051d03b80b010 -> 200 | GET /api/v1/user/plan/fetch -> 200 | GET /api/v1/x/gift/config -> 200 | GET /api/v1/user/notice/fetch -> 200 | GET /api/v1/user/order/fetch -> 200 | GET /api/v1/x/gift/config -> 200 | POST /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/user/plan/fetch -> 200
-  screen: 给对方的话（可不填） / 0/40 / 支付方式 / 支 / 支付宝 / 微 / 微信支付 / ₮ / USDT (TRC20) / 按实时汇率换算，TRC20（波场 Tron） / 会跳转到支付宝完成付款。付完回到这里，礼品卡会自动出现。 / 购买礼品卡
+PASS [320_font2] buy page: 「立即支付」 reachable
 PASS [320_font2] card page shows the code
 shot gift_r12_320_font2__card
 shot gift_r12_320_font2__my_cards
@@ -496,9 +494,7 @@ PASS reply lost on create: page still offers 「立即支付」
 PASS reply lost on create + tap again: exactly one order
 FAIL cancel: no widget with text "取消订单"
 FAIL confirm cancel: no widget with text "确定"
-FAIL shop off while paying: pay page stays
-  last requests: GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200
-  screen: 应付 / ¥50.00 / 50 元卡 · 到账 ¥50.00 余额 / 3 / 提交订单 / 选择支付 / 等待到账 / 订单号 / GC20270101004835882574 / 用途 / 给自己充值 / 付款后自动充到当前账号：demo@example.com / 送给别人 / 付款后得到一个兑换码，可以复制或分享给朋友
+PASS shop off while paying: pay page stays
 PASS shop off while paying: the paid order still gets its card
 PASS expired session: logged out, nothing redeemed blindly
 PASS after logging in again: pending card topped up once
