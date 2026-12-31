@@ -1,8 +1,8 @@
 # windows-amd64: cancelled
 
-- commit: 88db20ef6605fcb3504f36598c0ca5e76a7d0330
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/53008619713 (attempt 1)
-- time: 2026-12-31T18:02:04Z
+- commit: cac9fa12d84ebaf471e192b5f86ac95220e0f7fb
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/53013265142 (attempt 1)
+- time: 2026-12-31T18:21:02Z
 
 ## steps
 ```
@@ -67,15 +67,15 @@ Try `flutter pub outdated` for more information.
 [        ]                "package_root": "C:\\Users\\runneradmin\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\objective_c-9.5.0\\",
 [        ]                "user_defines": {}
 [        ]              }
-[   +3 ms]   [   +6 ms] Running `(cd C:\Users\runneradmin\AppData\Local\Pub\Cache\hosted\pub.dev\objective_c-9.5.0\; ANDROID_HOME=C:\Android\android-sdk ANDROID_NDK=C:\Android\android-sdk\ndk\27.3.13750724 ANDROID_NDK_HOME= ANDROID_NDK_LATEST_HOME=C:\Android\android-sdk\ndk\30.0.16248370 ANDROID_NDK_ROOT=C:\Android\android-sdk\ndk\27.3.13750724 APPDATA=C:\Users\runneradmin\AppData\Roaming DOTNET_MULTILEVEL_LOOKUP=0 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 HOME=C:\Users\runneradmin LIB
-[ +223 ms]   [ +224 ms] output.json contents:
+[   +7 ms]   [   +9 ms] Running `(cd C:\Users\runneradmin\AppData\Local\Pub\Cache\hosted\pub.dev\objective_c-9.5.0\; ANDROID_HOME=C:\Android\android-sdk ANDROID_NDK=C:\Android\android-sdk\ndk\27.3.13750724 ANDROID_NDK_HOME= ANDROID_NDK_LATEST_HOME=C:\Android\android-sdk\ndk\30.0.16248370 ANDROID_NDK_ROOT=C:\Android\android-sdk\ndk\27.3.13750724 APPDATA=C:\Users\runneradmin\AppData\Roaming DOTNET_MULTILEVEL_LOOKUP=0 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 HOME=C:\Users\runneradmin LIB
+[ +280 ms]   [ +283 ms] output.json contents:
 [        ]              {
 [        ]                "assets_for_linking": {},
 [        ]                "status": "success",
-[        ]                "timestamp": "2026-12-31 17:45:31.000"
+[        ]                "timestamp": "2026-12-31 18:16:46.000"
 [        ]              }
-[  +56 ms]   [  +55 ms] Running `C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\dart.exe compile kernel --packages=D:\a\ziyou-china\ziyou-china\.dart_tool\package_config.json --output=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\native\ea9f8df98e\hook.dill --depfile=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\native\ea9f8df98e\hook.dill.d D:\a\ziyou-china\ziyou-china\plugins\native\hook\build.dart`.
-[+1332 ms]   [+1333 ms] input.json contents:
+[  +66 ms]   [  +64 ms] Running `C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\dart.exe compile kernel --packages=D:\a\ziyou-china\ziyou-china\.dart_tool\package_config.json --output=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\native\ea9f8df98e\hook.dill --depfile=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\native\ea9f8df98e\hook.dill.d D:\a\ziyou-china\ziyou-china\plugins\native\hook\build.dart`.
+[+1357 ms]   [+1359 ms] input.json contents:
 [        ]              {
 [        ]                "assets": {},
 [        ]                "config": {
@@ -115,18 +115,18 @@ Try `flutter pub outdated` for more information.
 [        ]                  }
 [        ]                }
 [        ]              }
-[        ]   [   +2 ms] Running `(cd D:\a\ziyou-china\ziyou-china\plugins\native\; ANDROID_HOME=C:\Android\android-sdk ANDROID_NDK=C:\Android\android-sdk\ndk\27.3.13750724 ANDROID_NDK_HOME= ANDROID_NDK_LATEST_HOME=C:\Android\android-sdk\ndk\30.0.16248370 ANDROID_NDK_ROOT=C:\Android\android-sdk\ndk\27.3.13750724 APPDATA=C:\Users\runneradmin\AppData\Roaming DOTNET_MULTILEVEL_LOOKUP=0 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 HOME=C:\Users\runneradmin LIBCLANG_PATH=C:\Program Files\LLVM\b
-[+54873 ms]   [+54875 ms] kernel_snapshot_program: Complete
-[+2648 ms]   [+2648 ms] aot_elf_release: Starting due to {InvalidatedReasonKind.inputChanged: The following inputs have updated contents: C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\packages\flutter_tools\lib\src\build_system\targets\common.dart,D:\a\ziyou-china\ziyou-china\.dart_tool\flutter_build\e9073adc48d8938a971f15c4b7c2890c\app.dill,C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\engine.stamp,C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flut
-[   +2 ms]   [   +3 ms] targetingApplePlatform = false
+[   +2 ms]   [   +6 ms] Running `(cd D:\a\ziyou-china\ziyou-china\plugins\native\; ANDROID_HOME=C:\Android\android-sdk ANDROID_NDK=C:\Android\android-sdk\ndk\27.3.13750724 ANDROID_NDK_HOME= ANDROID_NDK_LATEST_HOME=C:\Android\android-sdk\ndk\30.0.16248370 ANDROID_NDK_ROOT=C:\Android\android-sdk\ndk\27.3.13750724 APPDATA=C:\Users\runneradmin\AppData\Roaming DOTNET_MULTILEVEL_LOOKUP=0 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 HOME=C:\Users\runneradmin LIBCLANG_PATH=C:\Program Files\LLVM\b
+[+57596 ms]   [+57597 ms] kernel_snapshot_program: Complete
+[+2798 ms]   [+2789 ms] aot_elf_release: Starting due to {InvalidatedReasonKind.inputChanged: The following inputs have updated contents: C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\packages\flutter_tools\lib\src\build_system\targets\common.dart,D:\a\ziyou-china\ziyou-china\.dart_tool\flutter_build\e9073adc48d8938a971f15c4b7c2890c\app.dill,C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\engine.stamp,C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flut
+[   +3 ms]   [  +13 ms] targetingApplePlatform = false
 [        ]   [        ] extractAppleDebugSymbols = true
 [        ]   [        ] targetingAndroidPlatform = false
 [        ]   [        ] Will strip AOT snapshot during build.
 [   +2 ms]   [   +3 ms] executing: C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\artifacts\engine\windows-x64-release\gen_snapshot --deterministic --snapshot_kind=app-aot-elf --elf=D:\a\ziyou-china\ziyou-china\.dart_tool\flutter_build\e9073adc48d8938a971f15c4b7c2890c\app.so --strip D:\a\ziyou-china\ziyou-china\.dart_tool\flutter_build\e9073adc48d8938a971f15c4b7c2890c\app.dill
-[+56903 ms]   [+56903 ms] aot_elf_release: Complete
-[ +141 ms]   [ +141 ms] windows_aot_bundle: Starting due to {InvalidatedReasonKind.inputChanged: The following inputs have updated contents: D:\a\ziyou-china\ziyou-china\.dart_tool\flutter_build\e9073adc48d8938a971f15c4b7c2890c\app.so, InvalidatedReasonKind.outputSetAddition: The following outputs were added to the output set: D:\a\ziyou-china\ziyou-china\build\windows\app.so}
+[+57109 ms]   [+57109 ms] aot_elf_release: Complete
+[ +154 ms]   [ +154 ms] windows_aot_bundle: Starting due to {InvalidatedReasonKind.inputChanged: The following inputs have updated contents: D:\a\ziyou-china\ziyou-china\.dart_tool\flutter_build\e9073adc48d8938a971f15c4b7c2890c\app.so, InvalidatedReasonKind.outputSetAddition: The following outputs were added to the output set: D:\a\ziyou-china\ziyou-china\build\windows\app.so}
 [   +9 ms]   [   +9 ms] windows_aot_bundle: Complete
-[+5285 ms]   [+5284 ms] output.json contents:
+[+2520 ms]   [+2520 ms] output.json contents:
 [        ]              {
 [        ]                "assets": [
 [        ]                  {
@@ -204,10 +204,10 @@ Try `flutter pub outdated` for more information.
 [        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\windows\\taskbar.rs"
 [        ]                ],
 [        ]                "status": "success",
-[        ]                "timestamp": "2026-12-31 17:45:33.000"
+[        ]                "timestamp": "2026-12-31 18:16:48.000"
 [        ]              }
-[  +69 ms]   [  +77 ms] Running `C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\dart.exe compile kernel --packages=D:\a\ziyou-china\ziyou-china\.dart_tool\package_config.json --output=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\sqlite3\ea9f8df98e\hook.dill --depfile=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\sqlite3\ea9f8df98e\hook.dill.d C:\Users\runneradmin\AppData\Local\Pub\Cache\hosted\pub.dev\sqlite3-3.9.3\hook\build.dart`.
-[+1008 ms]   [+1007 ms] input.json contents:
+[  +80 ms]   [  +90 ms] Running `C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\dart.exe compile kernel --packages=D:\a\ziyou-china\ziyou-china\.dart_tool\package_config.json --output=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\sqlite3\ea9f8df98e\hook.dill --depfile=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\sqlite3\ea9f8df98e\hook.dill.d C:\Users\runneradmin\AppData\Local\Pub\Cache\hosted\pub.dev\sqlite3-3.9.3\hook\build.dart`.
+[ +998 ms]   [ +998 ms] input.json contents:
 [        ]              {
 [        ]                "assets": {},
 [        ]                "config": {
@@ -241,7 +241,7 @@ Try `flutter pub outdated` for more information.
 [        ]                "user_defines": {}
 [        ]              }
 [        ]   [   +2 ms] Running `(cd C:\Users\runneradmin\AppData\Local\Pub\Cache\hosted\pub.dev\sqlite3-3.9.3\; ANDROID_HOME=C:\Android\android-sdk ANDROID_NDK=C:\Android\android-sdk\ndk\27.3.13750724 ANDROID_NDK_HOME= ANDROID_NDK_LATEST_HOME=C:\Android\android-sdk\ndk\30.0.16248370 ANDROID_NDK_ROOT=C:\Android\android-sdk\ndk\27.3.13750724 APPDATA=C:\Users\runneradmin\AppData\Roaming DOTNET_MULTILEVEL_LOOKUP=0 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 HOME=C:\Users\runneradmin LIBCLAN
-[ +627 ms]   [ +629 ms] output.json contents:
+[ +769 ms]   [ +771 ms] output.json contents:
 [        ]              {
 [        ]                "assets": [
 [        ]                  {
@@ -257,10 +257,10 @@ Try `flutter pub outdated` for more information.
 [        ]                ],
 [        ]                "assets_for_linking": {},
 [        ]                "status": "success",
-[        ]                "timestamp": "2026-12-31 17:47:34.000"
+[        ]                "timestamp": "2026-12-31 18:18:49.000"
 [        ]              }
-[  +18 ms]   [  +20 ms] Running `C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\dart.exe compile kernel --packages=D:\a\ziyou-china\ziyou-china\.dart_tool\package_config.json --output=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\setup\ea9f8df98e\hook.dill --depfile=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\setup\ea9f8df98e\hook.dill.d D:\a\ziyou-china\ziyou-china\plugins\setup\hook\build.dart`.
-[ +837 ms]   [ +837 ms] input.json contents:
+[  +17 ms]   [  +20 ms] Running `C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\dart.exe compile kernel --packages=D:\a\ziyou-china\ziyou-china\.dart_tool\package_config.json --output=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\setup\ea9f8df98e\hook.dill --depfile=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\setup\ea9f8df98e\hook.dill.d D:\a\ziyou-china\ziyou-china\plugins\setup\hook\build.dart`.
+[ +814 ms]   [ +814 ms] input.json contents:
 [        ]              {
 [        ]                "assets": {},
 [        ]                "config": {
@@ -300,12 +300,12 @@ Try `flutter pub outdated` for more information.
 [        ]                  }
 [        ]                }
 [        ]              }
-[        ]   [   +3 ms] Running `(cd D:\a\ziyou-china\ziyou-china\plugins\setup\; ANDROID_HOME=C:\Android\android-sdk ANDROID_NDK=C:\Android\android-sdk\ndk\27.3.13750724 ANDROID_NDK_HOME= ANDROID_NDK_LATEST_HOME=C:\Android\android-sdk\ndk\30.0.16248370 ANDROID_NDK_ROOT=C:\Android\android-sdk\ndk\27.3.13750724 APPDATA=C:\Users\runneradmin\AppData\Roaming DOTNET_MULTILEVEL_LOOKUP=0 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 HOME=C:\Users\runneradmin LIBCLANG_PATH=C:\Program Files\LLVM\bi
+[        ]   [   +2 ms] Running `(cd D:\a\ziyou-china\ziyou-china\plugins\setup\; ANDROID_HOME=C:\Android\android-sdk ANDROID_NDK=C:\Android\android-sdk\ndk\27.3.13750724 ANDROID_NDK_HOME= ANDROID_NDK_LATEST_HOME=C:\Android\android-sdk\ndk\30.0.16248370 ANDROID_NDK_ROOT=C:\Android\android-sdk\ndk\27.3.13750724 APPDATA=C:\Users\runneradmin\AppData\Roaming DOTNET_MULTILEVEL_LOOKUP=0 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 HOME=C:\Users\runneradmin LIBCLANG_PATH=C:\Program Files\LLVM\bi
 ```
 
 ## dist
 ```
 total 8
-drwxr-xr-x 1 runneradmin 197121 0 Dec 31 17:45 .
-drwxr-xr-x 1 runneradmin 197121 0 Dec 31 17:45 ..
+drwxr-xr-x 1 runneradmin 197121 0 Dec 31 18:16 .
+drwxr-xr-x 1 runneradmin 197121 0 Dec 31 18:16 ..
 ```
