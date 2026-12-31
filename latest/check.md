@@ -1,8 +1,8 @@
 # check: success
 
-- commit: 8d4946680b3a1d52d3fb76c3e693081ad9f2b6e8
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52937806535 (attempt 1)
-- time: 2026-12-31T09:23:20Z
+- commit: 082a188df912b980e64ab29507ace5d5c37ab975
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52943492316 (attempt 1)
+- time: 2026-12-31T10:04:43Z
 
 ## steps
 ```
@@ -30,7 +30,7 @@ tests: success
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-101 issues found. (ran in 47.5s)
+101 issues found. (ran in 44.0s)
 ```
 
 ## core (exit 0, 60 lines)
@@ -71,23 +71,23 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## qa (exit 0, 452 lines)
+## qa (exit 0, 443 lines)
 ```
-[QA] PASS plan is now 高级版 (id 2)
-[QA] PASS premium nodes in the synced config after upgrade
-[QA] unlock event: (consumed or none)
-[QA] shot flow_12_after_upgrade
-[QA] PASS no locked nodes left after upgrade
-[QA] shot flow_13_nodes_unlocked
-[QA] shot flow_14_wide_home
-[QA] shot flow_15_wide_store
-[QA] shot flow_16_me
-[QA] PASS logged out
-[QA] PASS core stopped and nodes cleared on logout
-[QA] PASS back on the login page
-[QA] shot flow_17_logged_out
-02:37 +15: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/flow_test.dart: (tearDownAll)
-02:37 +15: All tests passed!
+[QA] tab 商店 (first): rebuilds=311 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×17, _StatusTransitionWidgetBuilder×12
+[QA] tab 发现 (first): rebuilds=323 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×19, _StatusTransitionWidgetBuilder×12
+[QA] tab 我的 (first): rebuilds=354 requests=0  top: AnimatedBuilder×45, _FocusInheritedScope×33, Focus×33, Builder×19, _StatusTransitionWidgetBuilder×12
+[QA] tab 首页 (first): rebuilds=326 requests=0  top: AnimatedBuilder×44, Focus×33, _FocusInheritedScope×33, Builder×17, _StatusTransitionWidgetBuilder×12
+[QA] tab 商店 (again): rebuilds=310 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×17, _StatusTransitionWidgetBuilder×12
+[QA] tab 发现 (again): rebuilds=500 requests=0  top: AnimatedBuilder×46, Container×32, Builder×28, Focus×28, _FocusInheritedScope×28
+[QA] tab 我的 (again): rebuilds=350 requests=0  top: AnimatedBuilder×45, Focus×33, _FocusInheritedScope×33, Builder×19, LayoutId×12
+[QA] tab 首页 (again): rebuilds=324 requests=0  top: AnimatedBuilder×44, Focus×33, _FocusInheritedScope×33, Builder×17, _StatusTransitionWidgetBuilder×12
+[QA] connected: true
+[QA] connect animation, 10 frames: rebuilds=80 (8.0/frame) paints=190 (19.0/frame)  top: Container×40, AnimatedContainer×20, AnimatedBuilder×10, Icon×10
+[QA] live ticker, 5 ticks: rebuilds=230 (46.0/tick) paints=540 (108.0/tick)  HomeTab rebuilt: false  top: Container×35, Text×30, Icon×20, Expanded×15, Flexible×15, AnimatedContainer×10
+[QA] node sheet open (110 nodes): node rows built=13 rebuilds=751
+[QA] pay page, 3 countdown seconds: rebuilds=75 (25.0/s) paints=186 QR rebuilt: false PayPage rebuilt: false  top: Text×9, ValueListenableBuilder<int>×3, XbCard×3, Container×3, Material×3, _ShapeBorderPaint×3
+02:14 +15: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/perf_counts_test.dart: (tearDownAll)
+02:14 +15: All tests passed!
 ```
 
 ## tests (exit 0, 330 lines)
@@ -113,19 +113,19 @@ ALL PASSED
 ```
 ## core connection test
 
-core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 27 s
+core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 29 s
 
 | protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
 |---|---|---|---|---|---|---|---|
-| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 1300.7 | PASS | **PASS** |
-| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 1178.9 | PASS | **PASS** |
-| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 1259.4 | PASS | **PASS** |
-| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 951.5 | PASS | **PASS** |
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 1071.6 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 979.8 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 1103.4 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 1030.2 | PASS | **PASS** |
 | VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
-| Trojan (TLS) | PASS | 1 | PASS | PASS | 1022.2 | PASS | **PASS** |
-| Hysteria2 | PASS | 1 | PASS | PASS | 612.4 | PASS | **PASS** |
-| TUIC v5 | PASS | 1 | PASS | PASS | 652.6 | PASS | **PASS** |
-| AnyTLS | PASS | 1 | PASS | PASS | 844.6 | PASS | **PASS** |
+| Trojan (TLS) | PASS | 1 | PASS | PASS | 1066.9 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 466.5 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 503.3 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 1006.5 | PASS | **PASS** |
 
 - KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
 - VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
@@ -153,7 +153,7 @@ PASS first launch shows onboarding
 shot flow_01_onboarding
 PASS auth page after onboarding
 shot flow_02_register_filled
-PASS registered and logged in (flow669@example.com)
+PASS registered and logged in (flow45847@example.com)
 shot flow_03_home_no_plan
 PASS no plan: connect opens the store
 PASS store shows the order button
@@ -378,18 +378,12 @@ PASS auth: unregistered email -> same message
 PASS auth: bad email format caught locally
 PASS auth: banned account -> 「该账户已被停止使用」
 PASS auth: double-tap login sends 1 request (sent 1)
-FAIL auth: session expired -> 「登录已失效，请重新登录」 on the login page
-  on screen: 自 | 自由加速 | 稳定 · 高速 · 全平台 | 登录 | 注册 | 邮箱 | 密码 | 忘记密码 | 我已阅读并同意 | 《用户协议》 | 和 | 《隐私政策》 | 联系客服 | 套餐即将到期
-还剩约 2 天（1月2日 10:17 到期），记得及时续费，避免断开。
+PASS auth: session expired -> 「登录已失效，请重新登录」 on the login page
 PASS auth: session expired -> back to login
 PASS auth: no request loop after expiry (0 user calls)
 PASS auth: late 403 of the old account keeps the new login
-FAIL auth: register existing email -> 「邮箱已在系统中存在」
-  on screen: 自 | 自由加速 | 稳定 · 高速 · 全平台 | 登录 | 注册 | 邮箱 | 密码 | 确认密码 | 邀请码（选填） | 我已阅读并同意 | 《用户协议》 | 和 | 《隐私政策》 | 注册并登录 | 联系客服 | 套餐即将到期
-还剩约 2 天（1月2日 10:17 到期），记得及时续费，避免断开。
-FAIL auth: password mismatch caught locally
-  on screen: 自 | 自由加速 | 稳定 · 高速 · 全平台 | 登录 | 注册 | 邮箱 | 密码 | 确认密码 | 邀请码（选填） | 我已阅读并同意 | 《用户协议》 | 和 | 《隐私政策》 | 注册并登录 | 联系客服 | 流量即将用完
-本周期剩余 16 GB（不到 10%）。
+PASS auth: register existing email -> 「邮箱已在系统中存在」
+PASS auth: password mismatch caught locally
 PASS auth: invite field marked 必填
 PASS auth: missing invite code caught locally
 PASS auth: wrong invite code -> 「邀请码有误」
@@ -413,11 +407,8 @@ PASS network: 重试 after the network is back clears the error
 PASS network: drop -> 「无法连接服务器，请检查网络后重试」
 PASS network: error page has 重试, no spinner
 shot sc_orders_network_error
-FAIL network: 502 HTML -> 「服务器暂时出错（HTTP 502）」
-  on screen: 无法连接服务器，请检查网络后重试 | 重试 | 我的订单 | 流量即将用完
-本周期剩余 16 GB（不到 10%）。
-FAIL network: HTML 200 (captive portal) -> 「服务器返回了无法识别的数据」
-  on screen: 无法连接服务器，请检查网络后重试 | 重试 | 我的订单
+PASS network: 502 HTML -> 「服务器暂时出错（HTTP 502）」
+PASS network: HTML 200 (captive portal) -> 「服务器返回了无法识别的数据」
 PASS network: Xboard 500 message passed through
 PASS network: list loads after recovery
 PASS network: 429 -> 「操作太频繁，请稍后再试」
