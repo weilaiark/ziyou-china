@@ -104,3 +104,4 @@
 2026-12-31T21:58:47Z 5fa4f3f check success run=53043739622
 2026-12-31T22:24:44Z 5fa4f3f windows-amd64 success run=53043739622
 2026-12-31T22:27:56Z 5fa4f3f macos-amd64 success run=53043739622
+2026-12-31T22:47:02Z 5fa4f3f android-arm64 success run=53043739622
