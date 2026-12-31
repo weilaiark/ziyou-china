@@ -653,7 +653,7 @@ Future<void> _sizes(WidgetTester t, IssueCollector issues) async {
     await settle(t, frames: 3);
     await snap('buy');
     final pay = find.byKey(const ValueKey('gift-pay'));
-    if (await scrollTo(t, pay)) await t.ensureVisible(pay);
+    if (await _scrollPage(t, pay)) await t.ensureVisible(pay);
     await settle(t, frames: 2);
     check(pay.hitTestable().evaluate().isNotEmpty, '[$tag] buy page: 「立即支付」 reachable');
 
@@ -828,7 +828,7 @@ Future<void> _scenariosR12(WidgetTester t, IssueCollector issues) async {
     await tapKey(t, 'gift-pay');
     await waitFor(t, () => find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty, frames: 200);
     check(_shopCount('demo@example.com') == before + 1, 'reply lost on create + tap again: exactly one order');
-    await scrollTo(t, find.text(tr('取消订单')));
+    await _scrollPage(t, find.text(tr('取消订单')));
     await tapText(t, tr('取消订单'), step: 'cancel');
     await settle(t, frames: 3);
     await tapText(t, tr('确定'), last: true, step: 'confirm cancel');
@@ -841,6 +841,7 @@ Future<void> _scenariosR12(WidgetTester t, IssueCollector issues) async {
     final tn = await _buyOnPage(t, gift: true, payNow: false);
     shopAdmin('/__config?enabled=0');
     await settle(t, frames: 10);
+    await _scrollPage(t, find.byKey(const ValueKey('gift-check')));
     check(find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty, 'shop off while paying: pay page stays');
     if (tn != null) mockGiftPay(tn);
     check(await _waitCardPage(t), 'shop off while paying: the paid order still gets its card');
@@ -888,4 +889,17 @@ Future<void> _fg(WidgetTester t) async {
     t.binding.handleAppLifecycleStateChanged(s);
     await t.pump(const Duration(milliseconds: 20));
   }
+}
+
+/// Scroll the page's own list (not the note field's inner Scrollable, which
+/// is the last Scrollable on the buy page once 「送给别人」 is chosen).
+Future<bool> _scrollPage(WidgetTester t, Finder f, {int steps = 20}) async {
+  for (var i = 0; i < steps; i++) {
+    if (f.evaluate().isNotEmpty) return true;
+    final lists = find.byType(ListView);
+    if (lists.evaluate().isEmpty) return false;
+    await t.drag(lists.first, const Offset(0, -250), warnIfMissed: false);
+    await t.pump(const Duration(milliseconds: 100));
+  }
+  return f.evaluate().isNotEmpty;
 }

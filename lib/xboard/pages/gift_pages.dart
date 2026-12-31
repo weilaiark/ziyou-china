@@ -163,51 +163,77 @@ class _TierCard extends StatelessWidget {
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-            child: Row(
-              children: [
-                _GiftGlyph(size: 48),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            // Round 12: on a small phone with a large system font the price
+            // column took the whole row and squeezed the name into one
+            // character per line (320 dp, font 2.0): put the price under
+            // the name there.
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+                final narrow = box.maxWidth / scale < 300;
+                final info = Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(tier.label, style: XbText.subtitle(context)),
+                        if (badge.isNotEmpty) XbStatusPill(badge, color: x.danger),
+                      ],
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      tr('到账 {0}', [_balanceText(tier.balance)]),
+                      style: XbText.body(context).copyWith(color: x.success, fontWeight: FontWeight.w600),
+                    ),
+                    if (tier.desc.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Text(tier.desc, style: XbText.caption(context)),
+                    ],
+                  ],
+                );
+                final price = Text(
+                  money(tier.price),
+                  style: XbText.number(context, size: 22).copyWith(color: x.primary),
+                );
+                final buy = Text(tr('购买'), style: XbText.caption(context).copyWith(color: x.primary));
+                if (narrow) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 4,
-                        crossAxisAlignment: WrapCrossAlignment.center,
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            tier.label,
-                            style: XbText.subtitle(context),
-                          ),
-                          if (badge.isNotEmpty) XbStatusPill(badge, color: x.danger),
+                          const _GiftGlyph(size: 40),
+                          const SizedBox(width: 12),
+                          Expanded(child: info),
                         ],
                       ),
-                      const SizedBox(height: 3),
-                      Text(
-                        tr('到账 {0}', [_balanceText(tier.balance)]),
-                        style: XbText.body(context).copyWith(color: x.success, fontWeight: FontWeight.w600),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 10,
+                        children: [price, buy],
                       ),
-                      if (tier.desc.isNotEmpty) ...[
-                        const SizedBox(height: 2),
-                        Text(tier.desc, style: XbText.caption(context)),
-                      ],
                     ],
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                  );
+                }
+                return Row(
                   children: [
-                    Text(
-                      money(tier.price),
-                      style: XbText.number(context, size: 22).copyWith(color: x.primary),
+                    const _GiftGlyph(size: 48),
+                    const SizedBox(width: 14),
+                    Expanded(child: info),
+                    const SizedBox(width: 10),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [price, const SizedBox(height: 4), buy],
                     ),
-                    const SizedBox(height: 4),
-                    Text(tr('购买'), style: XbText.caption(context).copyWith(color: x.primary)),
                   ],
-                ),
-              ],
+                );
+              },
             ),
           ),
         ),
