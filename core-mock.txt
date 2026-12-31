@@ -1,0 +1,2 @@
+Mock Xboard 已启动：http://127.0.0.1:8787   测试账号 demo@example.com / 12345678
+「发现」页站点文档测试公钥（SITES_PUBKEY）：IVL40Zt5HSRFMkLhXy6rbLfP+ntqXtMAl5YOBpiB2xI=

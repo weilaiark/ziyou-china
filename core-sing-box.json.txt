@@ -1,0 +1,157 @@
+{
+ "log": {
+  "level": "info",
+  "timestamp": true
+ },
+ "inbounds": [
+  {
+   "type": "shadowsocks",
+   "tag": "ss2022-in",
+   "listen_port": 21001,
+   "method": "2022-blake3-aes-256-gcm",
+   "password": "Qm9d5yszoJ4RQ49Jh4h1KmnMYRQWFWUqYk5/bypT10w=",
+   "listen": "127.0.0.1"
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "ssaes-in",
+   "listen_port": 21002,
+   "method": "aes-256-gcm",
+   "password": "0db571408ee534e0904ede26",
+   "listen": "127.0.0.1"
+  },
+  {
+   "type": "vmess",
+   "tag": "vmess-in",
+   "listen_port": 21003,
+   "users": [
+    {
+     "uuid": "7f447d32-e0a2-4804-b533-f6425b52a4c6",
+     "alterId": 0
+    }
+   ],
+   "listen": "127.0.0.1"
+  },
+  {
+   "type": "vless",
+   "tag": "reality-in",
+   "listen_port": 21004,
+   "users": [
+    {
+     "uuid": "7f447d32-e0a2-4804-b533-f6425b52a4c6",
+     "flow": "xtls-rprx-vision"
+    }
+   ],
+   "tls": {
+    "enabled": true,
+    "server_name": "reality.qa.test",
+    "reality": {
+     "enabled": true,
+     "handshake": {
+      "server": "127.0.0.1",
+      "server_port": 18443
+     },
+     "private_key": "SH-XzAzmbB--a73SZXgcnf5_0rEqU76PZVOxVkaDIUs",
+     "short_id": [
+      "c69b920da8a50595"
+     ]
+    }
+   },
+   "listen": "127.0.0.1"
+  },
+  {
+   "type": "trojan",
+   "tag": "trojan-in",
+   "listen_port": 21005,
+   "users": [
+    {
+     "password": "0db571408ee534e0904ede26"
+    }
+   ],
+   "tls": {
+    "enabled": true,
+    "server_name": "node.qa.test",
+    "certificate_path": "/home/runner/work/_temp/core-test/node.crt",
+    "key_path": "/home/runner/work/_temp/core-test/node.key"
+   },
+   "listen": "127.0.0.1"
+  },
+  {
+   "type": "hysteria2",
+   "tag": "hy2-in",
+   "listen_port": 21006,
+   "users": [
+    {
+     "password": "0db571408ee534e0904ede26"
+    }
+   ],
+   "tls": {
+    "enabled": true,
+    "server_name": "node.qa.test",
+    "certificate_path": "/home/runner/work/_temp/core-test/node.crt",
+    "key_path": "/home/runner/work/_temp/core-test/node.key",
+    "alpn": [
+     "h3"
+    ]
+   },
+   "listen": "127.0.0.1"
+  },
+  {
+   "type": "tuic",
+   "tag": "tuic-in",
+   "listen_port": 21007,
+   "users": [
+    {
+     "uuid": "7f447d32-e0a2-4804-b533-f6425b52a4c6",
+     "password": "0db571408ee534e0904ede26"
+    }
+   ],
+   "congestion_control": "bbr",
+   "tls": {
+    "enabled": true,
+    "server_name": "node.qa.test",
+    "certificate_path": "/home/runner/work/_temp/core-test/node.crt",
+    "key_path": "/home/runner/work/_temp/core-test/node.key",
+    "alpn": [
+     "h3"
+    ]
+   },
+   "listen": "127.0.0.1"
+  },
+  {
+   "type": "anytls",
+   "tag": "anytls-in",
+   "listen_port": 21008,
+   "users": [
+    {
+     "password": "0db571408ee534e0904ede26"
+    }
+   ],
+   "tls": {
+    "enabled": true,
+    "server_name": "node.qa.test",
+    "certificate_path": "/home/runner/work/_temp/core-test/node.crt",
+    "key_path": "/home/runner/work/_temp/core-test/node.key"
+   },
+   "listen": "127.0.0.1"
+  },
+  {
+   "type": "http",
+   "tag": "hs-target",
+   "listen": "127.0.0.1",
+   "listen_port": 18443,
+   "tls": {
+    "enabled": true,
+    "server_name": "reality.qa.test",
+    "certificate_path": "/home/runner/work/_temp/core-test/node.crt",
+    "key_path": "/home/runner/work/_temp/core-test/node.key"
+   }
+  }
+ ],
+ "outbounds": [
+  {
+   "type": "direct",
+   "tag": "direct"
+  }
+ ]
+}

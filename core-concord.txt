@@ -1,0 +1,48 @@
+[INFO] DNS server listening at: 127.0.0.1:11053
+[INFO] RESTful API listening at: 127.0.0.1:19090
+[INFO] Mixed(http+socks) proxy listening at: 127.0.0.1:17890
+[INFO] mixed xb-tunnel proxy listening at: 127.0.0.1:24680
+[INFO] started
+[INFO] [TCP] 127.0.0.1:41442 --> 203.0.113.10:18080 match Match using 节点选择[QA ss2022]
+[INFO] [TCP] 127.0.0.1:41444 --> 203.0.113.10:18444 match Match using 节点选择[QA ss2022]
+[INFO] [TCP] 127.0.0.1:41452 --> 203.0.113.10:18080 match Match using 节点选择[QA ss2022]
+[INFO] [TCP] 127.0.0.1:48922 --> 203.0.113.10:18080 using 节点选择[QA ss2022]
+[INFO] [TCP] 127.0.0.1:41458 --> 203.0.113.10:18080 match Match using 节点选择[QA ssaes]
+[INFO] [TCP] 127.0.0.1:51436 --> 203.0.113.10:18444 match Match using 节点选择[QA ssaes]
+[INFO] [TCP] 127.0.0.1:51446 --> 203.0.113.10:18080 match Match using 节点选择[QA ssaes]
+[INFO] [TCP] 127.0.0.1:55790 --> 203.0.113.10:18080 using 节点选择[QA ssaes]
+[INFO] [TCP] 127.0.0.1:51462 --> 203.0.113.10:18080 match Match using 节点选择[QA vmess]
+[INFO] [TCP] 127.0.0.1:51468 --> 203.0.113.10:18444 match Match using 节点选择[QA vmess]
+[INFO] [TCP] 127.0.0.1:51482 --> 203.0.113.10:18080 match Match using 节点选择[QA vmess]
+[INFO] [TCP] 127.0.0.1:55796 --> 203.0.113.10:18080 using 节点选择[QA vmess]
+[INFO] [TCP] 127.0.0.1:51486 --> 203.0.113.10:18080 match Match using 节点选择[QA reality]
+[INFO] [TCP] 127.0.0.1:51492 --> 203.0.113.10:18444 match Match using 节点选择[QA reality]
+[INFO] [TCP] 127.0.0.1:51494 --> 203.0.113.10:18080 match Match using 节点选择[QA reality]
+[INFO] [TCP] 127.0.0.1:55804 --> 203.0.113.10:18080 using 节点选择[QA reality]
+[WARNING] [TCP] dial 节点选择 (match Match/) 127.0.0.1:51500 --> 203.0.113.10:18080 error: certificate verify failed: CaUsedAsEndEntity
+[WARNING] [TCP] dial 节点选择 (match Match/) 127.0.0.1:51504 --> 203.0.113.10:18444 error: certificate verify failed: CaUsedAsEndEntity
+[WARNING] [TCP] dial 节点选择 (match Match/) 127.0.0.1:51518 --> 203.0.113.10:18080 error: certificate verify failed: CaUsedAsEndEntity
+[WARNING] [TCP] dial 节点选择 127.0.0.1:55808 --> 203.0.113.10:18080 error: certificate verify failed: CaUsedAsEndEntity
+[INFO] [TCP] 127.0.0.1:51520 --> 203.0.113.10:18080 match Match using 节点选择[QA trojan]
+[INFO] [TCP] 127.0.0.1:51536 --> 203.0.113.10:18444 match Match using 节点选择[QA trojan]
+[INFO] [TCP] 127.0.0.1:51538 --> 203.0.113.10:18080 match Match using 节点选择[QA trojan]
+[INFO] [TCP] 127.0.0.1:55810 --> 203.0.113.10:18080 using 节点选择[QA trojan]
+[INFO] [TCP] 127.0.0.1:51546 --> 203.0.113.10:18080 match Match using 节点选择[QA hy2]
+[INFO] [TCP] 127.0.0.1:51554 --> 203.0.113.10:18444 match Match using 节点选择[QA hy2]
+[INFO] [TCP] 127.0.0.1:51556 --> 203.0.113.10:18080 match Match using 节点选择[QA hy2]
+[INFO] [TCP] 127.0.0.1:55814 --> 203.0.113.10:18080 using 节点选择[QA hy2]
+[INFO] [TCP] 127.0.0.1:51568 --> 203.0.113.10:18080 match Match using 节点选择[QA tuic]
+[INFO] [TCP] 127.0.0.1:51582 --> 203.0.113.10:18444 match Match using 节点选择[QA tuic]
+[INFO] [TCP] 127.0.0.1:51590 --> 203.0.113.10:18080 match Match using 节点选择[QA tuic]
+[INFO] [TCP] 127.0.0.1:55830 --> 203.0.113.10:18080 using 节点选择[QA tuic]
+[INFO] [TCP] 127.0.0.1:51596 --> 203.0.113.10:18080 match Match using 节点选择[QA anytls]
+[INFO] [TCP] 127.0.0.1:51598 --> 203.0.113.10:18444 match Match using 节点选择[QA anytls]
+[INFO] [TCP] 127.0.0.1:51610 --> 203.0.113.10:18080 match Match using 节点选择[QA anytls]
+[INFO] [TCP] 127.0.0.1:55836 --> 203.0.113.10:18080 using 节点选择[QA anytls]
+[INFO] [TCP] 127.0.0.1:51620 --> api.example.com:8787 match Domain(api.example.com) using DIRECT
+[INFO] [TCP] concord --> 223.6.6.6:443 match GeoIP(cn) using DIRECT
+[INFO] [TCP] concord --> 1.1.1.1:443 match Match using 节点选择[QA ss2022]
+[INFO] [TCP] concord --> 1.1.1.1:443 match Match using 节点选择[QA ss2022]
+[INFO] [TCP] concord --> 8.8.8.8:443 match Match using 节点选择[QA ss2022]
+[INFO] [TCP] concord --> 8.8.8.8:443 match Match using 节点选择[QA ss2022]
+[INFO] [TCP] 127.0.0.1:51636 --> www.gstatic.com:80 match Match using 节点选择[QA ss2022]

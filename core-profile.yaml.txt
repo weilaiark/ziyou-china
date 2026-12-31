@@ -1,0 +1,46 @@
+mixed-port: 17890
+log-level: info
+external-controller: 127.0.0.1:19090
+secret: 90a993dad117a1c9
+hosts:
+  "api.example.com": 127.0.0.1
+allow-lan: false
+listeners:
+  - name: xb-tunnel
+    type: mixed
+    listen: 127.0.0.1
+    port: 24680
+    proxy: "节点选择"
+# Mock Xboard 订阅（CI 真实测试节点）
+mode: rule
+proxies:
+  - {"name": "QA ss2022", "server": "127.0.0.1", "type": "ss", "port": 21001, "cipher": "2022-blake3-aes-256-gcm", "password": "Qm9d5yszoJ4RQ49Jh4h1KmnMYRQWFWUqYk5/bypT10w=", "udp": true}
+  - {"name": "QA ssaes", "server": "127.0.0.1", "type": "ss", "port": 21002, "cipher": "aes-256-gcm", "password": "0db571408ee534e0904ede26", "udp": true}
+  - {"name": "QA vmess", "server": "127.0.0.1", "type": "vmess", "port": 21003, "uuid": "7f447d32-e0a2-4804-b533-f6425b52a4c6", "alterId": 0, "cipher": "auto", "udp": true}
+  - {"name": "QA reality", "server": "127.0.0.1", "type": "vless", "port": 21004, "uuid": "7f447d32-e0a2-4804-b533-f6425b52a4c6", "network": "tcp", "tls": true, "udp": true, "flow": "xtls-rprx-vision", "servername": "reality.qa.test", "client-fingerprint": "chrome", "reality-opts": {"public-key": "0TsVJqGhBDGCCu39DD0smsILsvqrrT0CkB9u6VYfu28", "short-id": "c69b920da8a50595"}}
+  - {"name": "QA xray-reality", "server": "127.0.0.1", "type": "vless", "port": 21009, "uuid": "7f447d32-e0a2-4804-b533-f6425b52a4c6", "network": "tcp", "tls": true, "udp": true, "flow": "xtls-rprx-vision", "servername": "reality.qa.test", "client-fingerprint": "chrome", "reality-opts": {"public-key": "0TsVJqGhBDGCCu39DD0smsILsvqrrT0CkB9u6VYfu28", "short-id": "c69b920da8a50595"}}
+  - {"name": "QA trojan", "server": "127.0.0.1", "type": "trojan", "port": 21005, "password": "0db571408ee534e0904ede26", "sni": "node.qa.test", "skip-cert-verify": true, "udp": true}
+  - {"name": "QA hy2", "server": "127.0.0.1", "type": "hysteria2", "port": 21006, "password": "0db571408ee534e0904ede26", "sni": "node.qa.test", "skip-cert-verify": true}
+  - {"name": "QA tuic", "server": "127.0.0.1", "type": "tuic", "port": 21007, "uuid": "7f447d32-e0a2-4804-b533-f6425b52a4c6", "password": "0db571408ee534e0904ede26", "sni": "node.qa.test", "skip-cert-verify": true, "alpn": ["h3"], "congestion-controller": "bbr", "udp-relay-mode": "native"}
+  - {"name": "QA anytls", "server": "127.0.0.1", "type": "anytls", "port": 21008, "password": "0db571408ee534e0904ede26", "sni": "node.qa.test", "skip-cert-verify": true, "client-fingerprint": "chrome", "udp": true}
+proxy-groups:
+  - name: 节点选择
+    type: select
+    proxies: ["自动选择", "QA ss2022", "QA ssaes", "QA vmess", "QA reality", "QA xray-reality", "QA trojan", "QA hy2", "QA tuic", "QA anytls"]
+  - name: 自动选择
+    type: url-test
+    url: http://203.0.113.10:18080/generate_204
+    interval: 300
+    proxies: ["QA ss2022", "QA ssaes", "QA vmess", "QA reality", "QA xray-reality", "QA trojan", "QA hy2", "QA tuic", "QA anytls"]
+rules:
+  - IN-PORT,24680,节点选择
+  - DOMAIN,api.example.com,DIRECT
+  - DOMAIN,dns.alidns.com,DIRECT
+  - DOMAIN,doh.pub,DIRECT
+  - IP-CIDR,223.5.5.5/32,DIRECT,no-resolve
+  - IP-CIDR,1.12.12.12/32,DIRECT,no-resolve
+  - GEOIP,LAN,DIRECT,no-resolve
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,节点选择
+dns: {"enable": true, "ipv6": false, "enhanced-mode": "fake-ip", "fake-ip-range": "198.18.0.1/16", "fake-ip-filter-mode": "blacklist", "fake-ip-filter": ["*.lan", "*.local", "*.localhost", "*.localdomain", "*.home.arpa", "*.test", "*.invalid", "*.example", "time.*.com", "time.*.gov", "time.*.edu.cn", "time.*.apple.com", "time-ios.apple.com", "time-macos.apple.com", "ntp.*.com", "ntp1.*.com", "ntp2.*.com", "ntp3.*.com", "ntp4.*.com", "ntp5.*.com", "ntp6.*.com", "ntp7.*.com", "+.pool.ntp.org", "+.ntp.org.cn", "time1.cloud.tencent.com", "ntp.aliyun.com", "+.ntp.tencent.com", "time.windows.com", "+.msftconnecttest.com", "+.msftncsi.com", "captive.apple.com", "connect.rom.miui.com", "connectivitycheck.platform.hicloud.com", "connectivitycheck.gstatic.com", "wifi.vivo.com.cn", "conn1.oppomobile.com", "conn2.oppomobile.com", "www.qualcomm.cn", "connectivitycheck.android.com", "network-test.debian.org", "localhost.ptlogin2.qq.com", "localhost.sec.qq.com", "localhost.work.weixin.qq.com", "+.stun.*.*", "+.stun.*.*.*", "+.stun.*.*.*.*", "+.stun.*.*.*.*.*", "lens.l.google.com", "*.n.n.srv.nintendo.net", "+.srv.nintendo.net", "+.stun.playstation.net", "xbox.*.*.microsoft.com", "*.*.xboxlive.com", "xbox.*.microsoft.com", "+.xboxlive.com", "*.mcdn.bilivideo.cn"], "use-hosts": true, "default-nameserver": ["223.5.5.5", "119.29.29.29"], "respect-rules": true, "nameserver": ["https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query"], "nameserver-policy": {"geosite:cn,private": ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"]}, "proxy-server-nameserver": ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"], "direct-nameserver": ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"], "listen": "127.0.0.1:11053"}

@@ -1,0 +1,13 @@
+Xray 26.12.22 (Xray, Penetrates Everything.) cb0b20e (go1.27.5 linux/amd64)
+A unified platform for anti-censorship.
+2026/12/31 21:58:14.942439 [Info] infra/conf/serial: Reading config: &{Name:/home/runner/work/_temp/core-test/xray.json Format:json}
+2026/12/31 21:58:14.942868 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+2026/12/31 21:58:14.945009 [Info] transport/internet/raw: listening tcp on 127.0.0.1:21009
+2026/12/31 21:58:14.945072 [Warning] core: Xray 26.12.22 started
+2026/12/31 21:58:15.235401 [Info] transport/internet/raw: REALITY: processed invalid connection from 127.0.0.1:43038: failed to read client hello
+2026/12/31 21:58:33.315715 [Info] transport/internet/raw: REALITY: processed invalid connection from 127.0.0.1:35100: authentication failed or validation criteria not met
+2026/12/31 21:58:37.593966 [Info] transport/internet/raw: REALITY: processed invalid connection from 127.0.0.1:52932: authentication failed or validation criteria not met
+2026/12/31 21:58:37.599573 [Info] transport/internet/raw: REALITY: processed invalid connection from 127.0.0.1:52934: authentication failed or validation criteria not met
+2026/12/31 21:58:37.906439 [Info] transport/internet/raw: REALITY: processed invalid connection from 127.0.0.1:52938: authentication failed or validation criteria not met
+2026/12/31 21:58:38.213916 [Info] transport/internet/raw: REALITY: processed invalid connection from 127.0.0.1:52952: authentication failed or validation criteria not met
+2026/12/31 21:58:38.219365 [Info] transport/internet/raw: REALITY: processed invalid connection from 127.0.0.1:52964: authentication failed or validation criteria not met

@@ -1,0 +1,25 @@
+$ sudo ip addr add 203.0.113.10/32 dev lo
+$ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 3 -subj /CN=node.qa.test -keyout /home/runner/work/_temp/core-test/node.key -out /home/runner/work/_temp/core-test/node.crt -addext subjectAltName=DNS:node.qa.test,DNS:reality.qa.test,IP:203.0.113.10
+-----
+$ /home/runner/work/_temp/core-test/sing-box generate reality-keypair
+PrivateKey: SH-XzAzmbB--a73SZXgcnf5_0rEqU76PZVOxVkaDIUs
+PublicKey: 0TsVJqGhBDGCCu39DD0smsILsvqrrT0CkB9u6VYfu28
+$ /home/runner/work/_temp/core-test/sing-box check -c /home/runner/work/_temp/core-test/sing-box.json
+$ flutter test test/xboard_core/core_config_test.dart -r expanded
+00:00 +0: loading /home/runner/work/ziyou-china/ziyou-china/test/xboard_core/core_config_test.dart
+00:00 +0: build core profile from subscription
+dns patch: [inject-dns]
+00:00 +1: All tests passed!
+$ /home/runner/work/_temp/core-test/concord-pinned -t -c /home/runner/work/_temp/core-test/home/config.yaml
+{"warnings":[]}
+$ /home/runner/work/_temp/core-test/concord-pinned -t -c /home/runner/work/_temp/core-test/app-profile.yaml --android
+{"warnings":[]}
+ROW {"protocol": "Shadowsocks 2022 (2022-blake3-aes-256-gcm)", "node": "QA ss2022", "loaded": true, "select": true, "delay": 1, "http": true, "http_detail": "rc=0 via-node=True", "https": true, "mbps": 1339.8, "bulk": true, "bulk_detail": "rc=0", "tunnel": true, "pass": 1}
+ROW {"protocol": "Shadowsocks aes-256-gcm", "node": "QA ssaes", "loaded": true, "select": true, "delay": 1, "http": true, "http_detail": "rc=0 via-node=True", "https": true, "mbps": 1338.0, "bulk": true, "bulk_detail": "rc=0", "tunnel": true, "pass": 1}
+ROW {"protocol": "VMess (tcp, aead)", "node": "QA vmess", "loaded": true, "select": true, "delay": 1, "http": true, "http_detail": "rc=0 via-node=True", "https": true, "mbps": 1332.1, "bulk": true, "bulk_detail": "rc=0", "tunnel": true, "pass": 1}
+ROW {"protocol": "VLESS + REALITY + Vision", "node": "QA reality", "loaded": true, "select": true, "delay": 1, "http": true, "http_detail": "rc=0 via-node=True", "https": true, "mbps": 1277.7, "bulk": true, "bulk_detail": "rc=0", "tunnel": true, "pass": 1}
+ROW {"protocol": "VLESS + REALITY + Vision (Xray server)", "node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
+ROW {"protocol": "Trojan (TLS)", "node": "QA trojan", "loaded": true, "select": true, "delay": 1, "http": true, "http_detail": "rc=0 via-node=True", "https": true, "mbps": 1365.1, "bulk": true, "bulk_detail": "rc=0", "tunnel": true, "pass": 1}
+ROW {"protocol": "Hysteria2", "node": "QA hy2", "loaded": true, "select": true, "delay": 1, "http": true, "http_detail": "rc=0 via-node=True", "https": true, "mbps": 585.5, "bulk": true, "bulk_detail": "rc=0", "tunnel": true, "pass": 1}
+ROW {"protocol": "TUIC v5", "node": "QA tuic", "loaded": true, "select": true, "delay": 1, "http": true, "http_detail": "rc=0 via-node=True", "https": true, "mbps": 595.2, "bulk": true, "bulk_detail": "rc=0", "tunnel": true, "pass": 1}
+ROW {"protocol": "AnyTLS", "node": "QA anytls", "loaded": true, "select": true, "delay": 1, "http": true, "http_detail": "rc=0 via-node=True", "https": true, "mbps": 1337.1, "bulk": true, "bulk_detail": "rc=0", "tunnel": true, "pass": 1}

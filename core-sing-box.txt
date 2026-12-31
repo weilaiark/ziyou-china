@@ -1,0 +1,208 @@
++0000 2026-12-31 21:58:14 [36mINFO[0m inbound/shadowsocks[ss2022-in]: tcp server started at 127.0.0.1:21001
++0000 2026-12-31 21:58:14 [36mINFO[0m inbound/shadowsocks[ss2022-in]: udp server started at 127.0.0.1:21001
++0000 2026-12-31 21:58:14 [36mINFO[0m inbound/shadowsocks[ssaes-in]: tcp server started at 127.0.0.1:21002
++0000 2026-12-31 21:58:14 [36mINFO[0m inbound/shadowsocks[ssaes-in]: udp server started at 127.0.0.1:21002
++0000 2026-12-31 21:58:14 [36mINFO[0m inbound/vmess[vmess-in]: tcp server started at 127.0.0.1:21003
++0000 2026-12-31 21:58:14 [36mINFO[0m inbound/vless[reality-in]: tcp server started at 127.0.0.1:21004
++0000 2026-12-31 21:58:14 [36mINFO[0m inbound/trojan[trojan-in]: tcp server started at 127.0.0.1:21005
++0000 2026-12-31 21:58:14 [36mINFO[0m inbound/hysteria2[hy2-in]: udp server started at 127.0.0.1:21006
++0000 2026-12-31 21:58:14 [36mINFO[0m inbound/tuic[tuic-in]: udp server started at 127.0.0.1:21007
++0000 2026-12-31 21:58:14 [36mINFO[0m inbound/anytls[anytls-in]: tcp server started at 127.0.0.1:21008
++0000 2026-12-31 21:58:14 [36mINFO[0m inbound/http[hs-target]: tcp server started at 127.0.0.1:18443
++0000 2026-12-31 21:58:14 [36mINFO[0m network: updated default interface enp39s0, index 2
++0000 2026-12-31 21:58:14 [36mINFO[0m network: updated network environment: gateway 10.0.128.1, gateway_mac 12:ff:d2:a3:31:c9
++0000 2026-12-31 21:58:14 [36mINFO[0m sing-box started (0.00s)
++0000 2026-12-31 21:58:15 [36mINFO[0m [[38;5;165m2446993557[0m 0ms] inbound/vmess[vmess-in]: inbound connection from 127.0.0.1:43558
++0000 2026-12-31 21:58:15 [36mINFO[0m [[38;5;138m4279800698[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection from 127.0.0.1:38014
++0000 2026-12-31 21:58:15 [36mINFO[0m [[38;5;38m1091942125[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:60622
++0000 2026-12-31 21:58:15 [31mERROR[0m [[38;5;165m2446993557[0m 0ms] inbound/vmess[vmess-in]: process connection from 127.0.0.1:43558: EOF
++0000 2026-12-31 21:58:15 [36mINFO[0m [[38;5;159m1273672520[0m 0ms] inbound/shadowsocks[ssaes-in]: inbound connection from 127.0.0.1:59606
++0000 2026-12-31 21:58:15 [36mINFO[0m [[38;5;135m1579490935[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:60636
++0000 2026-12-31 21:58:15 [36mINFO[0m [[38;5;169m742277273[0m 0ms] inbound/trojan[trojan-in]: inbound connection from 127.0.0.1:37732
++0000 2026-12-31 21:58:15 [31mERROR[0m [[38;5;135m1579490935[0m 0ms] inbound/http[hs-target]: process connection from 127.0.0.1:60636: TLS handshake: EOF
++0000 2026-12-31 21:58:15 [31mERROR[0m [[38;5;169m742277273[0m 0ms] inbound/trojan[trojan-in]: process connection from 127.0.0.1:37732: TLS handshake: EOF
++0000 2026-12-31 21:58:15 [36mINFO[0m [[38;5;194m3581910053[0m 0ms] inbound/anytls[anytls-in]: inbound connection from 127.0.0.1:53396
++0000 2026-12-31 21:58:15 [36mINFO[0m [[38;5;152m4017457544[0m 0ms] inbound/vless[reality-in]: inbound connection from 127.0.0.1:56024
++0000 2026-12-31 21:58:15 [31mERROR[0m [[38;5;194m3581910053[0m 0ms] inbound/anytls[anytls-in]: process connection from 127.0.0.1:53396: TLS handshake: EOF
++0000 2026-12-31 21:58:15 [31mERROR[0m [[38;5;38m1091942125[0m 0ms] inbound/http[hs-target]: process connection from 127.0.0.1:60622: TLS handshake: EOF
++0000 2026-12-31 21:58:15 [36mINFO[0m [[38;5;168m146482840[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:60650
++0000 2026-12-31 21:58:15 [31mERROR[0m [[38;5;168m146482840[0m 0ms] inbound/http[hs-target]: process connection from 127.0.0.1:60650: TLS handshake: EOF
++0000 2026-12-31 21:58:15 [31mERROR[0m [[38;5;152m4017457544[0m 0ms] inbound/vless[reality-in]: process connection from 127.0.0.1:56024: TLS handshake: REALITY: processed invalid connection
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;195m4272197156[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection from 127.0.0.1:40028
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;122m1194924397[0m 0ms] inbound/shadowsocks[ssaes-in]: inbound connection from 127.0.0.1:45956
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;77m3245492285[0m 0ms] inbound/vless[reality-in]: inbound connection from 127.0.0.1:38784
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;195m4272197156[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;195m4272197156[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;195m1290094515[0m 0ms] inbound/trojan[trojan-in]: inbound connection from 127.0.0.1:41130
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;85m1534164114[0m 0ms] inbound/vmess[vmess-in]: inbound connection from 127.0.0.1:44930
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;140m1654637436[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:34446
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;122m1194924397[0m 0ms] inbound/shadowsocks[ssaes-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;187m219568555[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:34458
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;85m1534164114[0m 0ms] inbound/vmess[vmess-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;85m1534164114[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;186m3860704426[0m 0ms] inbound/anytls[anytls-in]: inbound connection from 127.0.0.1:59574
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;122m1194924397[0m 3ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;186m3860704426[0m 1ms] inbound/anytls[anytls-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;186m3860704426[0m 1ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;28m2664248332[0m 0ms] inbound/tuic[tuic-in]: inbound connection from 127.0.0.1:42591
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;28m2664248332[0m 0ms] inbound/tuic[tuic-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;28m2664248332[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [31mERROR[0m [[38;5;187m219568555[0m 3ms] inbound/http[hs-target]: process connection from 127.0.0.1:34458: TLS handshake: EOF
++0000 2026-12-31 21:58:33 [31mERROR[0m [[38;5;140m1654637436[0m 4ms] inbound/http[hs-target]: process connection from 127.0.0.1:34446: TLS handshake: EOF
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;195m1290094515[0m 4ms] inbound/trojan[trojan-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;195m1290094515[0m 4ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;77m3245492285[0m 4ms] inbound/vless[reality-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;77m3245492285[0m 5ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;188m367342379[0m 0ms] inbound/hysteria2[hy2-in]: inbound connection from 127.0.0.1:53110
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;188m367342379[0m 0ms] inbound/hysteria2[hy2-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;188m367342379[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;227m777568467[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection from 127.0.0.1:40038
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;227m777568467[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;227m777568467[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;229m1284119298[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection from 127.0.0.1:40042
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;229m1284119298[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;229m1284119298[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;86m4161097873[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection from 127.0.0.1:40050
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;86m4161097873[0m 1ms] inbound/shadowsocks[ss2022-in]: inbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:33 [36mINFO[0m [[38;5;86m4161097873[0m 1ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;146m101879938[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection from 127.0.0.1:40058
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;146m101879938[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;146m101879938[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;226m214986204[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection from 127.0.0.1:40066
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;226m214986204[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;226m214986204[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;187m2973847340[0m 0ms] inbound/shadowsocks[ssaes-in]: inbound connection from 127.0.0.1:45960
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;187m2973847340[0m 0ms] inbound/shadowsocks[ssaes-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;187m2973847340[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;189m2267469610[0m 0ms] inbound/shadowsocks[ssaes-in]: inbound connection from 127.0.0.1:45970
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;189m2267469610[0m 0ms] inbound/shadowsocks[ssaes-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;189m2267469610[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;226m1867616210[0m 0ms] inbound/shadowsocks[ssaes-in]: inbound connection from 127.0.0.1:60048
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;226m1867616210[0m 1ms] inbound/shadowsocks[ssaes-in]: inbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:34 [36mINFO[0m [[38;5;226m1867616210[0m 1ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;166m1526732182[0m 0ms] inbound/shadowsocks[ssaes-in]: inbound connection from 127.0.0.1:60056
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;166m1526732182[0m 0ms] inbound/shadowsocks[ssaes-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;166m1526732182[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;31m1201091087[0m 0ms] inbound/shadowsocks[ssaes-in]: inbound connection from 127.0.0.1:60058
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;31m1201091087[0m 0ms] inbound/shadowsocks[ssaes-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;31m1201091087[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;118m2605729393[0m 0ms] inbound/vmess[vmess-in]: inbound connection from 127.0.0.1:37162
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;118m2605729393[0m 0ms] inbound/vmess[vmess-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;118m2605729393[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;105m4234384473[0m 0ms] inbound/vmess[vmess-in]: inbound connection from 127.0.0.1:37164
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;105m4234384473[0m 0ms] inbound/vmess[vmess-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;105m4234384473[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;100m2084267092[0m 0ms] inbound/vmess[vmess-in]: inbound connection from 127.0.0.1:37176
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;100m2084267092[0m 1ms] inbound/vmess[vmess-in]: [0] inbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:35 [36mINFO[0m [[38;5;100m2084267092[0m 1ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;48m3942314743[0m 0ms] inbound/vmess[vmess-in]: inbound connection from 127.0.0.1:37180
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;48m3942314743[0m 0ms] inbound/vmess[vmess-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;48m3942314743[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;83m763143572[0m 0ms] inbound/vmess[vmess-in]: inbound connection from 127.0.0.1:37184
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;83m763143572[0m 0ms] inbound/vmess[vmess-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;83m763143572[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;51m674797091[0m 0ms] inbound/vless[reality-in]: inbound connection from 127.0.0.1:35864
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;151m2779288711[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:56334
++0000 2026-12-31 21:58:36 [31mERROR[0m [[38;5;151m2779288711[0m 0ms] inbound/http[hs-target]: process connection from 127.0.0.1:56334: TLS handshake: EOF
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;51m674797091[0m 1ms] inbound/vless[reality-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;51m674797091[0m 1ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;48m315568928[0m 0ms] inbound/vless[reality-in]: inbound connection from 127.0.0.1:35878
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;211m2477482179[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:56350
++0000 2026-12-31 21:58:36 [31mERROR[0m [[38;5;211m2477482179[0m 0ms] inbound/http[hs-target]: process connection from 127.0.0.1:56350: TLS handshake: EOF
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;48m315568928[0m 0ms] inbound/vless[reality-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;48m315568928[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;51m3815226292[0m 0ms] inbound/vless[reality-in]: inbound connection from 127.0.0.1:35894
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;224m3284696784[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:56362
++0000 2026-12-31 21:58:36 [31mERROR[0m [[38;5;224m3284696784[0m 0ms] inbound/http[hs-target]: process connection from 127.0.0.1:56362: TLS handshake: EOF
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;51m3815226292[0m 1ms] inbound/vless[reality-in]: [0] inbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:36 [36mINFO[0m [[38;5;51m3815226292[0m 1ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:37 [36mINFO[0m [[38;5;85m1754184082[0m 0ms] inbound/vless[reality-in]: inbound connection from 127.0.0.1:35904
++0000 2026-12-31 21:58:37 [36mINFO[0m [[38;5;38m3430573037[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:56376
++0000 2026-12-31 21:58:37 [31mERROR[0m [[38;5;38m3430573037[0m 0ms] inbound/http[hs-target]: process connection from 127.0.0.1:56376: TLS handshake: EOF
++0000 2026-12-31 21:58:37 [36mINFO[0m [[38;5;85m1754184082[0m 1ms] inbound/vless[reality-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:37 [36mINFO[0m [[38;5;85m1754184082[0m 1ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:37 [36mINFO[0m [[38;5;157m3696209738[0m 0ms] inbound/vless[reality-in]: inbound connection from 127.0.0.1:35914
++0000 2026-12-31 21:58:37 [36mINFO[0m [[38;5;74m3914726714[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:56382
++0000 2026-12-31 21:58:37 [31mERROR[0m [[38;5;74m3914726714[0m 0ms] inbound/http[hs-target]: process connection from 127.0.0.1:56382: TLS handshake: EOF
++0000 2026-12-31 21:58:37 [36mINFO[0m [[38;5;157m3696209738[0m 0ms] inbound/vless[reality-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:37 [36mINFO[0m [[38;5;157m3696209738[0m 1ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:37 [36mINFO[0m [[38;5;40m330910191[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:56398
++0000 2026-12-31 21:58:37 [31mERROR[0m [[38;5;40m330910191[0m 0ms] inbound/http[hs-target]: process connection from 127.0.0.1:56398: TLS handshake: EOF
++0000 2026-12-31 21:58:37 [36mINFO[0m [[38;5;231m219499776[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:56402
++0000 2026-12-31 21:58:37 [31mERROR[0m [[38;5;231m219499776[0m 0ms] inbound/http[hs-target]: process connection from 127.0.0.1:56402: TLS handshake: EOF
++0000 2026-12-31 21:58:37 [36mINFO[0m [[38;5;45m947514100[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:56414
++0000 2026-12-31 21:58:37 [31mERROR[0m [[38;5;45m947514100[0m 0ms] inbound/http[hs-target]: process connection from 127.0.0.1:56414: TLS handshake: EOF
++0000 2026-12-31 21:58:38 [36mINFO[0m [[38;5;110m3525921630[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:56416
++0000 2026-12-31 21:58:38 [31mERROR[0m [[38;5;110m3525921630[0m 0ms] inbound/http[hs-target]: process connection from 127.0.0.1:56416: TLS handshake: EOF
++0000 2026-12-31 21:58:38 [36mINFO[0m [[38;5;77m2088562493[0m 0ms] inbound/http[hs-target]: inbound connection from 127.0.0.1:56420
++0000 2026-12-31 21:58:38 [31mERROR[0m [[38;5;77m2088562493[0m 0ms] inbound/http[hs-target]: process connection from 127.0.0.1:56420: TLS handshake: EOF
++0000 2026-12-31 21:58:38 [36mINFO[0m [[38;5;182m3787129510[0m 0ms] inbound/trojan[trojan-in]: inbound connection from 127.0.0.1:60504
++0000 2026-12-31 21:58:38 [36mINFO[0m [[38;5;182m3787129510[0m 0ms] inbound/trojan[trojan-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:38 [36mINFO[0m [[38;5;182m3787129510[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:38 [36mINFO[0m [[38;5;185m3619186089[0m 0ms] inbound/trojan[trojan-in]: inbound connection from 127.0.0.1:60516
++0000 2026-12-31 21:58:38 [36mINFO[0m [[38;5;185m3619186089[0m 0ms] inbound/trojan[trojan-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:38 [36mINFO[0m [[38;5;185m3619186089[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:38 [36mINFO[0m [[38;5;195m2617286579[0m 0ms] inbound/trojan[trojan-in]: inbound connection from 127.0.0.1:60532
++0000 2026-12-31 21:58:38 [36mINFO[0m [[38;5;195m2617286579[0m 1ms] inbound/trojan[trojan-in]: [0] inbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:38 [36mINFO[0m [[38;5;195m2617286579[0m 1ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;213m3490016965[0m 0ms] inbound/trojan[trojan-in]: inbound connection from 127.0.0.1:60548
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;213m3490016965[0m 0ms] inbound/trojan[trojan-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;213m3490016965[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;192m4005579184[0m 0ms] inbound/trojan[trojan-in]: inbound connection from 127.0.0.1:60556
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;192m4005579184[0m 0ms] inbound/trojan[trojan-in]: [0] inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;192m4005579184[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;229m2604248281[0m 0ms] inbound/hysteria2[hy2-in]: inbound connection from 127.0.0.1:53110
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;229m2604248281[0m 0ms] inbound/hysteria2[hy2-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;229m2604248281[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;203m4074184891[0m 0ms] inbound/hysteria2[hy2-in]: inbound connection from 127.0.0.1:53110
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;203m4074184891[0m 0ms] inbound/hysteria2[hy2-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;203m4074184891[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;86m3872335686[0m 0ms] inbound/hysteria2[hy2-in]: inbound connection from 127.0.0.1:53110
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;86m3872335686[0m 0ms] inbound/hysteria2[hy2-in]: inbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:39 [36mINFO[0m [[38;5;86m3872335686[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;140m771820924[0m 0ms] inbound/hysteria2[hy2-in]: inbound connection from 127.0.0.1:53110
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;140m771820924[0m 0ms] inbound/hysteria2[hy2-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;140m771820924[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;192m2871056935[0m 0ms] inbound/hysteria2[hy2-in]: inbound connection from 127.0.0.1:53110
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;192m2871056935[0m 0ms] inbound/hysteria2[hy2-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;192m2871056935[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;31m3367270415[0m 0ms] inbound/tuic[tuic-in]: inbound connection from 127.0.0.1:42591
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;31m3367270415[0m 0ms] inbound/tuic[tuic-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;31m3367270415[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;190m2417682473[0m 0ms] inbound/tuic[tuic-in]: inbound connection from 127.0.0.1:42591
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;190m2417682473[0m 0ms] inbound/tuic[tuic-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;190m2417682473[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;29m2869270756[0m 0ms] inbound/tuic[tuic-in]: inbound connection from 127.0.0.1:42591
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;29m2869270756[0m 0ms] inbound/tuic[tuic-in]: inbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:40 [36mINFO[0m [[38;5;29m2869270756[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:41 [36mINFO[0m [[38;5;121m1642633070[0m 0ms] inbound/tuic[tuic-in]: inbound connection from 127.0.0.1:42591
++0000 2026-12-31 21:58:41 [36mINFO[0m [[38;5;121m1642633070[0m 0ms] inbound/tuic[tuic-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:41 [36mINFO[0m [[38;5;121m1642633070[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:41 [36mINFO[0m [[38;5;228m3450371796[0m 0ms] inbound/tuic[tuic-in]: inbound connection from 127.0.0.1:42591
++0000 2026-12-31 21:58:41 [36mINFO[0m [[38;5;228m3450371796[0m 0ms] inbound/tuic[tuic-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:41 [36mINFO[0m [[38;5;228m3450371796[0m 0ms] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:41 [36mINFO[0m [[38;5;186m3860704426[0m 8.33s] inbound/anytls[anytls-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:41 [36mINFO[0m [[38;5;186m3860704426[0m 8.33s] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:41 [36mINFO[0m [[38;5;186m3860704426[0m 8.34s] inbound/anytls[anytls-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:41 [36mINFO[0m [[38;5;186m3860704426[0m 8.34s] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:41 [36mINFO[0m [[38;5;186m3860704426[0m 8.65s] inbound/anytls[anytls-in]: inbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:41 [36mINFO[0m [[38;5;186m3860704426[0m 8.65s] outbound/direct[direct]: outbound connection to 203.0.113.10:18444
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;186m3860704426[0m 9.0s] inbound/anytls[anytls-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;186m3860704426[0m 9.0s] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;186m3860704426[0m 9.4s] inbound/anytls[anytls-in]: inbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;186m3860704426[0m 9.4s] outbound/direct[direct]: outbound connection to 203.0.113.10:18080
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;46m224121333[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection from 127.0.0.1:36728
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;231m1318004992[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection from 127.0.0.1:36726
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;195m2860054820[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection from 127.0.0.1:36744
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;227m2591644123[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection from 127.0.0.1:36742
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;231m1318004992[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection to 1.1.1.1:443
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;231m1318004992[0m 0ms] outbound/direct[direct]: outbound connection to 1.1.1.1:443
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;195m2860054820[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection to 8.8.8.8:443
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;195m2860054820[0m 0ms] outbound/direct[direct]: outbound connection to 8.8.8.8:443
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;227m2591644123[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection to 8.8.8.8:443
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;227m2591644123[0m 0ms] outbound/direct[direct]: outbound connection to 8.8.8.8:443
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;46m224121333[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection to 1.1.1.1:443
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;46m224121333[0m 0ms] outbound/direct[direct]: outbound connection to 1.1.1.1:443
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;120m2019271272[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection from 127.0.0.1:36762
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;120m2019271272[0m 0ms] inbound/shadowsocks[ss2022-in]: inbound connection to www.gstatic.com:80
++0000 2026-12-31 21:58:42 [36mINFO[0m [[38;5;120m2019271272[0m 0ms] outbound/direct[direct]: outbound connection to www.gstatic.com:80

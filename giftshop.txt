@@ -1,0 +1,1 @@
+gift shop test server on http://127.0.0.1:8788 -> mock http://127.0.0.1:8787
