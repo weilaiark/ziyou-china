@@ -1,8 +1,8 @@
 # check: success
 
-- commit: cac9fa12d84ebaf471e192b5f86ac95220e0f7fb
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/53013265142 (attempt 1)
-- time: 2026-12-31T18:13:17Z
+- commit: 6d143f3a02fd2047e6293430eef2edbfa3020024
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/53016011532 (attempt 1)
+- time: 2026-12-31T18:33:21Z
 
 ## steps
 ```
@@ -30,7 +30,7 @@ tests: success
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-107 issues found. (ran in 65.5s)
+107 issues found. (ran in 66.5s)
 ```
 
 ## core (exit 0, 60 lines)
@@ -71,7 +71,7 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## qa (exit 0, 830 lines)
+## qa (exit 0, 829 lines)
 ```
 [QA] PASS plan is now 高级版 (id 2)
 [QA] PASS premium nodes in the synced config after upgrade
@@ -86,8 +86,8 @@ Try `flutter pub outdated` for more information.
 [QA] PASS core stopped and nodes cleared on logout
 [QA] PASS back on the login page
 [QA] shot flow_17_logged_out
-06:11 +40: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/flow_test.dart: (tearDownAll)
-06:11 +40: All tests passed!
+05:56 +40: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/flow_test.dart: (tearDownAll)
+05:56 +40: All tests passed!
 ```
 
 ## tests (exit 0, 330 lines)
@@ -117,15 +117,15 @@ core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.1
 
 | protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
 |---|---|---|---|---|---|---|---|
-| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 873.5 | PASS | **PASS** |
-| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 794.5 | PASS | **PASS** |
-| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 786.6 | PASS | **PASS** |
-| VLESS + REALITY + Vision | PASS | 2 | PASS | PASS | 852.3 | PASS | **PASS** |
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 563.6 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 567.2 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 583.9 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 628.2 | PASS | **PASS** |
 | VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
-| Trojan (TLS) | PASS | 1 | PASS | PASS | 696.8 | PASS | **PASS** |
-| Hysteria2 | PASS | 1 | PASS | PASS | 392.2 | PASS | **PASS** |
-| TUIC v5 | PASS | 1 | PASS | PASS | 402.4 | PASS | **PASS** |
-| AnyTLS | PASS | 1 | PASS | PASS | 712.2 | PASS | **PASS** |
+| Trojan (TLS) | PASS | 1 | PASS | PASS | 669.2 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 286.1 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 298.3 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 495.6 | PASS | **PASS** |
 
 - KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
 - VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
@@ -153,7 +153,7 @@ PASS first launch shows onboarding
 shot flow_01_onboarding
 PASS auth page after onboarding
 shot flow_02_register_filled
-PASS registered and logged in (flow9752@example.com)
+PASS registered and logged in (flow36342@example.com)
 shot flow_03_home_no_plan
 PASS no plan: connect opens the store
 PASS store shows the order button
@@ -395,7 +395,7 @@ shot gift_flow_self_03_my_cards
 PASS reopening a redeemed self card does not redeem again
 
 ## flow gift
-PASS gateway notify accepted by the shop (GC20270101021043955505)
+PASS gateway notify accepted by the shop (GC20270101022934651884)
 PASS gift: card page shows the code
 PASS gift: buyer balance unchanged
 shot gift_flow_gift_01_card
@@ -491,7 +491,6 @@ PASS Worker 502: no raw HTML shown to the user
 shot gift_r12_sc_02_worker_502
 PASS Worker back: card page opens by itself
 PASS reply lost on create: page still offers 「立即支付」
-FAIL tap: no widget with key gift-pay
 PASS reply lost on create: tapping 「立即支付」 again opens the order
 PASS reply lost on create + tap again: exactly one order
 shot gift_r12_sc_03_reply_lost_recovered
