@@ -160,7 +160,8 @@ Future<void> _flow(WidgetTester t, IssueCollector issues) async {
   await snap('store');
 
   // 4. buy plan 1 (Alipay QR)
-  await tapText(t, tr('立即订购'), step: 'order plan');
+  await settle(t, frames: 8); // buy bar slides in (AnimatedSize)
+  await tapText(t, tr('立即订购'), step: 'order plan', last: true);
   check(
     await waitFor(t, () => find.byType(CheckoutPage).evaluate().isNotEmpty),
     'checkout page',
@@ -299,8 +300,11 @@ Future<void> _flow(WidgetTester t, IssueCollector issues) async {
   await snap('me');
   await tapText(t, tr('退出登录'), step: 'logout');
   await settle(t, frames: 6);
-  if (hasText(tr('退出登录'))) {
-    await tapText(t, tr('退出登录'), last: true, step: 'logout confirm');
+  // Confirm dialog: 「退出登录」 title + 取消 / 退出 buttons.
+  if (hasText(tr('退出'))) {
+    await tapText(t, tr('退出'), last: true, step: 'logout confirm');
+  } else {
+    QaReport.fail('logout confirm dialog not shown');
   }
   check(await waitFor(t, () => !session.loggedIn), 'logged out');
   await settle(t, frames: 10);

@@ -1340,9 +1340,12 @@ class _PlanCard extends StatelessWidget {
                       style: FilledButton.styleFrom(
                         minimumSize: const Size(88, 34),
                         padding: const EdgeInsets.symmetric(horizontal: 16),
-                        textStyle: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
+                        textStyle: xbInheritFont(
+                          context,
+                          const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                       onPressed: onBuy,

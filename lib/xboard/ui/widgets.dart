@@ -254,11 +254,20 @@ class XbContent extends StatelessWidget {
   final double maxWidth;
 
   @override
-  Widget build(BuildContext context) => Align(
-    alignment: Alignment.topCenter,
-    child: ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: maxWidth),
-      child: child,
+  Widget build(BuildContext context) => LayoutBuilder(
+    // Fill the available width up to [maxWidth] (Align alone loosened the
+    // constraints, so short articles rendered as a narrow card - QA shots).
+    builder: (context, c) => Align(
+      alignment: Alignment.topCenter,
+      child: c.hasBoundedWidth
+          ? SizedBox(
+              width: c.maxWidth < maxWidth ? c.maxWidth : maxWidth,
+              child: child,
+            )
+          : ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: maxWidth),
+              child: child,
+            ),
     ),
   );
 }

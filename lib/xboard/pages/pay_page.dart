@@ -96,46 +96,54 @@ class _PaySteps extends StatelessWidget {
     Widget dot(int i) {
       final done = i < step + 1;
       final active = i == step + 1;
-      return Column(
-        children: [
-          AnimatedContainer(
-            duration: XbMotion.normal,
-            width: 26,
-            height: 26,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: done ? x.brandGradient : null,
-              color: done ? null : (active ? x.primarySoft : x.surfaceAlt),
-              border: active ? Border.all(color: x.primary, width: 1.5) : null,
-            ),
-            child: done
-                ? Icon(Icons.check_rounded, size: 15, color: x.onPrimary)
-                : Text(
-                    '${i + 1}',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: active ? x.primary : x.textMuted,
-                    ),
-                  ),
+      return AnimatedContainer(
+        duration: XbMotion.normal,
+        width: 26,
+        height: 26,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: done ? x.brandGradient : null,
+          color: done ? null : (active ? x.primarySoft : x.surfaceAlt),
+          border: active ? Border.all(color: x.primary, width: 1.5) : null,
+        ),
+        child: done
+            ? Icon(Icons.check_rounded, size: 15, color: x.onPrimary)
+            : Text(
+                '${i + 1}',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: active ? x.primary : x.textMuted,
+                ),
+              ),
+      );
+    }
+
+    // Labels sit in their own row (start / center / end), so long
+    // translations (ru / de) wrap instead of squeezing the connector lines
+    // to a dash (QA shots).
+    Widget label(int i, TextAlign align) {
+      final done = i < step + 1;
+      final active = i == step + 1;
+      return Expanded(
+        child: Text(
+          labels[i],
+          textAlign: align,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: XbText.caption(context).copyWith(
+            color: done || active ? x.text : x.textMuted,
+            fontWeight: active ? FontWeight.w600 : FontWeight.w400,
           ),
-          const SizedBox(height: 6),
-          Text(
-            labels[i],
-            style: XbText.caption(context).copyWith(
-              color: done || active ? x.text : x.textMuted,
-              fontWeight: active ? FontWeight.w600 : FontWeight.w400,
-            ),
-          ),
-        ],
+        ),
       );
     }
 
     Widget line(bool on) => Expanded(
       child: Container(
         height: 2,
-        margin: const EdgeInsets.only(bottom: 20, left: 4, right: 4),
+        margin: const EdgeInsets.symmetric(horizontal: 6),
         decoration: BoxDecoration(
           color: on ? x.primary : x.border,
           borderRadius: BorderRadius.circular(1),
@@ -143,8 +151,23 @@ class _PaySteps extends StatelessWidget {
       ),
     );
 
-    return Row(
-      children: [dot(0), line(step >= 0), dot(1), line(step >= 1), dot(2)],
+    return Column(
+      children: [
+        Row(
+          children: [dot(0), line(step >= 0), dot(1), line(step >= 1), dot(2)],
+        ),
+        const SizedBox(height: 6),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            label(0, TextAlign.start),
+            const SizedBox(width: 6),
+            label(1, TextAlign.center),
+            const SizedBox(width: 6),
+            label(2, TextAlign.end),
+          ],
+        ),
+      ],
     );
   }
 }

@@ -533,6 +533,11 @@ class _KeepAliveGuideSheetState extends State<KeepAliveGuideSheet>
               trailing: ok
                   ? null
                   : FilledButton(
+                      // QA: the theme's full-width buttons ate the whole
+                      // ListTile (layout error, empty sheet). Compact here.
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(64, 40),
+                      ),
                       onPressed: () async {
                         await XbKeepAlive.requestIgnoreBatteryOptimizations();
                         await _load();
@@ -547,6 +552,9 @@ class _KeepAliveGuideSheetState extends State<KeepAliveGuideSheet>
               title: Text(tr('第 2 步：允许自启动')),
               subtitle: Text(tr('打开系统页面后找到本 App 并打开开关')),
               trailing: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(64, 40),
+                ),
                 onPressed: () async {
                   final r = await XbKeepAlive.openAutoStartSettings();
                   if (r == 'none' && context.mounted) {

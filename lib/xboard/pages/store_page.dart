@@ -160,9 +160,16 @@ class _StoreBodyState extends State<_StoreBody> {
                 selected: p.id == selectedId,
                 onTap: p.soldOut
                     ? null
-                    : () => setState(
-                        () => selectedId = selectedId == p.id ? null : p.id,
-                      ),
+                    : () {
+                        // A toast (e.g. 「你还没有套餐…」 from home) floats
+                        // exactly over the buy bar and swallows the first
+                        // tap on 立即订购 (found by the QA flow test).
+                        ScaffoldMessenger.maybeOf(context)
+                            ?.hideCurrentSnackBar();
+                        setState(
+                          () => selectedId = selectedId == p.id ? null : p.id,
+                        );
+                      },
               );
             },
           ),
@@ -254,8 +261,24 @@ class _PlanCard extends StatelessWidget {
       if (plan.transferGb != null) tr('{0} GB 流量', [plan.transferGb]),
       plan.deviceLimit == null ? tr('设备不限') : tr('{0} 台设备', [plan.deviceLimit]),
       if (plan.speedLimit != null) tr('限速 {0} Mbps', [plan.speedLimit]),
-      ..._featureLines(plan),
     ];
+    // Panel content often repeats what the card already shows (plan name,
+    // 「每月 500 GB」, 「5 台设备」) - QA shots showed doubled lines. Skip those.
+    String norm(String v) => v.replaceAll(RegExp(r'\s+'), '').toLowerCase();
+    final seen = features.map(norm).toSet();
+    final gb = plan.transferGb == null ? null : '${plan.transferGb}gb';
+    final dev = plan.deviceLimit == null ? null : '${plan.deviceLimit}台';
+    for (final l in _featureLines(plan)) {
+      final n = norm(l);
+      if (n == norm(plan.name) || seen.contains(n)) continue;
+      if (n.length <= 16 &&
+          ((gb != null && n.contains(gb)) ||
+              (dev != null && n.contains(dev)))) {
+        continue;
+      }
+      seen.add(n);
+      features.add(l);
+    }
     final tags = plan.tags.where((t) => !_isHotTag(t)).toList();
     return AnimatedContainer(
       duration: XbMotion.normal,
@@ -298,24 +321,33 @@ class _PlanCard extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Flexible(
-                        child: Text(
-                          plan.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: XbText.subtitle(context)
-                              .copyWith(fontSize: 17),
+                      // Name + badges take the free width; the radio stays
+                      // at the end (Flexible + Spacer split it in half, so
+                      // the radio floated mid-card on desktop - QA shots).
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                plan.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: XbText.subtitle(context)
+                                    .copyWith(fontSize: 17),
+                              ),
+                            ),
+                            if (hot && !plan.soldOut) ...[
+                              const SizedBox(width: 8),
+                              const _HotBadge(),
+                            ],
+                            for (final t in tags.take(2)) ...[
+                              const SizedBox(width: 6),
+                              XbBadge(t),
+                            ],
+                          ],
                         ),
                       ),
-                      if (hot && !plan.soldOut) ...[
-                        const SizedBox(width: 8),
-                        const _HotBadge(),
-                      ],
-                      for (final t in tags.take(2)) ...[
-                        const SizedBox(width: 6),
-                        XbBadge(t),
-                      ],
-                      const Spacer(),
+                      const SizedBox(width: 8),
                       AnimatedSwitcher(
                         duration: XbMotion.fast,
                         child: Icon(

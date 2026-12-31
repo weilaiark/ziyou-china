@@ -675,7 +675,13 @@ class InvitePage extends StatelessWidget {
                         c.code,
                         style: xbInheritFont(
                           context,
-                          const TextStyle(fontFamily: 'monospace'),
+                          TextStyle(
+                            // flutter test maps 'monospace' to the box font.
+                            fontFamily: debugXbFontFamily == null
+                                ? 'monospace'
+                                : null,
+                            letterSpacing: 1,
+                          ),
                         ),
                       ),
                       subtitle: Text(tr('访问 {0} 次', [c.pv])),

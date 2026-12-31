@@ -334,14 +334,19 @@ class _ShellState extends State<_Shell> {
                       : NavigationRailLabelType.all,
                   selectedIconTheme: IconThemeData(color: x.primary),
                   unselectedIconTheme: IconThemeData(color: x.textMuted),
-                  selectedLabelTextStyle: TextStyle(
-                    color: x.primary,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 14,
+                  // xbInheritFont: keep the theme's script fallbacks (the
+                  // rail labels rendered as boxes in QA desktop shots).
+                  selectedLabelTextStyle: xbInheritFont(
+                    context,
+                    TextStyle(
+                      color: x.primary,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                    ),
                   ),
-                  unselectedLabelTextStyle: TextStyle(
-                    color: x.textMuted,
-                    fontSize: 14,
+                  unselectedLabelTextStyle: xbInheritFont(
+                    context,
+                    TextStyle(color: x.textMuted, fontSize: 14),
                   ),
                   leading: Padding(
                     padding: const EdgeInsets.fromLTRB(4, 20, 4, 28),
