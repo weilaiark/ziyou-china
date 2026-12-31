@@ -78,7 +78,29 @@ FLAGS = {
     "perf_gift": 0,
     "gift_drop": "",        # 第 12 轮：路径含这些子串（逗号分隔，如 "/order"）的礼品卡请求照常转发给 Worker，但回复丢掉（模拟超时：订单其实建好了）
     "gift_html_502": False, # 第 12 轮：礼品卡请求返回 Cloudflare 式 502 HTML 错误页（Worker 崩了 / 超时）
+    # 第 13 轮
+    "stop_register": False, # 面板关闭注册（Xboard stop_register：注册返回 400「本站已关闭注册」）
+    "no_plans": False,      # 面板一个可售套餐都没有（/user/plan/fetch、/guest/plan/fetch 返回 []）
+    "redeem_fail": 0,       # 接下来 N 次兑换返回 Xboard 事务内部失败（400「余额发放失败」），卡仍是未使用
+    "long_names": False,    # 超长套餐名 / 标签 / 节点名（界面截断测试）
 }
+
+LONG = "超长名称测试VeryLongNameWithoutAnySpacesToBreakTheLineAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+
+def plan_list(rows):
+    """第 13 轮：no_plans / long_names 开关。"""
+    if FLAGS["no_plans"]:
+        return []
+    if not FLAGS["long_names"]:
+        return rows
+    out = []
+    for r in rows:
+        r = dict(r)
+        r["name"] = r["name"] + " · " + LONG
+        r["tags"] = [LONG[:40], "限时特惠🔥" * 6, "HK/JP/SG/US/TW/KR/DE/UK/FR/NL"]
+        out.append(r)
+    return out
 
 def perf_gift_orders():
     """第 12 轮：流畅度测试的假礼品卡（和 giftcard-shop.js orderOut 同格式），最新的在前。"""
@@ -483,6 +505,12 @@ def clash_yaml(user):
         f'  - {{name: "{n}", type: trojan, server: 192.0.2.{100 + i % 150}, port: {31000 + i}, password: {pw}, sni: perf{i}.example.com, udp: true}}\n'
         for i, n in enumerate(perf_list))
     premium_names += "".join(f', "{n}"' for n in perf_list)
+    if FLAGS.get("long_names"):
+        longs = [f"🇭🇰 香港 IPLC 专线 {i} | " + LONG + " | 倍率 0.5x | Netflix/Disney+/ChatGPT" for i in range(3)]
+        premium_lines += "".join(
+            f'  - {{name: "{n}", type: trojan, server: 192.0.2.{90 + i}, port: {32000 + i}, password: {pw}, sni: long{i}.example.com, udp: true}}\n'
+            for i, n in enumerate(longs))
+        premium_names += "".join(f', "{n}"' for n in longs)
     return f"""# Mock Xboard 订阅（假节点，不能真正连接）
 mixed-port: 7890
 allow-lan: false
@@ -635,7 +663,7 @@ def guest_config(req, p, u):
 
 @route("GET", "/guest/plan/fetch", auth=False)
 def guest_plans(req, p, u):
-    return ok(STATE["plans"])
+    return ok(plan_list(STATE["plans"]))
 
 
 # ---------- passport
@@ -671,6 +699,8 @@ def register(req, p, u):
         raise Fail("密码必须大于8个字符", 422, {"password": ["密码必须大于8个字符"]})
     if email in STATE["users"]:
         raise Fail("邮箱已在系统中存在")
+    if FLAGS["stop_register"]:
+        raise Fail("本站已关闭注册")
     if FLAGS["email_verify"] and p.get("email_code") != EMAIL_CODE:
         raise Fail("邮箱验证码有误")
     inviter = None
@@ -868,7 +898,7 @@ def plans(req, p, u):
         if not pl:
             raise Fail("订阅计划不存在")
         return ok(pl)
-    return ok([x for x in STATE["plans"] if x["show"]])
+    return ok(plan_list([x for x in STATE["plans"] if x["show"]]))
 
 
 def find_coupon(code, plan_id, period):
@@ -1180,6 +1210,10 @@ def gift_redeem(req, p, u):
     g = gift_card(code)
     if (u["email"], code) in STATE["gift_used"]:
         raise Fail("您已达到此礼品卡的使用限制")
+    if FLAGS["redeem_fail"] > 0:
+        # 同 Xboard GiftCardService::redeem 事务里 throw new ApiException('余额发放失败')：HTTP 400，卡没用掉
+        FLAGS["redeem_fail"] -= 1
+        raise Fail("余额发放失败")
     r = g["rewards"]
     u["balance"] += r.get("balance", 0)
     u["transfer_enable"] += r.get("transfer_enable", 0)
@@ -1280,6 +1314,9 @@ GIFT_SEQ = {"template": 0, "code": 0}
 # ---------- 第 11 轮：礼品卡管理员接口（同 Xboard /api/v2/{secure_path}/gift-card/*，只做商店 Worker 用到的）
 def paginate(rows, p):
     per = max(1, to_int(p.get("per_page"), 15))
+    if per > 500:
+        # 同 Xboard 校验 per_page max:500（第 13 轮：超过就 422，商店 Worker 必须不超过）
+        raise Fail("The per page field must not be greater than 500.", 422, {"per_page": ["max 500"]})
     page = max(1, to_int(p.get("page") or p.get("current"), 1))
     total = len(rows)
     return {"total": total, "current_page": page, "per_page": per,
@@ -1290,8 +1327,11 @@ def code_row(code, g):
     return {"id": g["id"], "template_id": g["template_id"], "batch_id": g["batch_id"], "code": code,
             "status": g.get("status", 0), "status_name": GIFT_STATUS[g.get("status", 0)],
             "usage_count": g.get("usage_count", 0), "max_usage": 1,
-            # 第 12 轮：同 Xboard GiftCardController::codes —— 只有 user_id 和打码的 user_email，没有完整邮箱
-            "user_id": g.get("user_id"), "user_email": (g["user_email"][:3] + "***@***") if g.get("user_email") else None,
+            # 第 13 轮：真实 Xboard 的 codes() 最后 return $this->paginate($codes)，返回的是原始行 + template{} + 完整 user{}
+            # （控制器里拼的打码 user_email 没用上，见 /tmp/xb GiftCardController::codes / ApiResponse::paginate）
+            "user_id": g.get("user_id"),
+            "user": ({"id": g.get("user_id"), "email": g["user_email"]} if g.get("user_email") else None),
+            "template": next(({"id": t["id"], "name": t["name"]} for t in STATE["gift_templates"] if t["id"] == g["template_id"]), None),
             "used_at": g.get("used_at"), "expires_at": None, "created_at": g["created_at"]}
 
 
@@ -1578,7 +1618,10 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(200, {"status": "success", "message": "操作成功", "data": {"id": u["id"], "email": u["email"]}})
                 if sub.startswith("/gift-card/"):
                     with LOCK:
-                        code, body = admin_gift(method, sub, p)
+                        try:
+                            code, body = admin_gift(method, sub, p)
+                        except Fail as e:
+                            code, body = e.code, {"message": e.message, "errors": e.error}
                     return self.send(code, body)
                 return self.send(404, {"message": "Not Found"})
             if path.startswith("/epay/"):
@@ -1726,6 +1769,14 @@ class Handler(BaseHTTPRequestHandler):
                 if not q:
                     return self.send(404, {"ok": False})
                 STATE["epay_paid"][tn] = {"money": p.get("money") or q.get("money"), "trade_no": "MP" + tn[-10:]}
+            return self.send(200, {"ok": True})
+        if path == "/__mock/gift_state":
+            # 第 13 轮：改某张兑换码的状态（0 未使用 / 1 已使用 / 2 已过期 / 3 已禁用），模拟管理员在 Xboard 后台禁用
+            with LOCK:
+                g = STATE["gift_cards"].get((p.get("code") or "").strip().upper())
+                if not g:
+                    return self.send(404, {"ok": False})
+                g["status"] = to_int(p.get("status"), 0)
             return self.send(200, {"ok": True})
         if path == "/__mock/gift_codes":
             # 查看 / 处理管理员生成的卡（测试用）：?email= 只看某人用掉的

@@ -620,7 +620,7 @@ async function findCode(env, o, prefix, fetchImpl) {
     if (hitRow) return hitRow;
   }
   if (o.template_id) {
-    const j = await xbAdmin(env, 'GET', '/gift-card/codes', { template_id: o.template_id, per_page: 100 }, fetchImpl);
+    const j = await xbAdmin(env, 'GET', '/gift-card/codes', { template_id: o.template_id, per_page: 500 }, fetchImpl);
     return pageItems(j).find((c) => String(c.code || '').startsWith(prefix)) || null;
   }
   return null;
@@ -697,7 +697,7 @@ async function refreshCodeState(env, o, fetchImpl = fetch, force = false) {
   if (!force && o.state_checked_at && t - o.state_checked_at < STATE_REFRESH_SEC) return o;
   if (!adminConfigured(env)) return o;
   try {
-    const j = await xbAdmin(env, 'GET', '/gift-card/codes', o.batch_id ? { batch_id: o.batch_id, per_page: 10 } : { template_id: o.template_id, per_page: 100 }, fetchImpl);
+    const j = await xbAdmin(env, 'GET', '/gift-card/codes', o.batch_id ? { batch_id: o.batch_id, per_page: 10 } : { template_id: o.template_id, per_page: 500 }, fetchImpl);
     const row = pageItems(j).find((c) => c.code === o.code);
     if (!row) {
       await run(env, "UPDATE orders SET state_checked_at = ?, code_state = 'unknown' WHERE trade_no = ?", t, o.trade_no);
@@ -1045,7 +1045,8 @@ async function reconcile(env, fetchImpl = fetch) {
       // 查单失败不要紧，下次再查
     }
   }
-  const paid = await all(env, "SELECT trade_no FROM orders WHERE status = 'paid' ORDER BY id LIMIT 20");
+  // 第 13 轮：先重试失败次数少的 —— 原来按 id 取前 20 个，20 个以上一直失败的旧订单会让新订单永远轮不到
+  const paid = await all(env, "SELECT trade_no FROM orders WHERE status = 'paid' ORDER BY issue_attempts, id LIMIT 20");
   for (const o of paid) {
     const r = await issue(env, o.trade_no, fetchImpl);
     if (r && r.status === 'issued') report.issued++;

@@ -169,6 +169,10 @@ class XboardSession extends ChangeNotifier {
   Future<void> _logout() async {
     _gen++; // results of a refresh still in flight are dropped
     _inflight = null;
+    // Round 13: logged out from the very first moment - a node import still
+    // running sees it and removes what it imported (see _refreshAll), and
+    // nothing can start a new refresh for this account during the cleanup.
+    api.authData = null;
     _timer?.cancel();
     _retryTimer?.cancel();
     _failures = 0;
@@ -231,7 +235,17 @@ class XboardSession extends ChangeNotifier {
   /// + payment success + resume never send the same requests twice).
   Future<void> refreshAll({bool silent = false}) {
     if (!loggedIn) return Future<void>.value();
-    final f = _inflight ??= _refreshAll().whenComplete(() => _inflight = null);
+    var f = _inflight;
+    if (f == null) {
+      // Round 13: only clear the slot if it still holds *this* refresh - a
+      // refresh of the previous account finishing late must not clear the
+      // new account's one (that let two refreshes run side by side).
+      late final Future<void> mine;
+      mine = _refreshAll().whenComplete(() {
+        if (identical(_inflight, mine)) _inflight = null;
+      });
+      f = _inflight = mine;
+    }
     return silent ? f.catchError((Object _) {}) : f;
   }
 
@@ -260,6 +274,31 @@ class XboardSession extends ChangeNotifier {
         try {
           await onSubscribeChanged?.call(newSub);
           ok = true;
+          if (gen != _gen) {
+            // Round 13: logged out while the nodes were being imported - the
+            // import just put the previous account's nodes back on the
+            // device after logout had removed them.
+            if (!loggedIn) {
+              // still logged out: remove them again
+              try {
+                await onLoggedOut?.call();
+              } catch (_) {}
+            } else {
+              // already logged in to another account: the previous account's
+              // nodes must not stay - remove them, then import this
+              // account's own (if it has a plan)
+              unawaited(() async {
+                try {
+                  await _inflight;
+                } catch (_) {}
+                try {
+                  await onLoggedOut?.call();
+                } catch (_) {}
+                await refreshAll(silent: true);
+              }());
+            }
+            return;
+          }
         } on XboardException catch (e) {
           lastSyncError = e.message; // our own messages never contain URLs
         } catch (e) {
@@ -269,6 +308,7 @@ class XboardSession extends ChangeNotifier {
               ? '$e'
               : tr('节点更新失败，已保留原来的节点，稍后自动重试');
         }
+        if (gen != _gen) return;
         if (oldUrl != newSub.subscribeUrl) notifyListeners();
       } else {
         ok = true;
@@ -278,7 +318,18 @@ class XboardSession extends ChangeNotifier {
       lastSyncError = e.message;
       _afterRefresh(false);
       rethrow; // refreshAll(silent: true) swallows it
+    } catch (e) {
+      // Round 13: a malformed panel answer (wrong types, HTML instead of
+      // JSON...) used to escape here without scheduling a retry, so the app
+      // stopped refreshing until the next timer tick.
+      if (gen != _gen) return;
+      lastSyncError = BrandConfig.debugBuild
+          ? '$e'
+          : tr('节点更新失败，已保留原来的节点，稍后自动重试');
+      _afterRefresh(false);
+      throw XboardException(lastSyncError!);
     }
+    if (gen != _gen) return;
     _afterRefresh(ok);
     // 礼品卡：本机下过的「给自己充值」订单，付了款还没兑换的自动兑换（没有就不联网）
     unawaited(GiftShop.instance.resumePending().catchError((Object _) {}));

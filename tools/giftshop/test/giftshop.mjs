@@ -42,6 +42,8 @@ const fake = {
   epayPaid: new Map(),
   tg: [],
   userInfoCalls: 0,
+  codesPerPage: [],
+  codesShape: 'masked',
 };
 function xjson(obj, status = 200) {
   return new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json' } });
@@ -114,8 +116,15 @@ async function fakeFetch(input, init = {}) {
     if (body.batch_id) list = list.filter((c) => c.batch_id === body.batch_id);
     if (body.template_id) list = list.filter((c) => c.template_id === Number(body.template_id));
     // 同 Xboard GiftCardController::codes：只有 user_id + 打码的 user_email，没有完整邮箱
-    const shape = (c) => { const { user, ...rest } = c; return { ...rest, user_email: user ? user.email.slice(0, 3) + '***@***' : null }; };
-    return xjson({ total: list.length, data: list.slice(0, Number(body.per_page || 15)).map(shape) });
+    const per = Number(body.per_page || 15);
+    fake.codesPerPage.push(per);
+    if (per > 500) return xjson({ message: 'The per page field must not be greater than 500.', errors: { per_page: ['max 500'] } }, 422);
+    // 第 13 轮：真实 Xboard（ApiResponse::paginate($codes)）返回的是原始行 + template{} + 完整 user{}，
+    // 控制器里拼的打码 $data 其实没用上；两种形状都要能处理
+    const shape = fake.codesShape === 'real'
+      ? (c) => ({ ...c, template: fake.templates.find((t) => t.id === c.template_id) || null, user: c.user ? { id: c.user.id, email: c.user.email, balance: 0 } : null })
+      : (c) => { const { user, ...rest } = c; return { ...rest, user_email: user ? user.email.slice(0, 3) + '***@***' : null }; };
+    return xjson({ total: list.length, current_page: 1, per_page: per, last_page: Math.max(1, Math.ceil(list.length / per)), data: list.slice(0, per).map(shape) });
   }
   if (act === 'toggle-code') {
     const c = fake.codes.find((x) => x.id === body.id);
@@ -569,6 +578,62 @@ check(r.j.ok, 'admin: test Xboard connection');
   const rr = await worker.fetch(new Request(H + '/poju2027'), env, ctx);
   const t = await rr.text();
   check(rr.status === 200 && t.includes('礼品卡商店') && rr.headers.get('x-robots-tag').includes('noindex'), 'admin page served, noindex');
+}
+
+// ---------------------------------------------------------- 第 13 轮
+// 真实 Xboard 的 /gift-card/codes 形状（原始行 + 完整 user{}）：发卡、已用状态、是不是本人兑换都要对
+{
+  fake.codesShape = 'real';
+  r = await app('POST', '/order', { token: userC, form: { tier_id: 't500', method: 'alipay', purpose: 'gift', client_ref: ref() } });
+  const oR = r.j.data;
+  await notify('epay', epayParams(oR));
+  env.DB._raw.prepare('UPDATE orders SET lock_until = NULL').run();
+  r = await app('GET', '/order', { token: userC, query: '?trade_no=' + oR.trade_no });
+  check(r.j.data.status === 'issued' && r.j.data.code, 'r13 real codes shape: code issued', r.j.data);
+  const code = r.j.data.code;
+  redeem('carol@example.com', code);
+  env.DB._raw.prepare('UPDATE orders SET state_checked_at = NULL WHERE trade_no = ?').run(oR.trade_no);
+  const ub0 = fake.userByIdCalls || 0;
+  r = await app('GET', '/order', { token: userC, query: '?trade_no=' + oR.trade_no + '&refresh=1' });
+  const ro = row(oR.trade_no);
+  check(ro.code_state === 'used' && ro.used_self === 1 && /^car\*/.test(ro.used_by || '') && (fake.userByIdCalls || 0) === ub0,
+    'r13 real codes shape: used by buyer detected from user{} (no extra lookup), email masked', { st: ro.code_state, self: ro.used_self, by: ro.used_by });
+  check(!JSON.stringify(r.j).includes('carol@example.com'), 'r13 real codes shape: full email never sent to app');
+  fake.codesShape = 'masked';
+  check(fake.codesPerPage.every((n) => n >= 1 && n <= 500), 'r13 per_page always within Xboard limit 1..500', [...new Set(fake.codesPerPage)]);
+  check(fake.codesPerPage.includes(500) || fake.codesPerPage.every((n) => n <= 10), 'r13 template scan uses the max page (500)', [...new Set(fake.codesPerPage)]);
+}
+
+// 20 个以上一直发不出卡的旧订单不能把新订单饿死
+{
+  const raw = env.DB._raw;
+  const fresh0 = () => raw.prepare("SELECT trade_no FROM orders WHERE status = 'issued' ORDER BY id DESC LIMIT 1").get().trade_no;
+  const stuck = [];
+  // 下单接口有频率限制，直接复制一张订单行到库里（新 trade_no / client_ref）
+  const base = row(fresh0());
+  const cols = Object.keys(base).filter((k) => k !== 'id');
+  for (let i = 0; i < 22; i++) {
+    const v = { ...base, trade_no: base.trade_no.slice(0, -4) + String(9000 + i), client_ref: 'stuck' + i + base.client_ref.slice(0, 8), pay_trade_no: null };
+    raw.prepare(`INSERT INTO orders (${cols.join(',')}) VALUES (${cols.map(() => '?').join(',')})`).run(...cols.map((k) => v[k]));
+    stuck.push(v.trade_no);
+  }
+  // 直接把这 22 单标成已付款、失败多次、模板指向一个不存在的模板 id（发卡永远失败）
+  for (const tn of stuck) raw.prepare("UPDATE orders SET status = 'paid', paid_at = ?, issue_attempts = 9, alerted = 1, template_id = 99999, batch_id = NULL WHERE trade_no = ?").run(Math.floor(Date.now() / 1000), tn);
+  raw.prepare('DELETE FROM templates WHERE template_id = 99999').run();
+  await new Promise((ok) => setTimeout(ok, 1100));
+  let rr = await app('POST', '/order', { token: userC, form: { tier_id: 't500', method: 'alipay', purpose: 'gift', client_ref: ref() } });
+  if (!rr.j.data) rr = await app('POST', '/order', { token: [...fake.users.keys()][1], form: { tier_id: 't500', method: 'alipay', purpose: 'gift', client_ref: ref() } });
+  const fresh = rr.j.data;
+  check(!!fresh, 'r13 starvation setup: new order created', rr.j);
+  fake.adminDown = true;
+  await notify('epay', epayParams(fresh));
+  fake.adminDown = false;
+  raw.prepare('UPDATE orders SET lock_until = NULL').run();
+  check(row(fresh.trade_no).status === 'paid', 'r13 starvation setup: new order paid, not issued yet');
+  await mod.reconcile(env);
+  check(row(fresh.trade_no).status === 'issued', 'r13 cron: new paid order issued even with 22 older failing orders', { st: row(fresh.trade_no).status, att: row(fresh.trade_no).issue_attempts });
+  // 收尾：这些假订单退回 review，免得影响后面的断言
+  for (const tn of stuck) raw.prepare("UPDATE orders SET status = 'review' WHERE trade_no = ?").run(tn);
 }
 
 // 关掉销售

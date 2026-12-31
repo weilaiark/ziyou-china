@@ -36,7 +36,10 @@ String asStr(dynamic v) => v == null ? '' : '$v';
 DateTime? fromUnix(dynamic v) {
   final s = asIntOrNull(v);
   if (s == null || s <= 0) return null;
-  return DateTime.fromMillisecondsSinceEpoch(s * 1000);
+  // Round 13: a garbage / millisecond value must not crash the page
+  // (DateTime only goes to year 275760). Treat absurd values as "far future".
+  const maxSec = 8640000000000; // DateTime limit in seconds
+  return DateTime.fromMillisecondsSinceEpoch((s > maxSec ? maxSec : s) * 1000);
 }
 
 class GuestConfig {
@@ -169,7 +172,7 @@ class SubscribeInfo {
   final int? speedLimit;
 
   int get used => upload + download;
-  int get remaining => (total - used).clamp(0, total);
+  int get remaining => total <= used ? 0 : total - used;
   bool get hasPlan => planId != null && planId != 0;
   bool get isExpired =>
       expiredAt != null && expiredAt!.isBefore(ServerClock.now());
@@ -289,8 +292,9 @@ class Coupon {
   final int value;
 
   int discountFor(int priceCents) {
+    if (priceCents <= 0) return 0;
     final d = type == 2 ? (priceCents * value / 100).round() : value;
-    return d.clamp(0, priceCents);
+    return d < 0 ? 0 : (d > priceCents ? priceCents : d);
   }
 
   String get label => type == 2 ? tr('{0}% 折扣', [value]) : tr('立减');
@@ -312,8 +316,10 @@ class PaymentMethod {
     payment: asStr(j['payment']),
     icon: asStr(j['icon']),
     feeFixed: asInt(j['handling_fee_fixed']),
-    feePercent: double.tryParse(asStr(j['handling_fee_percent'])) ?? 0,
+    feePercent: _finite(double.tryParse(asStr(j['handling_fee_percent']))),
   );
+
+  static double _finite(double? v) => v == null || !v.isFinite ? 0 : v;
 
   final int id;
   final String name;
@@ -905,7 +911,7 @@ class GiftOrder {
   bool get closed => status == 'cancelled' || status == 'expired';
   bool get used => codeState == 'used';
   DateTime get created =>
-      DateTime.fromMillisecondsSinceEpoch(createdAt * 1000);
+      fromUnix(createdAt) ?? DateTime.fromMillisecondsSinceEpoch(0);
 
   @override
   String toString() => 'GiftOrder($tradeNo, $status)'; // never the code

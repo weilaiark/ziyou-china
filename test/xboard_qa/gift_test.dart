@@ -197,6 +197,11 @@ void main() {
   testWidgets('gift scenarios r12', (t) async {
     await runGift(t, 'r12 scenarios', issues, () => _scenariosR12(t, issues));
   });
+
+  // ---------------------------------------------------------------- round 13
+  testWidgets('gift scenarios r13', (t) async {
+    await runGift(t, 'r13 scenarios', issues, () => _scenariosR13(t, issues));
+  });
 }
 
 // =================================================================== helpers
@@ -914,4 +919,57 @@ Future<bool> _scrollPage(WidgetTester t, Finder f, {int steps = 20}) async {
     await t.pump(const Duration(milliseconds: 100));
   }
   return f.evaluate().isNotEmpty;
+}
+
+// ================================================================= round 13
+
+Future<void> _scenariosR13(WidgetTester t, IssueCollector issues) async {
+  await qaLogin(t);
+  await settle(t, frames: 10);
+
+  // 1. Xboard fails inside its own transaction (HTTP 400 「余额发放失败」, card
+  //    still unused): the paid card must NOT be dropped - the next start
+  //    retries and credits it exactly once.
+  {
+    final o = await _issued(t);
+    final b0 = mockBalance('demo@example.com');
+    mockSet({'redeem_fail': '1'});
+    await net(t, GiftShop.instance.resumePending());
+    check(mockBalance('demo@example.com') == b0, 'r13 transient 「余额发放失败」: nothing credited yet');
+    check((await drive(t, GiftShop.instance.debugPending())).contains(o.tradeNo),
+        'r13 transient 「余额发放失败」: card stays pending (not marked done)');
+    await net(t, GiftShop.instance.resumePending());
+    check(mockBalance('demo@example.com') == b0 + 5000, 'r13 transient error: next start tops up');
+    await net(t, GiftShop.instance.resumePending());
+    check(mockBalance('demo@example.com') == b0 + 5000 &&
+        !(await drive(t, GiftShop.instance.debugPending())).contains(o.tradeNo),
+        'r13 transient error: credited exactly once, pending cleared');
+    mockSet({'redeem_fail': '0'});
+  }
+
+  // 2. A definite answer (code disabled in Xboard) still stops the retries.
+  {
+    final o = await _issued(t);
+    final b0 = mockBalance('demo@example.com');
+    curlRequest('GET', '/__mock/gift_state',
+        query: 'code=${Uri.encodeQueryComponent(o.code!)}&status=3');
+    final r = await net(t, GiftShop.instance.redeemSelf(o));
+    check(!r.ok && mockBalance('demo@example.com') == b0, 'r13 disabled code: refused, nothing credited');
+    check(!(await drive(t, GiftShop.instance.debugPending())).contains(o.tradeNo),
+        'r13 disabled code: no endless automatic retries');
+  }
+
+  // 3. Shop + panel answer in the real Xboard shape (raw rows + user{}):
+  //    「已被谁兑换」 is still masked and correct.
+  {
+    final o = await _issued(t, purpose: 'gift', pending: false);
+    final red = curlRequest('POST', '/api/v1/user/gift-card/redeem',
+        headers: {'Content-Type': 'application/json', 'Authorization': _authOf('new@example.com')},
+        body: utf8.encode(jsonEncode({'code': o.code})));
+    final now = await net(t, XboardSession.instance.api.giftOrder(o.tradeNo, refresh: true));
+    check(red.status == 200 && now.used && now.usedSelf == false && now.usedBy.startsWith('new') &&
+        !now.usedBy.contains('example.com'),
+        'r13 gift redeemed by someone else: masked redeemer from the real Xboard row shape (${now.usedBy})');
+  }
+  check(issues.issues.isEmpty, 'r13 gift scenarios: no framework errors');
 }

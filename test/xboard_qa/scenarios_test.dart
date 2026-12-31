@@ -313,6 +313,7 @@ void main() {
   testWidgets('scenarios: ui', (t) => _run(t, 'ui', _ui));
   testWidgets('scenarios: connection', (t) => _run(t, 'connection', _conn));
   testWidgets('scenarios: round 12', (t) => _run(t, 'round 12', _r12));
+  testWidgets('scenarios: round 13', (t) => _run(t, 'round 13', _r13));
 }
 
 Future<void> _run(
@@ -1339,4 +1340,122 @@ Future<void> _r12(WidgetTester t) async {
   await settle(t, frames: 6);
   ok(_issues.issues.isEmpty && _s.loggedIn, 'r12: phone clock 1 day off: still logged in, no errors');
   mockSet({'date_offset': '0'});
+}
+
+// ================================================================= round 13
+
+Future<void> _r13(WidgetTester t) async {
+  await _pumpGate(t);
+  await _apiLogin(t, 'demo@example.com');
+  final plans = await _plans(t);
+  final p1 = _plan(plans, 1)!;
+
+  // 1. paid while away, then the app is brought back several times while
+  //    the 「支付成功」 dialog is open: exactly one dialog
+  {
+    final trade = await drive(t, _s.api.createOrder(p1.id, 'month_price'));
+    await _push(t, PayPage(tradeNo: trade));
+    await tapText(t, '支付宝', step: 'r13 alipay');
+    await settle(t, frames: 3);
+    await tapText(t, tr('立即支付'), step: 'r13 pay now');
+    await settle(t, frames: 10);
+    await _toBackground(t);
+    mockPayLatest();
+    await _toForeground(t);
+    await settle(t, frames: 8);
+    for (var i = 0; i < 3; i++) {
+      await _toBackground(t);
+      await _toForeground(t);
+      await settle(t, frames: 8);
+    }
+    await settle(t, frames: 35); // the 3 s polling timer would fire too
+    final dialogs = find.byType(AlertDialog).evaluate().length;
+    ok(dialogs == 1, 'r13: paid + 4 resumes -> one 「支付成功」 dialog ($dialogs)');
+    if (hasText(tr('好的'))) await tapText(t, tr('好的'), last: true);
+    await settle(t, frames: 8);
+    ok(find.byType(AlertDialog).evaluate().isEmpty && find.byType(PayPage).evaluate().isEmpty,
+        'r13: one tap on 「好的」 closes it and leaves the pay page');
+    await _popToRoot(t);
+  }
+
+  // 2. logout while the node import is half way: the previous account's
+  //    nodes must not come back after logout
+  {
+    final orig = _s.onSubscribeChanged;
+    final gate = Completer<void>();
+    var entered = false;
+    _s.onSubscribeChanged = (sub) async {
+      entered = true;
+      await gate.future;
+      await orig?.call(sub);
+    };
+    final f = _s.refreshAll(silent: true);
+    await waitFor(t, () => entered, frames: 60);
+    ok(entered, 'r13: import started');
+    await drive(t, _s.logout());
+    gate.complete();
+    await drive(t, f);
+    await settle(t, frames: 15);
+    ok(!_s.loggedIn && _core.nodes.isEmpty && !_core.hasProfile,
+        'r13: logout during node import -> no nodes left on the device (${_core.nodes.length})');
+    _s.onSubscribeChanged = orig;
+  }
+
+  // 3. same, but already logged in to another account (without a plan) when
+  //    the old import ends: the old account's nodes are removed
+  {
+    await _apiLogin(t, 'demo@example.com');
+    ok(_core.nodes.isNotEmpty, 'r13: demo has nodes again');
+    final orig = _s.onSubscribeChanged;
+    final gate = Completer<void>();
+    var entered = false;
+    _s.onSubscribeChanged = (sub) async {
+      if (entered) {
+        await orig?.call(sub);
+        return;
+      }
+      entered = true;
+      await gate.future;
+      await orig?.call(sub);
+    };
+    final f = _s.refreshAll(silent: true);
+    await waitFor(t, () => entered, frames: 60);
+    await drive(t, _s.logout());
+    await drive(t, _s.login('new@example.com', '12345678'));
+    gate.complete();
+    await drive(t, f);
+    await settle(t, frames: 25);
+    ok(_s.loggedIn && (_s.user?.email ?? '') == 'new@example.com' && _core.nodes.isEmpty,
+        'r13: switched to an account without plan mid-import -> previous account\'s nodes removed (${_core.nodes.length})');
+    _s.onSubscribeChanged = orig;
+    await _dismissPopups(t);
+  }
+
+  // 4. panel answers with junk types (HTML where JSON fields should be):
+  //    stays logged in, keeps the nodes, retries by itself
+  {
+    await _apiLogin(t, 'demo@example.com');
+    final nodes = _core.nodes.length;
+    mockSet({'garbage': '1'});
+    try {
+      await drive(t, _s.refreshAll());
+    } catch (_) {}
+    await settle(t, frames: 6);
+    ok(_s.loggedIn && _core.nodes.length == nodes && _s.lastSyncError != null,
+        'r13: junk panel answer -> still logged in, nodes kept, error noted');
+    mockSet({'garbage': '0'});
+    await drive(t, _s.refreshAll(silent: true));
+    await settle(t, frames: 6);
+    ok(_s.lastSyncError == null && _core.nodes.length == nodes, 'r13: next refresh recovers');
+  }
+
+  // 5. fast double logout + login: one profile, right account
+  {
+    unawaited(_s.logout());
+    await drive(t, _s.logout());
+    await _apiLogin(t, 'demo@example.com');
+    await settle(t, frames: 10);
+    ok(_s.loggedIn && _core.nodes.isNotEmpty && _issues.issues.isEmpty,
+        'r13: double logout then login -> nodes back, no errors');
+  }
 }

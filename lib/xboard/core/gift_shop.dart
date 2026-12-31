@@ -146,6 +146,17 @@ class GiftShop {
 
   // ---------------------------------------------------------------- redeem
 
+  /// Xboard answers that will never change by retrying (GiftCardService /
+  /// GiftCardCode): used, expired, disabled, unknown code, not eligible.
+  static bool _isFinal(String m) =>
+      _looksUsed(m) ||
+      m.contains('已过期') ||
+      m.contains('已禁用') ||
+      m.contains('已停用') ||
+      m.contains('不存在') ||
+      m.contains('不满足') ||
+      m.contains('不可用');
+
   static bool _looksUsed(String m) {
     final s = m.toLowerCase();
     return m.contains('已使用') ||
@@ -223,8 +234,11 @@ class GiftShop {
           }
         } catch (_) {}
       }
-      // A definite "no" from the panel: don't retry automatically.
-      await _markDone(o.tradeNo);
+      // Round 13: only a *definite* "no" stops the automatic retries. Xboard
+      // also answers 400 for failures inside its own transaction (「余额发放失败」
+      // 「用户信息更新失败」…) - the code is still unused then and the paid card
+      // must be redeemed on the next try, not dropped.
+      if (_isFinal(e.message)) await _markDone(o.tradeNo);
       return GiftRedeemOutcome.failed(e.message);
     } catch (e) {
       return GiftRedeemOutcome.failed('$e');

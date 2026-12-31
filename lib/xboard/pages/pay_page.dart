@@ -232,7 +232,9 @@ class _PayPageState extends State<PayPage> with WidgetsBindingObserver {
   /// Back from Alipay / WeChat / browser -> check right away.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && waiting) unawaited(_check());
+    if (state == AppLifecycleState.resumed && waiting && !_finished) {
+      unawaited(_check());
+    }
   }
 
   Future<void> _load() async {
@@ -364,10 +366,17 @@ class _PayPageState extends State<PayPage> with WidgetsBindingObserver {
     }
   }
 
+  /// Round 13: the result is shown once. Coming back to the app again while
+  /// the 「支付成功」 dialog was open stacked a second dialog on top.
+  bool _finished = false;
+
   void _onFinished(int status) {
     _poll?.cancel();
     _tick?.cancel();
-    if (!mounted) return;
+    if (!mounted || _finished) return;
+    if (status == 1 || status == 2 || status == 3 || status == 4) {
+      _finished = true;
+    }
     if (status == 1 || status == 3 || status == 4) {
       XboardSession.instance.refreshAll(silent: true);
       showDialog<void>(
