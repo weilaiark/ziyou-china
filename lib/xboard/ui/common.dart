@@ -66,8 +66,12 @@ String formatBytes(int bytes) {
 }
 
 /// 网速：bytes per second -> "1.2 MB/s"
-String formatSpeed(num bytesPerSecond) =>
-    '${formatBytes(bytesPerSecond.toInt())}/s';
+/// In Persian / Arabic the value is wrapped in an LTR isolate so it reads
+/// "2.50 MB/s", not "MB/s 2.50".
+String formatSpeed(num bytesPerSecond) {
+  final s = '${formatBytes(bytesPerSecond.toInt())}/s';
+  return XLocale.instance.isRtl ? '\u2066$s\u2069' : s;
+}
 
 /// 连接时长 -> "01:02:03"（超过一天显示 "2天 01:02:03"）
 String formatDuration(Duration d) {
