@@ -1,8 +1,8 @@
 # macos-arm64: success
 
-- commit: 150b6557f9def327869fa87471e6f965a30b99e6
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52913299412 (attempt 1)
-- time: 2026-12-31T06:53:20Z
+- commit: 8d4946680b3a1d52d3fb76c3e693081ad9f2b6e8
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52937806535 (attempt 1)
+- time: 2026-12-31T09:36:22Z
 
 ## steps
 ```
@@ -55,16 +55,16 @@ Try `flutter pub outdated` for more information.
 [22/21] Removing target image...             [ OK ]
 
 Your image is ready:
-/Users/runner/work/ziyou-china/ziyou-china/dist/FlClash-0.9.7-nightly.20261231.150b655-macos-arm64.dmg
-e4064374294863314bb4c2b1214fb637726d032ff3a6c450e9aa5e1c043bec55  FlClash-0.9.7-nightly.20261231.150b655-macos-arm64.dmg
+/Users/runner/work/ziyou-china/ziyou-china/dist/FlClash-0.9.7-nightly.20261231.8d49466-macos-arm64.dmg
+83a0747fc32a5c4d09554427bd5e5f52ea88dd7ec5ddd0f14c7aa873709f7cfe  FlClash-0.9.7-nightly.20261231.8d49466-macos-arm64.dmg
 ```
 
 ## dist
 ```
-total 93288
-drwxr-xr-x   5 runner  staff       160 Dec 31 06:53 .
-drwxr-xr-x  57 runner  staff      1824 Dec 31 06:51 ..
--rw-r--r--@  1 runner  staff  47753336 Dec 31 06:53 FlClash-0.9.7-nightly.20261231.150b655-macos-arm64.dmg
--rw-r--r--   1 runner  staff       121 Dec 31 06:53 FlClash-0.9.7-nightly.20261231.150b655-SHA256SUMS
--rw-r--r--   1 runner  staff       486 Dec 31 06:53 manifest.json
+total 93328
+drwxr-xr-x   5 runner  staff       160 Dec 31 09:36 .
+drwxr-xr-x  57 runner  staff      1824 Dec 31 09:35 ..
+-rw-r--r--@  1 runner  staff  47772838 Dec 31 09:36 FlClash-0.9.7-nightly.20261231.8d49466-macos-arm64.dmg
+-rw-r--r--   1 runner  staff       121 Dec 31 09:36 FlClash-0.9.7-nightly.20261231.8d49466-SHA256SUMS
+-rw-r--r--   1 runner  staff       486 Dec 31 09:36 manifest.json
 ```
