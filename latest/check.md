@@ -1,8 +1,8 @@
 # check: success
 
-- commit: e1bcb050e03016cf943fa13e06b8c80c9345d198
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52825130569 (attempt 1)
-- time: 2026-12-30T19:45:58Z
+- commit: 8d03e0947e69a2103ee30a373d9c1ac57e1b0a74
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52876555353 (attempt 1)
+- time: 2026-12-31T01:20:01Z
 
 ## steps
 ```
@@ -30,7 +30,7 @@ tests: success
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-94 issues found. (ran in 43.2s)
+94 issues found. (ran in 40.4s)
 ```
 
 ## core (exit 0, 60 lines)
@@ -71,7 +71,7 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## qa (exit 0, 244 lines)
+## qa (exit 0, 242 lines)
 ```
 [QA] shot ru_light__store_selected
 [QA] shot ru_light__checkout_coupon
@@ -84,10 +84,10 @@ dns patch: [inject-dns]
 [QA] shot ru_light__knowledge
 [QA] shot ru_light__discover
 [QA] shot ru_light__settings
-[QA] shot ru_light__keepalive  ISSUES: Trailing widget consumes the entire tile width (including ListTile.contentPadding). (during performLayout()) | RenderBox was not laid out: _RenderListTile#d3b99 relayoutBoundary=up18 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox
+[QA] shot ru_light__keepalive
 [QA] shot ru_light__update
-00:38 +6: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/pages_test.dart: (tearDownAll)
-00:38 +6: All tests passed!
+00:36 +6: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/pages_test.dart: (tearDownAll)
+00:36 +6: All tests passed!
 ```
 
 ## tests (exit 0, 330 lines)
@@ -113,19 +113,19 @@ ALL PASSED
 ```
 ## core connection test
 
-core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 27 s
+core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 28 s
 
 | protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
 |---|---|---|---|---|---|---|---|
-| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 1395.3 | PASS | **PASS** |
-| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 1195.2 | PASS | **PASS** |
-| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 1371.5 | PASS | **PASS** |
-| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 1386.5 | PASS | **PASS** |
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 1081.9 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 1097.6 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 1123.3 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 1071.9 | PASS | **PASS** |
 | VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
-| Trojan (TLS) | PASS | 1 | PASS | PASS | 1386.0 | PASS | **PASS** |
-| Hysteria2 | PASS | 1 | PASS | PASS | 598.3 | PASS | **PASS** |
-| TUIC v5 | PASS | 1 | PASS | PASS | 622.4 | PASS | **PASS** |
-| AnyTLS | PASS | 1 | PASS | PASS | 1399.2 | PASS | **PASS** |
+| Trojan (TLS) | PASS | 1 | PASS | PASS | 1123.9 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 475.9 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 477.2 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 1017.7 | PASS | **PASS** |
 
 - KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
 - VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
@@ -153,32 +153,34 @@ PASS first launch shows onboarding
 shot flow_01_onboarding
 PASS auth page after onboarding
 shot flow_02_register_filled
-PASS registered and logged in (flow33035@example.com)
+PASS registered and logged in (flow48004@example.com)
 shot flow_03_home_no_plan
 PASS no plan: connect opens the store
 PASS store shows the order button
 shot flow_04_store
-FAIL checkout page
+PASS checkout page
 shot flow_05_checkout
-FAIL submit order: no widget with text "提交订单"
-FAIL order created -> pay page
-FAIL choose alipay: no widget with text "支付宝"
-FAIL pay now: no widget with text "立即支付"
+PASS order created -> pay page
 shot flow_06_pay_qr
-FAIL mock marks the order paid
+PASS mock marks the order paid
 FAIL app notices the payment
 shot flow_07_paid
 FAIL subscription has a plan after paying
 FAIL nodes synced after paying (0)
 catalog[flow after paying] enabled=true urls=[] panels=[https://api.example.com] doc=14 failed=false plans=4 group=null active=false
 PASS basic plan: premium nodes not in the config
+FAIL home tab: no widget with text "首页"
 FAIL connected
 shot flow_08_connected
 FAIL locked premium nodes listed (0)
 shot flow_09_nodes_sheet
 shot flow_10_wide_home
+FAIL wide store: no widget with text "商店"
 shot flow_11_wide_store
+FAIL me tab: no widget with text "我的"
 shot flow_12_me
+FAIL logout: no widget with text "退出登录"
+FAIL logout confirm dialog not shown
 FAIL logged out
 PASS core stopped and nodes cleared on logout
 FAIL back on the login page
@@ -237,7 +239,7 @@ shot zh_CN_light__discover
 shot zh_CN_light__settings
 shot zh_CN_light__language_picker
 shot zh_CN_light__support_sheet
-shot zh_CN_light__keepalive  ISSUES: Trailing widget consumes the entire tile width (including ListTile.contentPadding). (during performLayout()) | RenderBox was not laid out: _RenderListTile#20a24 relayoutBoundary=up18 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#11721 relayoutBoundary=up17 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#32494 relayoutBoundary=up16 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: Rende
+shot zh_CN_light__keepalive
 shot zh_CN_light__vpn_explainer
 shot zh_CN_light__update
 shot zh_CN_light__update_force
@@ -263,7 +265,7 @@ shot zh_CN_dark__ticket_new
 shot zh_CN_dark__knowledge
 shot zh_CN_dark__discover
 shot zh_CN_dark__settings
-shot zh_CN_dark__keepalive  ISSUES: Trailing widget consumes the entire tile width (including ListTile.contentPadding). (during performLayout()) | RenderBox was not laid out: _RenderListTile#c34e1 relayoutBoundary=up18 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#262fa relayoutBoundary=up17 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#95b83 relayoutBoundary=up16 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: Render
+shot zh_CN_dark__keepalive
 shot zh_CN_dark__update
 
 ## en light
@@ -287,7 +289,7 @@ shot en_light__ticket_new
 shot en_light__knowledge
 shot en_light__discover
 shot en_light__settings
-shot en_light__keepalive  ISSUES: Trailing widget consumes the entire tile width (including ListTile.contentPadding). (during performLayout()) | RenderBox was not laid out: _RenderListTile#b180a relayoutBoundary=up18 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#99a8b relayoutBoundary=up17 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#4e44b relayoutBoundary=up16 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderSe
+shot en_light__keepalive
 shot en_light__update
 
 ## fa light
@@ -311,7 +313,7 @@ shot fa_light__ticket_new
 shot fa_light__knowledge
 shot fa_light__discover
 shot fa_light__settings
-shot fa_light__keepalive  ISSUES: Trailing widget consumes the entire tile width (including ListTile.contentPadding). (during performLayout()) | RenderBox was not laid out: _RenderListTile#adcab relayoutBoundary=up18 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#1f9d6 relayoutBoundary=up17 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#3bac7 relayoutBoundary=up16 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderSe
+shot fa_light__keepalive
 shot fa_light__update
 
 ## ru light
@@ -335,6 +337,6 @@ shot ru_light__ticket_new
 shot ru_light__knowledge
 shot ru_light__discover
 shot ru_light__settings
-shot ru_light__keepalive  ISSUES: Trailing widget consumes the entire tile width (including ListTile.contentPadding). (during performLayout()) | RenderBox was not laid out: _RenderListTile#d3b99 relayoutBoundary=up18 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#f14d3 relayoutBoundary=up17 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderPadding#3da2d relayoutBoundary=up16 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE (during performLayout()) | RenderBox was not laid out: RenderSe
+shot ru_light__keepalive
 shot ru_light__update
 ```
