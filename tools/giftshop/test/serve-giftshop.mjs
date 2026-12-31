@@ -12,6 +12,7 @@
 //   GET /__config?enabled=0|1&max_pending=N&timeout=分钟    改商店配置（档位固定 3 个）
 //   GET /__order?trade_no=  看订单行（不含兑换码）
 //   GET /__age?trade_no=&sec=120   把订单创建时间往前挪（测定时对账查漏单）
+//   GET /__count?email=            这个邮箱一共有几张订单（含未付款）
 //   GET /__expire?trade_no=        让待支付订单马上过期并跑一次对账
 import http from 'node:http';
 import { readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -125,6 +126,10 @@ const server = http.createServer(async (req, res) => {
       const sec = Number(url.searchParams.get('sec') || 120);
       await env.DB.prepare('UPDATE orders SET created_at = created_at - ? WHERE trade_no = ?').bind(sec, url.searchParams.get('trade_no') || '').run();
       return send(res, 200, { ok: true });
+    }
+    if (url.pathname === '/__count') {
+      const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM orders WHERE email = ?').bind((url.searchParams.get('email') || '').toLowerCase()).first();
+      return send(res, 200, { n: r ? r.n : 0 });
     }
     if (url.pathname === '/__expire') {
       // 把某个待支付订单的过期时间改到过去（测「订单已过期」），然后跑一次对账

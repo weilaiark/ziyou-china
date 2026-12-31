@@ -14,6 +14,7 @@ import 'dart:io';
 import 'package:fl_clash/xboard/api/models.dart';
 import 'package:fl_clash/xboard/brand_config.dart';
 import 'package:fl_clash/xboard/core/gift_shop.dart';
+import 'package:fl_clash/xboard/core/net_security.dart';
 import 'package:fl_clash/xboard/core/session.dart';
 import 'package:fl_clash/xboard/l10n/strings.dart';
 import 'package:fl_clash/xboard/pages/account_pages.dart';
@@ -62,7 +63,18 @@ void check(bool ok, String what) {
     QaReport.add('PASS $what');
   } else {
     QaReport.fail(what);
+    netTail();
   }
+}
+
+/// Last app requests (method path -> status), for failure reports.
+void netTail([int n = 12]) {
+  final a = NetSecurity.debugAdapter;
+  if (a is! CurlAdapter) return;
+  final l = a.log;
+  QaReport.add('  last requests: ${l.sublist(l.length > n ? l.length - n : 0).join(' | ')}');
+  final texts = find.byType(Text).evaluate().map((e) => (e.widget as Text).data ?? '').where((x) => x.isNotEmpty).take(14).join(' / ');
+  QaReport.add('  screen: $texts');
 }
 
 String clip = '';
@@ -102,6 +114,7 @@ Future<void> runGift(
     await body();
   } catch (e, s) {
     QaReport.fail('$title stopped: $e\n${s.toString().split('\n').take(12).join('\n')}');
+    netTail(20);
   } finally {
     await t.pumpWidget(const SizedBox());
     qaStopTimers();
@@ -404,16 +417,17 @@ Future<void> _scenarios(WidgetTester t, IssueCollector issues) async {
   await qaLogin(t);
   var c = await _config(t);
 
-  Future<int> orderCount() async => (await net(t, api.giftOrders())).length;
+  // the app's list only has paid orders: count every order in the shop
+  int orderCount() => (shopAdmin('/__count?email=demo%40example.com')['n'] as num?)?.toInt() ?? -1;
 
   // 1. double tap on pay -> one order
   {
-    final before = await orderCount();
+    final before = orderCount();
     await _open(t, GiftBuyPage(tier: _tier(c, 'c50'), methods: c.methods), b);
     await tapKey(t, 'gift-pay', twice: true);
     await waitFor(t, () => find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty, frames: 200);
     await settle(t, frames: 4);
-    check(await orderCount() == before + 1, 'double tap on pay creates one order');
+    check(before >= 0 && orderCount() == before + 1, 'double tap on pay creates one order');
     // cancel it so it doesn't count against max_pending
     await scrollTo(t, find.text(tr('取消订单')));
     await tapText(t, tr('取消订单'), step: 'cancel');
