@@ -50,6 +50,7 @@ class _XboardGateState extends ConsumerState<XboardGate>
   bool? _needsOnboarding;
   var _navKey = GlobalKey<NavigatorState>();
   String _stackId = '';
+  bool _wasLoggedIn = false;
   final _messengerKey = GlobalKey<ScaffoldMessengerState>();
 
   @override
@@ -172,7 +173,16 @@ class _XboardGateState extends ConsumerState<XboardGate>
     // Language is part of the id: switching language rebuilds every page
     // (tr() is read at build time) by starting a fresh navigator.
     final stackId = '${session.ready}-${session.loggedIn}-$onboarding-$lang';
+    final wasLoggedIn = _wasLoggedIn;
+    _wasLoggedIn = session.loggedIn;
     if (stackId != _stackId) {
+      // Logged out: the previous account's notices (「套餐即将到期」…) must
+      // not stay on the login page.
+      if (wasLoggedIn && !session.loggedIn) {
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _messengerKey.currentState?.clearSnackBars(),
+        );
+      }
       // New login state -> brand-new navigator (a reused GlobalKey would
       // carry the old route stack over).
       _stackId = stackId;

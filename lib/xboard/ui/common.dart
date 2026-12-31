@@ -132,8 +132,10 @@ Future<void> openUrl(BuildContext context, String url) async {
 }
 
 void toast(BuildContext context, String msg) {
+  // clearSnackBars, not hideCurrentSnackBar: queued in-app notices (6 s
+  // each) used to hold back the answer to what the user just did.
   ScaffoldMessenger.maybeOf(context)
-    ?..hideCurrentSnackBar()
+    ?..clearSnackBars()
     ..showSnackBar(
       SnackBar(content: Text(msg), behavior: SnackBarBehavior.floating),
     );

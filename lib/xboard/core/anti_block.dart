@@ -440,6 +440,11 @@ class PanelDomains {
     }
     final completer = Completer<String?>();
     var pending = candidates.length;
+    // Scenario round: a domain that answered at all (502 page, captive
+    // portal HTML, signature 404) is reachable. Without a proper winner we
+    // still hand it to the caller (not remembered as best), so the user sees
+    // the real server error instead of 「请检查网络」.
+    String? answered;
     for (var i = 0; i < candidates.length; i++) {
       final base = candidates[i];
       () async {
@@ -459,6 +464,8 @@ class PanelDomains {
               r.data is Map &&
               !completer.isCompleted) {
             completer.complete(base);
+          } else if (r.statusCode != null) {
+            answered ??= base;
           }
         } catch (e) {
           // next
@@ -467,7 +474,9 @@ class PanelDomains {
           }
         } finally {
           pending--;
-          if (pending == 0 && !completer.isCompleted) completer.complete(null);
+          if (pending == 0 && !completer.isCompleted) {
+            completer.complete(null);
+          }
         }
       }();
     }
@@ -480,7 +489,7 @@ class PanelDomains {
       // Everything failed: maybe our list is stale -> fetch the boot config.
       unawaited(BootLoader.refresh(force: true));
     }
-    return winner;
+    return winner ?? answered;
   }
 
   /// Short failure class for telemetry (no message text).
