@@ -1,0 +1,231 @@
+#!/usr/bin/env bash
+# Smoothness test on an Android emulator (x86_64, KVM), called from
+# `ziyou-ci.sh package` on the android job after the release APK is in dist/.
+#   1. builds x86_64 profile APKs: the perf test (integration_test/
+#      xboard_perf_test.dart) and the real app (for cold-start timing)
+#   2. boots an API 34 emulator (720x1560, 320 dpi = 360x780 dp, SwiftShader)
+#   3. mock panel on the runner, reached from the emulator via adb reverse
+#   4. runs the perf test, then cold-starts the real app 5 times with the
+#      saved login (XB_FIRST_FRAME / XB_READY markers, profile builds only)
+#   5. optional: profile arm64 APK for a real phone -> dist/profile/
+# Report: $RUNNER_TEMP/ziyou-logs/perf/perf.md (in the build report).
+# Never fails the build: problems are written to the report.
+set -u
+root="$(pwd)"
+logs="$RUNNER_TEMP/ziyou-logs"
+out="$logs/perf"
+work="$RUNNER_TEMP/perf"
+mkdir -p "$out" "$work"
+pub='IVL40Zt5HSRFMkLhXy6rbLfP+ntqXtMAl5YOBpiB2xI='
+sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+export PATH="$sdk/platform-tools:$sdk/emulator:$PATH"
+cmdline="$sdk/cmdline-tools/latest/bin"
+img='system-images;android-34;google_apis;x86_64'
+t0=$SECONDS
+status="$work/status.txt"
+: > "$status"
+note() { echo "[perf +$((SECONDS - t0))s] $*"; echo "$*" >> "$status"; }
+
+defines=(--dart-define=SITES_PUBKEY="$pub")
+[ -f env.json ] && defines=(--dart-define-from-file=env.json "${defines[@]}")
+
+build_apk() { # <name> <target-platform> [flutter args...]
+  local name="$1" plat="$2"
+  shift 2
+  local s=$SECONDS
+  rm -f build/app/outputs/flutter-apk/app-profile.apk
+  if timeout 45m flutter build apk --profile --target-platform "$plat" \
+    "${defines[@]}" "$@" > "$work/build-$name.log" 2>&1 &&
+    [ -f build/app/outputs/flutter-apk/app-profile.apk ]; then
+    cp build/app/outputs/flutter-apk/app-profile.apk "$work/$name.apk"
+    note "build $name ok in $((SECONDS - s))s ($(du -h "$work/$name.apk" | cut -f1))"
+    return 0
+  fi
+  note "build $name FAILED after $((SECONDS - s))s"
+  grep -n -E "error|Error|FAILED|Exception" "$work/build-$name.log" | head -n 40
+  tail -n 60 "$work/build-$name.log"
+  return 1
+}
+
+report() {
+  python3 .github/scripts/ziyou-perf-report.py "$work" "$out/perf.md" || {
+    echo "perf report failed"
+    { echo "# perf"; echo; echo '```'; cat "$status"; echo '```'; } > "$out/perf.md"
+  }
+}
+trap report EXIT
+trap 'exit 0' TERM INT
+
+df -h / | tail -n 1
+sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost \
+  /usr/local/lib/node_modules /opt/hostedtoolcache/CodeQL 2> /dev/null
+df -h / | tail -n 1
+
+# KVM for the emulator.
+echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
+  sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+sudo udevadm control --reload-rules
+sudo udevadm trigger --name-match=kvm
+if [ ! -w /dev/kvm ]; then
+  note "no usable /dev/kvm"
+  ls -la /dev/kvm
+fi
+
+# Emulator image downloads while the APKs build.
+(
+  yes | "$cmdline/sdkmanager" --licenses > /dev/null 2>&1
+  "$cmdline/sdkmanager" --install emulator platform-tools "$img" > "$work/sdk.log" 2>&1
+  echo "exit $?" >> "$work/sdk.log"
+) &
+sdk_pid=$!
+
+for d in concord android/core/jni; do
+  [ -d "$d" ] && (cd "$d" && rustup target add x86_64-linux-android > /dev/null 2>&1)
+done
+
+build_apk perf-test android-x64 -t integration_test/xboard_perf_test.dart || exit 0
+build_apk app-x64 android-x64 || note "cold start skipped (no app build)"
+
+wait "$sdk_pid"
+tail -n 3 "$work/sdk.log"
+echo no | "$cmdline/avdmanager" create avd -n perf -k "$img" --force > "$work/avd.log" 2>&1
+cfg="$HOME/.android/avd/perf.avd/config.ini"
+if [ ! -f "$cfg" ]; then
+  note "avd not created"
+  cat "$work/avd.log"
+  exit 0
+fi
+cat >> "$cfg" << 'EOF'
+hw.lcd.width=720
+hw.lcd.height=1560
+hw.lcd.density=320
+hw.ramSize=3072
+hw.cpu.ncore=3
+hw.gpu.enabled=yes
+hw.gpu.mode=swiftshader_indirect
+hw.keyboard=yes
+disk.dataPartition.size=6G
+EOF
+emulator -avd perf -no-window -no-audio -no-boot-anim -no-snapshot \
+  -gpu swiftshader_indirect -camera-back none -camera-front none \
+  > "$work/emulator.log" 2>&1 &
+adb wait-for-device
+booted=0
+for _ in $(seq 1 90); do
+  if [ "$(adb shell getprop sys.boot_completed 2> /dev/null | tr -d '\r')" = 1 ]; then
+    booted=1
+    break
+  fi
+  sleep 5
+done
+if [ "$booted" != 1 ]; then
+  note "emulator did not boot"
+  tail -n 40 "$work/emulator.log"
+  exit 0
+fi
+note "emulator booted at +$((SECONDS - t0))s"
+sleep 20
+adb shell svc power stayon true
+adb shell settings put system screen_off_timeout 1800000
+adb shell input keyevent 82
+adb shell wm size > "$work/device.txt"
+adb shell wm density >> "$work/device.txt"
+adb shell getprop ro.build.version.release >> "$work/device.txt"
+adb shell dumpsys SurfaceFlinger 2> /dev/null | grep -m 3 -i -E "refresh-rate|fps" >> "$work/device.txt"
+
+# Mock panel: 100 extra nodes, 40 extra sites, long order / ticket / article lists.
+port=8787
+python3 tools/mock_xboard/mock_xboard.py --host 127.0.0.1 --port "$port" --pay-after 0 --quiet \
+  > "$work/mock.log" 2>&1 &
+for _ in $(seq 1 40); do
+  curl -fs "http://127.0.0.1:$port/" > /dev/null && break
+  sleep 0.5
+done
+curl -fs "http://127.0.0.1:$port/__mock/set?perf_nodes=100&perf_sites=40" > /dev/null || note "mock flags failed"
+curl -fs "http://127.0.0.1:$port/__mock/perf_seed?orders=40&tickets=30&knowledge=40" >> "$work/mock.log" || note "mock seed failed"
+adb reverse tcp:$port tcp:$port
+
+aapt="$(ls -d "$sdk"/build-tools/* | sort -V | tail -n 1)/aapt2"
+pkg="$("$aapt" dump packagename "$work/perf-test.apk" 2> /dev/null | tr -d '\r')"
+echo "$pkg" > "$work/package.txt"
+adb install -r -g "$work/perf-test.apk" > "$work/install.log" 2>&1 || { note "install failed"; cat "$work/install.log"; exit 0; }
+act="$(adb shell cmd package resolve-activity --brief "$pkg" | tail -n 1 | tr -d '\r')"
+note "package $pkg activity $act"
+
+adb logcat -c
+adb logcat -v time flutter:V AndroidRuntime:E DEBUG:V '*:S' > "$work/perf-logcat.txt" 2>&1 &
+lc_pid=$!
+adb shell am start -W -n "$act" > "$work/perf-start.txt" 2>&1
+s=$SECONDS
+dead=0
+while [ $((SECONDS - s)) -lt 1500 ]; do
+  grep -q XBPERF_DONE "$work/perf-logcat.txt" && break
+  if [ -z "$(adb shell pidof "$pkg" | tr -d '\r')" ]; then
+    dead=$((dead + 1))
+    [ "$dead" -ge 3 ] && break
+  else
+    dead=0
+  fi
+  sleep 5
+done
+sleep 3
+if grep -q XBPERF_DONE "$work/perf-logcat.txt"; then
+  note "perf test done in $((SECONDS - s))s"
+else
+  note "perf test did NOT finish (dead=$dead, $((SECONDS - s))s)"
+fi
+adb shell dumpsys meminfo "$pkg" > "$work/meminfo-perf.txt" 2>&1
+kill "$lc_pid" 2> /dev/null
+
+# Cold start of the real app with the login the perf test saved.
+if [ -f "$work/app-x64.apk" ]; then
+  if adb install -r -g "$work/app-x64.apk" > "$work/install-app.log" 2>&1; then
+    : > "$work/cold.txt"
+    for i in 1 2 3 4 5 6; do
+      adb shell am force-stop "$pkg"
+      sleep 4
+      adb logcat -c
+      adb logcat -v time flutter:V AndroidRuntime:E '*:S' > "$work/cold-$i.txt" 2>&1 &
+      lp=$!
+      adb shell am start -W -n "$act" > "$work/cold-start-$i.txt" 2>&1
+      for _ in $(seq 1 60); do
+        grep -q "XB_READY" "$work/cold-$i.txt" && break
+        sleep 1
+      done
+      sleep 2
+      kill "$lp" 2> /dev/null
+      total="$(grep -m 1 TotalTime "$work/cold-start-$i.txt" | tr -dc '0-9')"
+      ff="$(grep -m 1 -o 'XB_FIRST_FRAME.*' "$work/cold-$i.txt" | tr -d '\r')"
+      ready="$(grep -m 1 -o 'XB_READY.*' "$work/cold-$i.txt" | tr -d '\r')"
+      echo "run=$i total=$total first=[$ff] ready=[$ready]" >> "$work/cold.txt"
+    done
+    sleep 3
+    adb shell dumpsys meminfo "$pkg" > "$work/meminfo-app.txt" 2>&1
+    note "cold start runs done"
+  else
+    note "app install failed: $(tail -n 2 "$work/install-app.log" | tr '\n' ' ')"
+  fi
+fi
+
+adb emu kill > /dev/null 2>&1
+note "emulator part done at +$((SECONDS - t0))s"
+
+# Profile arm64 APK for a real phone (debug-signed like every Flutter profile
+# build).
+if [ $((SECONDS - t0)) -lt 4800 ]; then
+  defines=()
+  [ -f env.json ] && defines=(--dart-define-from-file=env.json)
+  if build_apk profile-arm64 android-arm64; then
+    mkdir -p dist/profile
+    cp "$work/profile-arm64.apk" "dist/profile/ziyou-android-arm64-profile.apk"
+    cat > dist/profile/README.txt << 'EOF'
+Profile build (performance test version, NOT for users).
+Flutter profile builds are debug-signed and use the package name with
+".dev" (the same as the release APK while no release keystore is set).
+If Android refuses to install it over the release APK, uninstall that first.
+EOF
+  fi
+else
+  note "profile arm64 APK skipped (time)"
+fi
+exit 0

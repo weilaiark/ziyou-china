@@ -99,6 +99,14 @@ case "$phase" in
       macos) args=(--arch "${ARCH:-arm64}") ;;
     esac
     step package -- dart tool/package.dart "$PLATFORM" "${args[@]}" --env stable -v
+    rc=$?
+    # Smoothness test on an Android emulator (report: perf section). Never
+    # fails the build.
+    if [ "$rc" = 0 ] && [ "${PLATFORM:-}" = "android" ]; then
+      step perf -- timeout 100m bash .github/scripts/ziyou-perf.sh ||
+        echo "::warning::smoothness test reported problems, see the build report"
+    fi
+    exit $rc
     ;;
   *)
     echo "unknown phase $phase"

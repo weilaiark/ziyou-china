@@ -14,7 +14,8 @@ import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/flclash_bridge.dart' show FlClashBridge, qaTickProvider;
+import '../core/flclash_bridge.dart'
+    show FlClashBridge, qaLiveTickProvider, qaTickProvider;
 
 class FlClashExtras {
   FlClashExtras._();
@@ -23,7 +24,8 @@ class FlClashExtras {
   static Duration? watchRunTime(WidgetRef ref) {
     if (FlClashBridge.qa case final q?) {
       ref.watch(qaTickProvider);
-      return q.running ? const Duration(minutes: 12, seconds: 34) : null;
+      final tick = ref.watch(qaLiveTickProvider);
+      return q.running ? Duration(minutes: 12, seconds: 34 + tick) : null;
     }
     final ms = ref.watch(runTimeProvider);
     return ms == null ? null : Duration(milliseconds: ms);
@@ -33,7 +35,10 @@ class FlClashExtras {
   static ({num up, num down}) watchSpeed(WidgetRef ref) {
     if (FlClashBridge.qa case final q?) {
       ref.watch(qaTickProvider);
-      return q.running ? (up: 48 * 1024, down: 2621440) : (up: 0, down: 0);
+      final tick = ref.watch(qaLiveTickProvider);
+      return q.running
+          ? (up: 48 * 1024 + tick % 7 * 1024, down: 2621440 + tick % 5 * 65536)
+          : (up: 0, down: 0);
     }
     final list = ref.watch(trafficsProvider).list;
     if (list.isEmpty) return (up: 0, down: 0);

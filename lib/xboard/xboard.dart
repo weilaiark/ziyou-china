@@ -17,6 +17,7 @@ import 'core/keep_alive.dart';
 import 'core/flclash_bridge.dart';
 import 'core/geodata.dart';
 import 'core/integrity.dart';
+import 'core/perf_marks.dart';
 import 'core/telemetry.dart';
 import 'core/screen_guard.dart';
 import 'core/session.dart';
@@ -55,6 +56,7 @@ class _XboardGateState extends ConsumerState<XboardGate>
   void initState() {
     super.initState();
     CrashReporter.install(); // crashReports=false 时什么都不做
+    PerfMarks.watchFirstFrame();
     session.onSubscribeChanged = (sub) =>
         FlClashBridge.syncSubscription(ref, sub);
     session.onLoggedOut = () => FlClashBridge.clearSubscription(ref);
@@ -179,6 +181,8 @@ class _XboardGateState extends ConsumerState<XboardGate>
         : session.loggedIn
         ? _Shell(flclash: widget.flclash)
         : const AuthPage();
+    if (page is _Shell) PerfMarks.ready('home');
+    if (page is AuthPage) PerfMarks.ready('login');
 
     // FlClash renders with its own UI kit (no MaterialApp), so give our
     // Material pages everything they need: theme, Material localizations,

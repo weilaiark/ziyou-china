@@ -62,6 +62,8 @@ FLAGS = {
     "captcha": False,
     "public_url": "",       # 订阅 / 收银台链接用的外部地址（隧道地址），空 = 按请求 Host 推断
     "quiet": False,
+    "perf_nodes": 0,        # 流畅度测试：订阅里额外加 N 个假节点（节点列表滑动）
+    "perf_sites": 0,        # 流畅度测试：「发现」页额外加 N 个站点
 }
 
 EMAIL_CODE = "123456"  # 所有邮箱验证码都是它
@@ -112,8 +114,26 @@ SITES_SAMPLE = {
 }
 
 
+PERF_ICONS = ["🔌", "🎨", "🛒", "💎", "📺", "🎮", "📚", "🎵", "🧠", "📦"]
+
+
+def perf_sites_doc(n):
+    """--perf_sites：在示例文档后面追加 n 个站点（4 个分组轮流），测「发现」页长网格。"""
+    doc = dict(SITES_SAMPLE)
+    groups = [g["id"] for g in SITES_SAMPLE["groups"]]
+    extra = [{"id": f"s_perf{i}", "group": groups[i % len(groups)], "name": f"站点 {i + 1:02d}",
+              "url": f"https://site{i + 1}.example.com", "icon": PERF_ICONS[i % len(PERF_ICONS)],
+              "desc": "流畅度测试用的站点说明，一行左右", "color": ["#3B82F6", "#8B5CF6", "#F59E0B", "#10B981"][i % 4],
+              "open": "external", "visibility": "all", "platform": "all", "sort": 100 + i}
+             for i in range(n)]
+    doc["sites"] = list(SITES_SAMPLE["sites"]) + extra
+    return doc
+
+
 def sites_envelope():
-    env, _ = xbconfig.make_sites_envelope(SITES_TEST_SEED, SITES_SAMPLE, version=SITES_VERSION)
+    n = int(FLAGS.get("perf_sites") or 0)
+    doc = perf_sites_doc(n) if n > 0 else SITES_SAMPLE
+    env, _ = xbconfig.make_sites_envelope(SITES_TEST_SEED, doc, version=SITES_VERSION + n)
     return env
 
 
@@ -376,6 +396,13 @@ def clash_yaml(user):
         f'  - {{name: "{n}", type: trojan, server: 198.51.100.{10 + j}, port: 443, password: {pw}, sni: p{j}.example.com, udp: true}}\n'
         for n, j in prem)
     premium_names = "".join(f', "{n}"' for n, _ in prem)
+    perf_n = int(FLAGS.get("perf_nodes") or 0)
+    perf_flags = ["🇭🇰 香港", "🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇰🇷 韩国", "🇩🇪 德国", "🇬🇧 英国"]
+    perf_list = [f"{perf_flags[i % len(perf_flags)]} P{i + 1:03d} | Trojan" for i in range(perf_n)]
+    premium_lines += "".join(
+        f'  - {{name: "{n}", type: trojan, server: 192.0.2.{100 + i % 150}, port: {31000 + i}, password: {pw}, sni: perf{i}.example.com, udp: true}}\n'
+        for i, n in enumerate(perf_list))
+    premium_names += "".join(f', "{n}"' for n in perf_list)
     return f"""# Mock Xboard 订阅（假节点，不能真正连接）
 mixed-port: 7890
 allow-lan: false
@@ -1351,6 +1378,8 @@ class Handler(BaseHTTPRequestHandler):
                     "orders": [{k: o[k] for k in ("trade_no", "status", "total_amount", "period")} for o in STATE["orders"]],
                     "email_code": EMAIL_CODE,
                 })
+            if path == "/__mock/perf_seed":
+                return self.send(200, perf_seed(p))
             if path.startswith("/__mock/pay/"):
                 o = next((o for o in STATE["orders"] if o["trade_no"] == path.rsplit("/", 1)[-1]), None)
                 if not o:
@@ -1358,6 +1387,40 @@ class Handler(BaseHTTPRequestHandler):
                 mark_paid(o)
                 return self.send(200, {"ok": True})
         return self.send(404, {"ok": False})
+
+
+def perf_seed(p):
+    """流畅度测试：给 demo 账号加很多历史订单 / 已关闭工单 / 教程文章（长列表滑动）。"""
+    u = STATE["users"]["demo@example.com"]
+    t = now()
+    n_orders, n_tickets, n_articles = (to_int(p.get(k)) or 0 for k in ("orders", "tickets", "knowledge"))
+    for i in range(n_orders):
+        STATE["next_order"] += 1
+        STATE["orders"].append({
+            "id": len(STATE["orders"]) + 1, "invite_user_id": None, "user_id": u["id"],
+            "plan_id": 1 + i % 2, "coupon_id": None, "payment_id": 1 + i % 3, "type": 2 if i % 4 else 1,
+            "period": "month_price", "trade_no": "2026%010d" % (STATE["next_order"] * 7919 + i),
+            "callback_no": None, "total_amount": 1500 + 100 * (i % 5), "handling_amount": None,
+            "discount_amount": None, "surplus_amount": None, "refund_amount": None, "balance_amount": None,
+            "surplus_order_ids": None, "status": 3 if i % 5 else 2, "commission_status": 0,
+            "commission_balance": 0, "actual_commission_balance": None, "paid_at": t - 86400 * (i + 1),
+            "created_at": t - 86400 * (i + 1), "updated_at": t - 86400 * (i + 1),
+        })
+    for i in range(n_tickets):
+        tk = {"id": STATE["next_ticket"], "user_id": u["id"], "subject": f"历史工单 {i + 1}：节点连接问题",
+              "level": i % 3, "status": 1, "reply_status": 1,
+              "created_at": t - 3600 * (i + 2), "updated_at": t - 3600 * (i + 1)}
+        STATE["next_ticket"] += 1
+        STATE["tickets"].append(tk)
+        add_msg(tk, u["id"], "测试内容")
+        tk["status"] = 1
+    for i in range(n_articles):
+        STATE["knowledge"].append({
+            "id": 1000 + i, "category": ["使用教程", "常见问题", "账号与支付", "设备设置"][i % 4],
+            "title": f"教程文章 {i + 1}：常见设置说明", "language": "zh-CN", "body": "流畅度测试文章",
+            "show": True, "sort": 100 + i, "updated_at": t - 86400})
+    return {"ok": True, "orders": len(STATE["orders"]), "tickets": len(STATE["tickets"]),
+            "knowledge": len(STATE["knowledge"])}
 
 
 def main():

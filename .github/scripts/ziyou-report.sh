@@ -65,6 +65,11 @@ fence='```'
     cut -c1-600 "$f" | head -n 400
     echo "$fence"
   done
+  for f in "$logdir"/perf/*.md; do
+    [ -f "$f" ] || continue
+    echo
+    cut -c1-800 "$f" | head -n 400
+  done
   if [ -d dist ]; then
     echo
     echo "## dist"

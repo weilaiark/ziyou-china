@@ -86,6 +86,11 @@ class _QaTick extends Notifier<int> {
 
 final qaTickProvider = NotifierProvider<_QaTick, int>(_QaTick.new);
 
+/// Tests only: FlClash's once-a-second connection time / speed sample. Kept
+/// apart from [qaTickProvider] so the stand-in rebuilds the same widgets the
+/// real runTimeProvider / trafficsProvider do.
+final qaLiveTickProvider = NotifierProvider<_QaTick, int>(_QaTick.new);
+
 class FlClashBridge {
   FlClashBridge._();
 
