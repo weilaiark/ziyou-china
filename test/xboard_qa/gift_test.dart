@@ -159,6 +159,25 @@ void main() {
 
 // =================================================================== helpers
 
+/// Network-backed futures (curl processes) need real time: many more steps
+/// than drive()'s default.
+Future<T> net<T>(WidgetTester t, Future<T> f) => drive(t, f, maxSteps: 4000);
+
+/// Scroll a lazily built list until [key] exists, bring it on screen, then tap.
+Future<bool> tapKey(WidgetTester t, String key, {bool twice = false}) async {
+  final f = find.byKey(ValueKey(key));
+  if (!await scrollTo(t, f)) {
+    QaReport.fail('tap: no widget with key $key');
+    return false;
+  }
+  await t.ensureVisible(f.first);
+  await t.pump(const Duration(milliseconds: 150));
+  await t.tap(f.first, warnIfMissed: false);
+  if (twice) await t.tap(f.first, warnIfMissed: false);
+  await t.pump(const Duration(milliseconds: 100));
+  return true;
+}
+
 Future<void> _open(WidgetTester t, Widget w, Brightness b, {int frames = 15}) async {
   await t.pumpWidget(const SizedBox());
   await t.pump();
@@ -167,7 +186,7 @@ Future<void> _open(WidgetTester t, Widget w, Brightness b, {int frames = 15}) as
 }
 
 Future<GiftShopConfig> _config(WidgetTester t) =>
-    drive(t, GiftShop.instance.loadConfig(force: true));
+    net(t, GiftShop.instance.loadConfig(force: true));
 
 GiftTier _tier(GiftShopConfig c, String id) => c.tiers.firstWhere((x) => x.id == id);
 
@@ -181,15 +200,15 @@ String? _codeOnScreen() {
 /// Buy page: choose purpose, tap pay, then pay through the mock gateway.
 /// Returns the trade_no (from the screen's order number).
 Future<String?> _buyOnPage(WidgetTester t, {required bool gift, String note = '', bool payNow = true}) async {
-  await t.tap(find.byKey(ValueKey(gift ? 'gift-purpose-gift' : 'gift-purpose-self')));
+  await tapKey(t, gift ? 'gift-purpose-gift' : 'gift-purpose-self');
   await settle(t, frames: 3);
   if (gift && note.isNotEmpty) {
     await t.enterText(find.byKey(const ValueKey('gift-note')), note);
     await settle(t, frames: 2);
   }
-  await t.ensureVisible(find.byKey(const ValueKey('gift-pay')));
-  await t.tap(find.byKey(const ValueKey('gift-pay')));
-  await waitFor(t, () => find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty, frames: 40);
+  await tapKey(t, 'gift-pay');
+  await waitFor(t, () => find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty, frames: 200);
+  await scrollTo(t, find.textContaining(RegExp(r'^GC\d{20}$')));
   final tn = find.textContaining(RegExp(r'^GC\d{20}$'));
   if (tn.evaluate().isEmpty) {
     QaReport.fail('buy: no order number on the page');
@@ -207,11 +226,11 @@ Future<bool> _waitCardPage(WidgetTester t) => waitFor(
   t,
   () => find.byType(GiftCardPageFor).evaluate().isNotEmpty && _codeOnScreen() != null ||
       find.byKey(const ValueKey('gift-self-result')).evaluate().isNotEmpty,
-  frames: 120,
+  frames: 400,
 );
 
 Future<void> _relogin(WidgetTester t, String email) async {
-  await drive(t, XboardSession.instance.logout());
+  await net(t, XboardSession.instance.logout());
   await settle(t, frames: 4);
   await qaLogin(t, email: email);
   await settle(t, frames: 10);
@@ -231,6 +250,7 @@ Future<void> _pages(WidgetTester t, String lang, Brightness b, bool all, IssueCo
   final section = find.byKey(const ValueKey('gift-shop-section'), skipOffstage: false);
   final seen = await scrollTo(t, find.byKey(const ValueKey('gift-shop-section')));
   check(seen || section.evaluate().isNotEmpty, '[$lang] store shows the gift card section');
+  await scrollTo(t, find.byKey(const ValueKey('gift-tier-c500')));
   await t.ensureVisible(find.byKey(const ValueKey('gift-tier-c500')));
   await settle(t, frames: 4);
   await snap('store');
@@ -240,7 +260,7 @@ Future<void> _pages(WidgetTester t, String lang, Brightness b, bool all, IssueCo
   await _open(t, GiftBuyPage(tier: _tier(c, 'c500'), methods: c.methods), b);
   await snap('buy_self');
   if (all) {
-    await t.tap(find.byKey(const ValueKey('gift-purpose-gift')));
+    await tapKey(t, 'gift-purpose-gift');
     await settle(t, frames: 3);
     await t.enterText(find.byKey(const ValueKey('gift-note')), '新年快乐，加速愉快！');
     await settle(t, frames: 2);
@@ -277,10 +297,9 @@ Future<void> _flowSelf(WidgetTester t, IssueCollector issues) async {
   final b0 = mockBalance('demo@example.com');
 
   await _open(t, const StoreTab(), b, frames: 20);
-  await scrollTo(t, find.byKey(const ValueKey('gift-tier-c100')));
-  await t.ensureVisible(find.byKey(const ValueKey('gift-tier-c100')));
-  await t.tap(find.byKey(const ValueKey('gift-tier-c100')));
-  await settle(t, frames: 10);
+  await tapKey(t, 'gift-tier-c100');
+  await waitFor(t, () => find.byType(GiftBuyPage).evaluate().isNotEmpty, frames: 30);
+  await settle(t, frames: 6);
   check(find.byType(GiftBuyPage).evaluate().isNotEmpty, 'tap tier opens the buy page');
   final tn = await _buyOnPage(t, gift: false, payNow: false);
   await snap('waiting');
@@ -290,7 +309,7 @@ Future<void> _flowSelf(WidgetTester t, IssueCollector issues) async {
   mockGiftPay(tn);
   final ok = await _waitCardPage(t);
   check(ok, 'paid -> card page');
-  await waitFor(t, () => hasText(tr('已到账 {0}', [money(11000)])), frames: 80);
+  await waitFor(t, () => hasText(tr('已到账 {0}', [money(11000)])), frames: 300);
   await settle(t, frames: 6);
   await snap('credited');
   check(hasText(tr('已到账 {0}', [money(11000)])), 'self: 「已到账 ¥110.00」 shown');
@@ -321,12 +340,9 @@ Future<void> _flowGift(WidgetTester t, IssueCollector issues) async {
 
   await _open(t, GiftBuyPage(tier: _tier(c, 'c50'), methods: c.methods), b);
   // pay with USDT (BEpusdt)
-  final usdt = find.textContaining('USDT');
-  if (usdt.evaluate().isNotEmpty) {
-    await t.ensureVisible(usdt.first);
-    await t.tap(usdt.first);
-    await settle(t, frames: 3);
-  }
+  await scrollTo(t, find.textContaining('USDT'));
+  await tapText(t, 'USDT', contains: true, step: 'choose USDT');
+  await settle(t, frames: 3);
   final tn = await _buyOnPage(t, gift: true, note: '生日快乐');
   if (tn == null) return;
   final ok = await _waitCardPage(t);
@@ -336,12 +352,12 @@ Future<void> _flowGift(WidgetTester t, IssueCollector issues) async {
   await snap('card');
 
   clip = '';
-  await t.tap(find.byKey(const ValueKey('gift-share')));
+  await tapKey(t, 'gift-share');
   await settle(t, frames: 4);
   check(clip.contains(code ?? '##') && clip.contains(BrandConfig.appName),
       'share: text has the code and app name (no system share sheet in tests: copied instead)');
   clip = '';
-  await t.tap(find.byKey(const ValueKey('gift-copy')));
+  await tapKey(t, 'gift-copy');
   await settle(t, frames: 4);
   check(clip == code, 'copy: clipboard has exactly the code');
 
@@ -388,20 +404,18 @@ Future<void> _scenarios(WidgetTester t, IssueCollector issues) async {
   await qaLogin(t);
   var c = await _config(t);
 
-  Future<int> orderCount() async => (await drive(t, api.giftOrders())).length;
+  Future<int> orderCount() async => (await net(t, api.giftOrders())).length;
 
   // 1. double tap on pay -> one order
   {
     final before = await orderCount();
     await _open(t, GiftBuyPage(tier: _tier(c, 'c50'), methods: c.methods), b);
-    final pay = find.byKey(const ValueKey('gift-pay'));
-    await t.ensureVisible(pay);
-    await t.tap(pay);
-    await t.tap(pay, warnIfMissed: false);
-    await waitFor(t, () => find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty, frames: 40);
+    await tapKey(t, 'gift-pay', twice: true);
+    await waitFor(t, () => find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty, frames: 200);
     await settle(t, frames: 4);
     check(await orderCount() == before + 1, 'double tap on pay creates one order');
     // cancel it so it doesn't count against max_pending
+    await scrollTo(t, find.text(tr('取消订单')));
     await tapText(t, tr('取消订单'), step: 'cancel');
     await settle(t, frames: 3);
     await tapText(t, tr('确定'), last: true, step: 'confirm cancel');
@@ -412,20 +426,20 @@ Future<void> _scenarios(WidgetTester t, IssueCollector issues) async {
   // 2. app killed after paying -> resumePending redeems once
   {
     final b0 = mockBalance('demo@example.com');
-    final o = await drive(t, api.giftCreateOrder(tierId: 'c50', method: 'alipay', purpose: 'self', clientRef: 'kill${DateTime.now().microsecondsSinceEpoch}'));
+    final o = await net(t, api.giftCreateOrder(tierId: 'c50', method: 'alipay', purpose: 'self', clientRef: 'kill${DateTime.now().microsecondsSinceEpoch}'));
     await drive(t, GiftShop.instance.addPending(o.tradeNo));
     mockGiftPay(o.tradeNo);
-    await waitFor(t, () => shopStatus(o.tradeNo) == 'issued', frames: 60);
+    await waitFor(t, () => shopStatus(o.tradeNo) == 'issued', frames: 300);
     GiftShop.instance.debugReset(); // "restart"
-    await drive(t, GiftShop.instance.resumePending(), maxSteps: 600);
+    await net(t, GiftShop.instance.resumePending());
     check(mockBalance('demo@example.com') == b0 + 5000, 'killed after paying: auto top-up on next start');
-    await drive(t, GiftShop.instance.resumePending(), maxSteps: 600);
-    await drive(t, XboardSession.instance.refreshAll(silent: true), maxSteps: 600);
+    await net(t, GiftShop.instance.resumePending());
+    await net(t, XboardSession.instance.refreshAll(silent: true));
     await settle(t, frames: 6);
     check(mockBalance('demo@example.com') == b0 + 5000, 'resume again / refresh: no second top-up');
     // 3. self-redeem after already redeemed
-    final again = await drive(t, api.giftOrder(o.tradeNo, refresh: true));
-    final r = await drive(t, GiftShop.instance.redeemSelf(again));
+    final again = await net(t, api.giftOrder(o.tradeNo, refresh: true));
+    final r = await net(t, GiftShop.instance.redeemSelf(again));
     check(r.ok && r.alreadyDone, 'self-redeem of an already redeemed card: reported as done, not an error');
     check(mockBalance('demo@example.com') == b0 + 5000, 'still credited once');
   }
@@ -433,11 +447,11 @@ Future<void> _scenarios(WidgetTester t, IssueCollector issues) async {
   // 4. duplicate gateway callback -> one code, one credit
   {
     final codes0 = mockCodes();
-    final o = await drive(t, api.giftCreateOrder(tierId: 'c50', method: 'wxpay', purpose: 'gift', clientRef: 'dup${DateTime.now().microsecondsSinceEpoch}'));
+    final o = await net(t, api.giftCreateOrder(tierId: 'c50', method: 'wxpay', purpose: 'gift', clientRef: 'dup${DateTime.now().microsecondsSinceEpoch}'));
     mockGiftPay(o.tradeNo);
     mockGiftPay(o.tradeNo);
     mockGiftPay(o.tradeNo, money: '50.00');
-    await waitFor(t, () => shopStatus(o.tradeNo) == 'issued', frames: 60);
+    await waitFor(t, () => shopStatus(o.tradeNo) == 'issued', frames: 300);
     await settle(t, frames: 4);
     check(mockCodes() == codes0 + 1, 'duplicate callbacks: exactly one Xboard code');
   }
@@ -455,7 +469,7 @@ Future<void> _scenarios(WidgetTester t, IssueCollector issues) async {
     mockSet({'down': '0'});
     final ok = await _waitCardPage(t);
     check(ok, 'network back: card page opens by itself');
-    await waitFor(t, () => hasText(tr('已到账 {0}', [money(5000)])), frames: 60);
+    await waitFor(t, () => hasText(tr('已到账 {0}', [money(5000)])), frames: 300);
     check(hasText(tr('已到账 {0}', [money(5000)])), 'network back: auto top-up done');
   }
 
@@ -483,10 +497,10 @@ Future<void> _scenarios(WidgetTester t, IssueCollector issues) async {
 
   // 8. code shared, redeemed by someone else, then buyer taps 「不送了，充值到我的账号」
   {
-    final o = await drive(t, api.giftCreateOrder(tierId: 'c50', method: 'alipay', purpose: 'gift', clientRef: 'share${DateTime.now().microsecondsSinceEpoch}'));
+    final o = await net(t, api.giftCreateOrder(tierId: 'c50', method: 'alipay', purpose: 'gift', clientRef: 'share${DateTime.now().microsecondsSinceEpoch}'));
     mockGiftPay(o.tradeNo);
-    await waitFor(t, () => shopStatus(o.tradeNo) == 'issued', frames: 60);
-    final issued = await drive(t, api.giftOrder(o.tradeNo));
+    await waitFor(t, () => shopStatus(o.tradeNo) == 'issued', frames: 300);
+    final issued = await net(t, api.giftOrder(o.tradeNo));
     final b0 = mockBalance('demo@example.com');
     await _open(t, GiftCardPageFor(order: issued), b);
     // someone else redeems it meanwhile (rich@ logs in elsewhere)
@@ -496,7 +510,7 @@ Future<void> _scenarios(WidgetTester t, IssueCollector issues) async {
     final red = curlRequest('POST', '/api/v1/user/gift-card/redeem',
         headers: {'Content-Type': 'application/json', 'Authorization': auth}, body: utf8.encode(jsonEncode({'code': issued.code})));
     check(red.status == 200, 'other account redeemed the shared code');
-    await t.tap(find.byKey(const ValueKey('gift-redeem-self')));
+    await tapKey(t, 'gift-redeem-self');
     await settle(t, frames: 3);
     await tapText(t, tr('确定'), last: true, step: 'confirm redeem self');
     await settle(t, frames: 12);
