@@ -1,8 +1,8 @@
 # android-arm64: cancelled
 
-- commit: 16908e6f865d9548400bd34ccfc6229d50a74542
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52879985862 (attempt 1)
-- time: 2026-12-31T01:49:20Z
+- commit: 2228d4e34c14774603ffe0914451c5dd58d673c2
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52881506181 (attempt 1)
+- time: 2026-12-31T02:02:20Z
 
 ## steps
 ```
@@ -40,284 +40,471 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## package (exit running, 1051 lines)
+## package (exit running, 28004 lines)
 
 ### error lines
 ```
-175:[  +24 ms] Top-level Gradle build file not found, skipping migration of task "clean".
+grep: write error: Broken pipe
+grep: write error: Broken pipe
+175:[  +20 ms] Top-level Gradle build file not found, skipping migration of task "clean".
 177:[   +1 ms] CMake project not found, skipping support Android 15 16k page size migration.
-303:[        ] Downloading https://plugins.gradle.org/m2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom to /home/runner/.gradle/.tmp/gradle_download6815452512483639671bin
-304:[ +100 ms] Downloading https://plugins.gradle.org/m2/com/google/errorprone/error_prone_parent/2.27.0/error_prone_parent-2.27.0.pom to /home/runner/.gradle/.tmp/gradle_download1079947779875281486bin
-327:[ +198 ms] Downloading https://plugins.gradle.org/m2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.jar to /home/runner/.gradle/.tmp/gradle_download12646056918215573396bin
+303:[  +99 ms] Downloading https://plugins.gradle.org/m2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom to /home/runner/.gradle/.tmp/gradle_download9165733064709092215bin
+304:[        ] Downloading https://plugins.gradle.org/m2/com/google/errorprone/error_prone_parent/2.27.0/error_prone_parent-2.27.0.pom to /home/runner/.gradle/.tmp/gradle_download6858622230941899518bin
+326:[        ] Downloading https://plugins.gradle.org/m2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.jar to /home/runner/.gradle/.tmp/gradle_download8929755787296197703bin
 398:[        ] Caching disabled for InstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.27.0/91b2c29d8a6148b5e2e4930f070d4840e2e48e34/error_prone_annotations-2.27.0.jar because:
 743:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.27.0/91b2c29d8a6148b5e2e4930f070d4840e2e48e34/error_prone_annotations-2.27.0.jar because:
-752:[        ] Caching disabled for ExternalDependencyInstrumentingArtifactTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.27.0/91b2c29d8a6148b5e2e4930f070d4840e2e48e34/error_prone_annotations-2.27.0.jar because:
-765:[+4096 ms] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
+749:[        ] Caching disabled for ExternalDependencyInstrumentingArtifactTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.27.0/91b2c29d8a6148b5e2e4930f070d4840e2e48e34/error_prone_annotations-2.27.0.jar because:
+765:[+3496 ms] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
 784:[        ] Skipping task ':gradle:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
 1021:[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
 1022:[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
 1023:[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
 1024:[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
 1047:[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/resources', not found
+1094:[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/build/classes/java/main', not found
+1095:[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/build/classes/groovy/main', not found
+1295:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.3.1/error_prone_annotations-2.3.1.pom]
+1300:[  +99 ms] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.3.1/error_prone_annotations-2.3.1.pom to /home/runner/.gradle/.tmp/gradle_download2948962272439353368bin
+1304:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.3.1/error_prone_parent-2.3.1.pom]
+1307:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.3.1/error_prone_parent-2.3.1.pom to /home/runner/.gradle/.tmp/gradle_download3774328242835209881bin
+1312:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.18.0/error_prone_annotations-2.18.0.pom]
+1313:[  +99 ms] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.18.0/error_prone_annotations-2.18.0.pom to /home/runner/.gradle/.tmp/gradle_download15673757390106812220bin
+1314:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.18.0/error_prone_parent-2.18.0.pom]
+1315:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.18.0/error_prone_parent-2.18.0.pom to /home/runner/.gradle/.tmp/gradle_download10574692348224923378bin
+1322:[  +99 ms] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom]
+1323:[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom, /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.27.0/85103026aa50b0e4efafee8f486e3ecd9ebfde31/error_prone_annotations-2.27.0.pom]
+1324:[        ] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.27.0/error_prone_parent-2.27.0.pom]
+1325:[  +99 ms] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.27.0/error_prone_parent-2.27.0.pom, /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_parent/2.27.0/336f77abf2668b10cae4ab136ea0c8258875de00/error_prone_parent-2.27.0.pom]
+1354:[  +99 ms] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.pom]
+1355:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.pom to /home/runner/.gradle/.tmp/gradle_download6083992104581118308bin
+1356:[  +99 ms] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.36.0/error_prone_parent-2.36.0.pom]
+1357:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.36.0/error_prone_parent-2.36.0.pom to /home/runner/.gradle/.tmp/gradle_download7165918914211777bin
+1469:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar to /home/runner/.gradle/.tmp/gradle_download14553185046923632326bin
+1737:[        ] Caching disabled for InstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.36.0/227d4d4957ccc3dc5761bd897e3a0ee587e750a7/error_prone_annotations-2.36.0.jar because:
+3078:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.36.0/227d4d4957ccc3dc5761bd897e3a0ee587e750a7/error_prone_annotations-2.36.0.jar because:
+3102:[        ] Caching disabled for ExternalDependencyInstrumentingArtifactTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.36.0/227d4d4957ccc3dc5761bd897e3a0ee587e750a7/error_prone_annotations-2.36.0.jar because:
+3606:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.11.0/error_prone_annotations-2.11.0.pom]
+3607:[  +99 ms] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.11.0/error_prone_annotations-2.11.0.pom to /home/runner/.gradle/.tmp/gradle_download6424189075026585414bin
+3608:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.11.0/error_prone_parent-2.11.0.pom]
+3609:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.11.0/error_prone_parent-2.11.0.pom to /home/runner/.gradle/.tmp/gradle_download6570723234881379808bin
+3784:[  +99 ms] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.18.0/error_prone_annotations-2.18.0.jar to /home/runner/.gradle/.tmp/gradle_download1333873047012156089bin
+4069:[        ] Caching disabled for InstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar because:
+5638:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar because:
+5650:[        ] Caching disabled for ExternalDependencyInstrumentingArtifactTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar because:
+7025:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.36.0/227d4d4957ccc3dc5761bd897e3a0ee587e750a7/error_prone_annotations-2.36.0.jar because:
+7416:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.30.0/error_prone_annotations-2.30.0.pom]
+7417:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.30.0/error_prone_annotations-2.30.0.pom to /home/runner/.gradle/.tmp/gradle_download18042273409222192290bin
+7418:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.30.0/error_prone_parent-2.30.0.pom]
+7419:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.30.0/error_prone_parent-2.30.0.pom to /home/runner/.gradle/.tmp/gradle_download11573384687206182869bin
+7533:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.30.0/error_prone_annotations-2.30.0.jar to /home/runner/.gradle/.tmp/gradle_download9353630624528493867bin
+7731:[        ] Caching disabled for InstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.30.0/ff171acb7fb9cbe2b9f50b391e1d52459d30ee62/error_prone_annotations-2.30.0.jar because:
+8985:[   +3 ms] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.30.0/ff171acb7fb9cbe2b9f50b391e1d52459d30ee62/error_prone_annotations-2.30.0.jar because:
+8991:[        ] Caching disabled for ExternalDependencyInstrumentingArtifactTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.30.0/ff171acb7fb9cbe2b9f50b391e1d52459d30ee62/error_prone_annotations-2.30.0.jar because:
+10461:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.30.0/ff171acb7fb9cbe2b9f50b391e1d52459d30ee62/error_prone_annotations-2.30.0.jar because:
+11879:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.36.0/227d4d4957ccc3dc5761bd897e3a0ee587e750a7/error_prone_annotations-2.36.0.jar because:
+13930:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.30.0/ff171acb7fb9cbe2b9f50b391e1d52459d30ee62/error_prone_annotations-2.30.0.jar because:
+15401:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.30.0/ff171acb7fb9cbe2b9f50b391e1d52459d30ee62/error_prone_annotations-2.30.0.jar because:
+16629:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.30.0/ff171acb7fb9cbe2b9f50b391e1d52459d30ee62/error_prone_annotations-2.30.0.jar because:
+17313:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/baselineProfiles', not found
+17314:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/baselineProfiles', not found
+17682:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17683:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17684:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
+17688:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17689:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17690:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
+17691:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17692:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17693:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17694:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17695:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
+17696:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17697:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17800:[+1197 ms] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17801:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17802:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
+17803:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17804:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17811:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17812:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17813:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17814:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17815:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
+17816:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
+17817:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17818:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17819:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17820:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17821:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17822:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17823:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
+17824:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17825:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17826:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17827:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17828:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17829:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17830:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17831:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
+17832:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
+17833:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17834:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17835:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17836:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17837:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17838:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17839:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17840:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17841:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
+17842:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
+17843:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17844:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17845:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17846:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17847:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17848:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17849:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17850:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17851:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
+17852:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
+17853:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17854:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
+17855:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+17856:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
+18325:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
+18326:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18327:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
+18328:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18329:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
+18330:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18331:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
+18332:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18341:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.pom]
+18342:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.pom to /home/runner/.gradle/.tmp/gradle_download978025493080185066bin
+18343:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.48.0/error_prone_parent-2.48.0.pom]
+18344:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.48.0/error_prone_parent-2.48.0.pom to /home/runner/.gradle/.tmp/gradle_download5601985507692707260bin
+18369:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar to /home/runner/.gradle/.tmp/gradle_download3298332927533505247bin
+18370:[        ] Caching disabled for IdentityTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.48.0/bbe30942a31d1778c74cb272321267eca82dc708/error_prone_annotations-2.48.0.jar because:
+18387:[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.48.0/bbe30942a31d1778c74cb272321267eca82dc708/error_prone_annotations-2.48.0.jar because:
+18389:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
+18390:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18391:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
+18392:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18399:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
+18400:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
+18401:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18402:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18403:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
+18404:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
+18405:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18406:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18407:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
+18408:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18409:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
+18410:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18411:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
+18412:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
+18413:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18414:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18415:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
+18416:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
+18417:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18418:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18419:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
+18420:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
+18421:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18422:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18423:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
+18424:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
+18425:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18426:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18427:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
+18428:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
+18429:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18430:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18431:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
+18432:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
+18433:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18434:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
+18444:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/main/kotlin', not found
+18445:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/java', not found
+18446:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/kotlin', not found
+18447:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/java', not found
+18448:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/main/kotlin', not found
+18449:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/java', not found
+18450:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/kotlin', not found
+18451:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/java', not found
+18459:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/main/kotlin', not found
+18460:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/java', not found
+18461:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/kotlin', not found
+18462:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/java', not found
+18469:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/main/kotlin', not found
+18470:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/main/kotlin', not found
+18471:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/java', not found
+18472:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/java', not found
+18473:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/kotlin', not found
+18474:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/kotlin', not found
+18475:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/java', not found
+18476:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/core/src/release/java', not found
 ```
 
 ### last 250 lines
 ```
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.10/kotlin-stdlib-2.4.10.module, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/51360512f8fa07f9ceaa2fddfdf9bd56796a7211/kotlin-stdlib-2.4.10.module]
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-bom/1.11.0/kotlinx-serialization-bom-1.11.0.pom to /home/runner/.gradle/.tmp/gradle_download7942467982877755397bin
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.4.10/kotlin-gradle-plugins-bom-2.4.10.pom, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-gradle-plugins-bom/2.4.10/f0b4611d84e4cf6e51d49f09be0c9f4eaf984fe/kotlin-gradle-plugins-bom-2.4.10.pom]
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json/1.11.0/kotlinx-serialization-json-1.11.0.module to /home/runner/.gradle/.tmp/gradle_download10538463989422725915bin
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.4.10/kotlin-gradle-plugins-bom-2.4.10.module, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-gradle-plugins-bom/2.4.10/adc7159ec6aea58e6a9c68d5c038448e61f5e2d7/kotlin-gradle-plugins-bom-2.4.10.module]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.10/kotlin-gradle-plugin-2.4.10.module, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-gradle-plugin/2.4.10/79255a9441d6a2b132717436350a4974da94b3d8/kotlin-gradle-plugin-2.4.10.module]
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.1.1/gradle-api-9.1.1.pom to /home/runner/.gradle/.tmp/gradle_download17757657491572296841bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.1.1/builder-model-9.1.1.pom to /home/runner/.gradle/.tmp/gradle_download17644778422750651730bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.1.1/builder-9.1.1.pom to /home/runner/.gradle/.tmp/gradle_download4900412535067407550bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.1.1/gradle-api-9.1.1.module to /home/runner/.gradle/.tmp/gradle_download4062618716549368273bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.1.1/builder-model-9.1.1.module to /home/runner/.gradle/.tmp/gradle_download2797446387857805413bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.1.1/builder-9.1.1.module to /home/runner/.gradle/.tmp/gradle_download14752895530174999492bin
-[        ] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/fa7d3d07cc80547e2d15bf4839d3267c637c642f/annotations-13.0.pom]
-[        ] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.10/kotlin-gradle-plugin-api-2.4.10.pom]
-[        ] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.10/fus-statistics-gradle-plugin-2.4.10.pom]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.10/fus-statistics-gradle-plugin-2.4.10.pom, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/fus-statistics-gradle-plugin/2.4.10/93b8a0e3bb82aea715f3912747f988c4859077d8/fus-statistics-gradle-plugin-2.4.10.pom]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.10/kotlin-gradle-plugin-api-2.4.10.pom, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-gradle-plugin-api/2.4.10/3d92bd89fe4e122ea3e5f17555c976f9ba5b2490/kotlin-gradle-plugin-api-2.4.10.pom]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.10/fus-statistics-gradle-plugin-2.4.10.module, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/fus-statistics-gradle-plugin/2.4.10/b28a69bc349275c53b9f1e7c675c6c1f4d8ff4a9/fus-statistics-gradle-plugin-2.4.10.module]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.10/kotlin-gradle-plugin-api-2.4.10.module, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-gradle-plugin-api/2.4.10/68b56ed156a8d353e3c72d0be3155ebd4eca3013/kotlin-gradle-plugin-api-2.4.10.module]
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.pom]
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.pom to /home/runner/.gradle/.tmp/gradle_download5271371338167663079bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.module to /home/runner/.gradle/.tmp/gradle_download4802974365689384024bin
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/squareup/javawriter/2.5.0/javawriter-2.5.0.pom]
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.1.1/manifest-merger-32.1.1.pom to /home/runner/.gradle/.tmp/gradle_download6819673293558617228bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/apkzlib/9.1.1/apkzlib-9.1.1.pom to /home/runner/.gradle/.tmp/gradle_download3659455734975191589bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/apksig/9.1.1/apksig-9.1.1.pom to /home/runner/.gradle/.tmp/gradle_download5445492909903393440bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/zipflinger/9.1.1/zipflinger-9.1.1.pom to /home/runner/.gradle/.tmp/gradle_download4506029573080804262bin
-[        ] Downloading https://repo.maven.apache.org/maven2/com/squareup/javawriter/2.5.0/javawriter-2.5.0.pom to /home/runner/.gradle/.tmp/gradle_download5611444355769581424bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.1.1/manifest-merger-32.1.1.module to /home/runner/.gradle/.tmp/gradle_download11081290601803396449bin
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/sonatype/oss/oss-parent/7/oss-parent-7.pom]
-[        ] Downloading https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/7/oss-parent-7.pom to /home/runner/.gradle/.tmp/gradle_download12562987316958073666bin
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom]
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.1.1/gradle-common-api-9.1.1.pom to /home/runner/.gradle/.tmp/gradle_download3064119062532333708bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.1.1/gradle-common-api-9.1.1.module to /home/runner/.gradle/.tmp/gradle_download7198260419829835361bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom to /home/runner/.gradle/.tmp/gradle_download13186581014258038530bin
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/ow2/ow2/1.5.1/ow2-1.5.1.pom]
-[        ] Downloading https://repo.maven.apache.org/maven2/org/ow2/ow2/1.5.1/ow2-1.5.1.pom to /home/runner/.gradle/.tmp/gradle_download723189821741507909bin
-[        ] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-build-tools-api/2.4.10/kotlin-build-tools-api-2.4.10.pom]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-api/2.4.10/kotlin-build-tools-api-2.4.10.pom, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-build-tools-api/2.4.10/cc4fb8db9bcb6669c9aa255ad6d555a24177dca6/kotlin-build-tools-api-2.4.10.pom]
-[        ] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-tooling-core/2.4.10/kotlin-tooling-core-2.4.10.pom]
-[        ] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-annotations/2.4.10/kotlin-gradle-plugin-annotations-2.4.10.pom]
-[        ] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-native-utils/2.4.10/kotlin-native-utils-2.4.10.pom]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-native-utils/2.4.10/kotlin-native-utils-2.4.10.pom, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-native-utils/2.4.10/bffacb89e237e3ae556e66d18e77e120b361aa59/kotlin-native-utils-2.4.10.pom]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-annotations/2.4.10/kotlin-gradle-plugin-annotations-2.4.10.pom, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-gradle-plugin-annotations/2.4.10/1da414d44f2e4734f353ccac598c87f4b42d3199/kotlin-gradle-plugin-annotations-2.4.10.pom]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-tooling-core/2.4.10/kotlin-tooling-core-2.4.10.pom, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-tooling-core/2.4.10/573c9ea7f15a579d6dff312f585f5121532b3e5e/kotlin-tooling-core-2.4.10.pom]
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.11.0/kotlinx-serialization-core-1.11.0.pom]
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.11.0/kotlinx-serialization-core-1.11.0.pom to /home/runner/.gradle/.tmp/gradle_download17429516598421314522bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.11.0/kotlinx-serialization-core-1.11.0.module to /home/runner/.gradle/.tmp/gradle_download10101894901765051252bin
-[        ] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-util-io/2.4.10/kotlin-util-io-2.4.10.pom]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-io/2.4.10/kotlin-util-io-2.4.10.pom, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-util-io/2.4.10/fcec9d50c6df3ac5007ab71dcba2145d26d0f483/kotlin-util-io-2.4.10.pom]
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.pom]
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.pom to /home/runner/.gradle/.tmp/gradle_download3629195710422342210bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.module to /home/runner/.gradle/.tmp/gradle_download12350543917683815229bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar to /home/runner/.gradle/.tmp/gradle_download12728573842180545435bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.1.1/gradle-9.1.1.jar to /home/runner/.gradle/.tmp/gradle_download3713810951933122100bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar to /home/runner/.gradle/.tmp/gradle_download10787858703584345391bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.4.10/kotlin-reflect-2.4.10.jar to /home/runner/.gradle/.tmp/gradle_download14798447891464205477bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.jar to /home/runner/.gradle/.tmp/gradle_download16518402151230466134bin
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.10/kotlin-stdlib-2.4.10.jar, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar]
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.1.1/gradle-common-api-9.1.1.jar to /home/runner/.gradle/.tmp/gradle_download8418725797690124377bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.1.1/gradle-api-9.1.1.jar to /home/runner/.gradle/.tmp/gradle_download16172096198476256840bin
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.10/fus-statistics-gradle-plugin-2.4.10-gradle813.jar, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/fus-statistics-gradle-plugin/2.4.10/9d2373587d4c591036e79e877b6b5f0a105a052d/fus-statistics-gradle-plugin-2.4.10-gradle813.jar]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.10/kotlin-gradle-plugin-api-2.4.10-gradle813.jar, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-gradle-plugin-api/2.4.10/57abfa0230a1ffc31556110bff4b946b55967ba3/kotlin-gradle-plugin-api-2.4.10-gradle813.jar]
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.1.1/builder-model-9.1.1.jar to /home/runner/.gradle/.tmp/gradle_download11497391852466216450bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.1.1/builder-9.1.1.jar to /home/runner/.gradle/.tmp/gradle_download17052070254197427000bin
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.10/kotlin-gradle-plugin-2.4.10-gradle813.jar, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-gradle-plugin/2.4.10/54e85b6639aa6819abc9985612e470576540e8ec/kotlin-gradle-plugin-2.4.10-gradle813.jar]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar]
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.1.1/manifest-merger-32.1.1.jar to /home/runner/.gradle/.tmp/gradle_download13245686781368742931bin
-[        ] Downloading https://dl.google.com/dl/android/maven2/com/android/zipflinger/9.1.1/zipflinger-9.1.1.jar to /home/runner/.gradle/.tmp/gradle_download3386183465582223990bin
-[  +67 ms] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/apksig/9.1.1/apksig-9.1.1.jar to /home/runner/.gradle/.tmp/gradle_download14553047969674822501bin
-[   +2 ms] Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/apkzlib/9.1.1/apkzlib-9.1.1.jar to /home/runner/.gradle/.tmp/gradle_download11172725335907949821bin
-[  +11 ms] Downloading https://repo.maven.apache.org/maven2/com/squareup/javawriter/2.5.0/javawriter-2.5.0.jar to /home/runner/.gradle/.tmp/gradle_download10399910724182793120bin
-[ +100 ms] Downloading https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.jar to /home/runner/.gradle/.tmp/gradle_download11662802778716489197bin
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-annotations/2.4.10/kotlin-gradle-plugin-annotations-2.4.10.jar, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-gradle-plugin-annotations/2.4.10/d7e21334dd356764357f26dd1044975cb63e820f/kotlin-gradle-plugin-annotations-2.4.10.jar]
-[  +99 ms] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-io/2.4.10/kotlin-util-io-2.4.10.jar, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-util-io/2.4.10/22c395cc2a2833b5dd1aa368155c491b8a04be6d/kotlin-util-io-2.4.10.jar]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-native-utils/2.4.10/kotlin-native-utils-2.4.10.jar, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-native-utils/2.4.10/ffa1a46704f3172c99f23fd024965ebb24055ab6/kotlin-native-utils-2.4.10.jar]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-api/2.4.10/kotlin-build-tools-api-2.4.10.jar, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-build-tools-api/2.4.10/c88fe54d8d8c568de500b26fd459853c7202de39/kotlin-build-tools-api-2.4.10.jar]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-tooling-core/2.4.10/kotlin-tooling-core-2.4.10.jar, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-tooling-core/2.4.10/75970f5a2a9cb4d25557965bbec0a7ccd55bfbcf/kotlin-tooling-core-2.4.10.jar]
-[  +99 ms] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-build-tools-impl/2.4.10/kotlin-build-tools-impl-2.4.10.pom]
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-build-tools-compat/2.4.10/kotlin-build-tools-compat-2.4.10.pom]
-[  +99 ms] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-compat/2.4.10/kotlin-build-tools-compat-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download13476894185631534122bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-impl/2.4.10/kotlin-build-tools-impl-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download17894167034758737084bin
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.4.10/kotlin-compiler-embeddable-2.4.10.pom]
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-build-tools-cri-impl/2.4.10/kotlin-build-tools-cri-impl-2.4.10.pom]
-[  +99 ms] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-cri-impl/2.4.10/kotlin-build-tools-cri-impl-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download9603322248819461950bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.4.10/kotlin-compiler-embeddable-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download14119453150104638988bin
-[        ] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-compiler-runner/2.4.10/kotlin-compiler-runner-2.4.10.pom]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-runner/2.4.10/kotlin-compiler-runner-2.4.10.pom, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-runner/2.4.10/975972259d4ff3cf97029981d60fafb2c46963e1/kotlin-compiler-runner-2.4.10.pom]
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-script-runtime/2.4.10/kotlin-script-runtime-2.4.10.pom]
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-reflect/1.6.10/kotlin-reflect-1.6.10.pom]
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.4.10/kotlin-daemon-embeddable-2.4.10.pom]
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/1.6.10/kotlin-reflect-1.6.10.pom to /home/runner/.gradle/.tmp/gradle_download10474571313647441921bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-script-runtime/2.4.10/kotlin-script-runtime-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download18356246585895933080bin
-[  +99 ms] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom]
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.4.10/kotlin-daemon-embeddable-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download11980152035600641647bin
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm/1.8.0/e780ad230da743bcd753190ac043e58e3187c591/kotlinx-coroutines-core-jvm-1.8.0.pom]
-[        ] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.8.0/kotlinx-coroutines-bom-1.8.0.pom]
-[  +99 ms] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.8.0/kotlinx-coroutines-bom-1.8.0.pom, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-bom/1.8.0/ffe074f050e215c80d7d76f740f8c1095a8da403/kotlinx-coroutines-bom-1.8.0.pom]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.module, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm/1.8.0/514090b64cfb8bf6bf3bd9a3a3d2baa721bdb421/kotlinx-coroutines-core-jvm-1.8.0.module]
-[  +99 ms] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-daemon-client/2.4.10/kotlin-daemon-client-2.4.10.pom]
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-client/2.4.10/kotlin-daemon-client-2.4.10.pom, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-daemon-client/2.4.10/4756338ae282b06610de9d091b1672de19de654f/kotlin-daemon-client-2.4.10.pom]
-[ +199 ms] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-impl/2.4.10/kotlin-build-tools-impl-2.4.10.jar to /home/runner/.gradle/.tmp/gradle_download9645779593743211802bin
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-runner/2.4.10/kotlin-compiler-runner-2.4.10.jar, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-runner/2.4.10/db761b9c5e0a67bcea290bc7e0700a7075af97de/kotlin-compiler-runner-2.4.10.jar]
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-cri-impl/2.4.10/kotlin-build-tools-cri-impl-2.4.10.jar to /home/runner/.gradle/.tmp/gradle_download2350762107233717731bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-compat/2.4.10/kotlin-build-tools-compat-2.4.10.jar to /home/runner/.gradle/.tmp/gradle_download17192889244044616858bin
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-client/2.4.10/kotlin-daemon-client-2.4.10.jar, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-daemon-client/2.4.10/8c3aa7a03a90240de365985d93bc8ed39163f852/kotlin-daemon-client-2.4.10.jar]
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-script-runtime/2.4.10/kotlin-script-runtime-2.4.10.jar to /home/runner/.gradle/.tmp/gradle_download5905581621245065610bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/1.6.10/kotlin-reflect-1.6.10.jar to /home/runner/.gradle/.tmp/gradle_download8208445014186804050bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.4.10/kotlin-daemon-embeddable-2.4.10.jar to /home/runner/.gradle/.tmp/gradle_download9756473047903421927bin
-[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar, /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm/1.8.0/ac1dc37a30a93150b704022f8d895ee1bd3a36b3/kotlinx-coroutines-core-jvm-1.8.0.jar]
-[  +99 ms] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.4.10/kotlin-compiler-embeddable-2.4.10.jar to /home/runner/.gradle/.tmp/gradle_download2473754272264720859bin
-[+2400 ms] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/9.8.0/generated-gradle-jars/gradle-api-9.8.0.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/115984bf6bde1cceab1df004b7df7670/transformed/annotation-experimental-1.4.1 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/groovy-4.0.33.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/1f01b0cfff498feecdd5c045ced47e22/transformed/core-viewtree-1.0.0 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/groovy-ant-4.0.33.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/82ffba4b98fa43542fe723439678babb/transformed/exifinterface-1.4.2 because:
 [        ]   Build cache is disabled
-[ +201 ms] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/groovy-astbuilder-4.0.33.jar because:
-[   +1 ms]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/groovy-datetime-4.0.33.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/9d2935fe248be6e5bbf240a694299cde/transformed/interpolator-1.0.0 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/groovy-dateutil-4.0.33.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/6bf3db0e409233cb071a8575cbb9319b/transformed/versionedparcelable-1.1.1 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/groovy-groovydoc-4.0.33.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/3f7b3866c351c6de80a0193c9df76754/transformed/cardview-1.0.0 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/groovy-json-4.0.33.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/7bd8e83ec9692848ce7289fa65c40087/transformed/profileinstaller-1.4.0 because:
 [        ]   Build cache is disabled
-[  +95 ms] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/groovy-nio-4.0.33.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/75b1d8ecb211100d2999ce1c8919cb83/transformed/core-runtime-2.2.0 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/groovy-templates-4.0.33.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/b8cf8ae3eb2434d67fea1f0eb5f793aa/transformed/core-backported-fixes-1.0.0 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/groovy-xml-4.0.33.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/11f175f1437a6334a53640a2f669da07/transformed/cursoradapter-1.0.0 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/javaparser-core-3.27.1.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/23ee706f395cb1c4ca29c5895ece059b/transformed/startup-runtime-1.1.1 because:
 [        ]   Build cache is disabled
-[ +201 ms] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/kotlin-reflect-2.4.10.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/e78162e7f08b9d4581fc55f972b38740/transformed/transport-backend-cct-2.3.3 because:
 [        ]   Build cache is disabled
-[ +197 ms] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/kotlin-stdlib-2.4.10.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/fd2f601aeebef49a42e2e51e6a824acc/transformed/transport-runtime-2.2.6 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/gradle-installation-beacon-9.8.0.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/8af171f511975521c64e0db2368658c4/transformed/transport-api-2.2.1 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/gradle-kotlin-dsl-extensions-9.8.0.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/5c58d859fb629e7219008817deed9098/transformed/firebase-components-16.1.0 because:
 [        ]   Build cache is disabled
-[  +99 ms] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/gradle-kotlin-dsl-9.8.0.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/d08fbbb86c11b5fd70b57da3db8bb580/transformed/firebase-encoders-json-17.1.0 because:
 [        ]   Build cache is disabled
-[ +201 ms] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/gradle-kotlin-dsl-shared-runtime-9.8.0.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/c8bb5cce35fdac5dcfbb3ee6bbac064d/transformed/featurecombinationquery-1.6.1 because:
 [        ]   Build cache is disabled
-[  +97 ms] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/wrapper/dists/gradle-9.8.0-all/619e6l8zt76uzaekhqdol0b60/gradle-9.8.0/lib/gradle-kotlin-dsl-tooling-models-9.8.0.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/b14a35ac125e599b91da5405d70c1c18/transformed/core-1.0.0 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/androidx.annotation/annotation-jvm/1.9.1/b17951747e38bf3986a24431b9ba0d039958aa5f/annotation-jvm-1.9.1.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/01244bc7abbf534fa58423680e77cffa/transformed/documentfile-1.0.0 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle/9.1.1/62a383bdbf49b6fb5d4c63b0b2caf8798fd74328/gradle-9.1.1.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/3c2072950814668cccfd49a7136efdc8/transformed/localbroadcastmanager-1.0.0 because:
 [        ]   Build cache is disabled
-[ +104 ms] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-serialization-core-jvm/1.11.0/c1905c9bf7452b045d5af9248835abe64ddad6bf/kotlinx-serialization-core-jvm-1.11.0.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/b6c47ddf67c44855d1176e30c4a55973/transformed/print-1.0.0 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-serialization-json-jvm/1.11.0/e7e045e99e56f07599bb9ccb708c2190e2af0606/kotlinx-serialization-json-jvm-1.11.0.jar because:
+[        ]   Caching not enabled.
+[   +6 ms] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/aad73ce0aa0dbc4ad61a28a7f3e3ea62/transformed/tracing-ktx-1.3.0 because:
 [        ]   Build cache is disabled
-[ +297 ms] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle-common-api/9.1.1/d6ec5d6f63bba959468581ca1b0eacb8f7b2054f/gradle-common-api-9.1.1.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/3e7b185f31cfcc5a6b443b4aca9ff71e/transformed/tracing because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle-api/9.1.1/f8498feda114ca0f77d8cab04d2004d2d5d0f1f3/gradle-api-9.1.1.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/94e7601ad9383b6a8fa713d9b8bcddb9/transformed/runtime-annotation because:
 [        ]   Build cache is disabled
-[  +96 ms] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/fus-statistics-gradle-plugin/2.4.10/9d2373587d4c591036e79e877b6b5f0a105a052d/fus-statistics-gradle-plugin-2.4.10-gradle813.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/ef3a3d6a92eb841ca8f4ce65f314b003/transformed/relinker-1.4.5 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-gradle-plugin-api/2.4.10/57abfa0230a1ffc31556110bff4b946b55967ba3/kotlin-gradle-plugin-api-2.4.10-gradle813.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for LibrarySymbolTableTransform: /home/runner/.gradle/caches/9.8.0/transforms/70e8175a99a56f50bd6e3d319d440aa9/transformed/image-1.0.0-beta1 because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-gradle-plugin/2.4.10/54e85b6639aa6819abc9985612e470576540e8ec/kotlin-gradle-plugin-2.4.10-gradle813.jar because:
+[        ]   Caching not enabled.
+[        ] Caching disabled for task ':app:processReleaseResources' because:
 [        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.android.tools.build/builder/9.1.1/57e67b61f4a5ff7b095ccb06cfb0a9c859789b37/builder-9.1.1.jar because:
-[        ]   Build cache is disabled
-[ +499 ms] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.android.tools.build/builder-model/9.1.1/ed6b387bb957316ca678ad6886107ad38ba048d3/builder-model-9.1.1.jar because:
-[        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar because:
-[        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.android.tools.build/manifest-merger/32.1.1/2ecea8b229b3051f74a6e63b59a23c7520bfc51a/manifest-merger-32.1.1.jar because:
-[        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.android/zipflinger/9.1.1/8f244c1f655b3d3bdfce9da3ba0da33774e474b3/zipflinger-9.1.1.jar because:
-[        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.android.tools.build/apksig/9.1.1/2881101f6a9d0baf6a341926ef0ff08c98a5d13b/apksig-9.1.1.jar because:
-[        ]   Build cache is disabled
-[  +99 ms] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.android.tools.build/apkzlib/9.1.1/797a964d8f011d631816a3b7dbc92e58c3f76936/apkzlib-9.1.1.jar because:
-[        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.squareup/javawriter/2.5.0/81241ff7078ef14f42ea2a8995fa09c096256e6b/javawriter-2.5.0.jar because:
-[        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.9/c29635c8a7afa03d74b33c1884df8abb2b3f3dcc/asm-9.9.jar because:
-[        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-gradle-plugin-annotations/2.4.10/d7e21334dd356764357f26dd1044975cb63e820f/kotlin-gradle-plugin-annotations-2.4.10.jar because:
-[        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-native-utils/2.4.10/ffa1a46704f3172c99f23fd024965ebb24055ab6/kotlin-native-utils-2.4.10.jar because:
-[        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-tooling-core/2.4.10/75970f5a2a9cb4d25557965bbec0a7ccd55bfbcf/kotlin-tooling-core-2.4.10.jar because:
-[        ]   Build cache is disabled
-[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-build-tools-api/2.4.10/c88fe54d8d8c568de500b26fd459853c7202de39/kotlin-build-tools-api-2.4.10.jar because:
-[        ]   Build cache is disabled
-[  +96 ms] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-util-io/2.4.10/22c395cc2a2833b5dd1aa368155c491b8a04be6d/kotlin-util-io-2.4.10.jar because:
-[   +1 ms]   Build cache is disabled
-[+1998 ms] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-assignment-compiler-plugin-embeddable/2.4.10/kotlin-assignment-compiler-plugin-embeddable-2.4.10.pom]
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-scripting-compiler-embeddable/2.4.10/kotlin-scripting-compiler-embeddable-2.4.10.pom]
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-sam-with-receiver-compiler-plugin-embeddable/2.4.10/kotlin-sam-with-receiver-compiler-plugin-embeddable-2.4.10.pom]
-[  +99 ms] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-compiler-embeddable/2.4.10/kotlin-scripting-compiler-embeddable-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download15951221341037268220bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-sam-with-receiver-compiler-plugin-embeddable/2.4.10/kotlin-sam-with-receiver-compiler-plugin-embeddable-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download2128707388636360741bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-assignment-compiler-plugin-embeddable/2.4.10/kotlin-assignment-compiler-plugin-embeddable-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download14954577630397451669bin
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-scripting-compiler-impl-embeddable/2.4.10/kotlin-scripting-compiler-impl-embeddable-2.4.10.pom]
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-scripting-jvm/2.4.10/kotlin-scripting-jvm-2.4.10.pom]
-[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-scripting-common/2.4.10/kotlin-scripting-common-2.4.10.pom]
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-jvm/2.4.10/kotlin-scripting-jvm-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download10013879224583290599bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-compiler-impl-embeddable/2.4.10/kotlin-scripting-compiler-impl-embeddable-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download8615398069639713038bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-common/2.4.10/kotlin-scripting-common-2.4.10.pom to /home/runner/.gradle/.tmp/gradle_download10016919986429144104bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-assignment-compiler-plugin-embeddable/2.4.10/kotlin-assignment-compiler-plugin-embeddable-2.4.10.jar to /home/runner/.gradle/.tmp/gradle_download8303000495506271338bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-sam-with-receiver-compiler-plugin-embeddable/2.4.10/kotlin-sam-with-receiver-compiler-plugin-embeddable-2.4.10.jar to /home/runner/.gradle/.tmp/gradle_download15058046744171657853bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-compiler-embeddable/2.4.10/kotlin-scripting-compiler-embeddable-2.4.10.jar to /home/runner/.gradle/.tmp/gradle_download8498846954439029025bin
-[  +98 ms] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-compiler-impl-embeddable/2.4.10/kotlin-scripting-compiler-impl-embeddable-2.4.10.jar to /home/runner/.gradle/.tmp/gradle_download1154717807437253163bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-jvm/2.4.10/kotlin-scripting-jvm-2.4.10.jar to /home/runner/.gradle/.tmp/gradle_download9737238685167417926bin
-[        ] Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-common/2.4.10/kotlin-scripting-common-2.4.10.jar to /home/runner/.gradle/.tmp/gradle_download14084319342583425415bin
-[        ] Caching disabled for task ':gradle:compileKotlin' because:
-[        ]   Build cache is disabled
-[        ] Task ':gradle:compileKotlin' is not up-to-date because:
+[        ] Task ':app:processReleaseResources' is not up-to-date because:
 [        ]   No history is available.
-[        ] The input changes require a full rebuild for incremental task ':gradle:compileKotlin'.
-[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
-[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
-[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
-[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
-[        ] Kotlin source files: /opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/kotlin/Deeplink.kt, /opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/kotlin/CompileSdkVersion.kt, /opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/kotlin/FlutterPluginUtils.kt, /opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/kotlin/AgpCom
-[        ] Java source files: 
-[        ] Script source files: 
-[        ] Script file extensions: 
-[        ] Using Kotlin/JVM incremental compilation
-[        ] [KOTLIN] Kotlin compilation 'jdkHome' argument: /usr/lib/jvm/temurin-25-jdk-amd64
-[ +298 ms] Resolve mutations for :gradle:pluginDescriptors (Thread[#83,included builds,5,main]) started.
-[   +1 ms] :gradle:pluginDescriptors (Thread[#86,Execution worker Thread 3,5,main]) started.
-[        ] > Task :gradle:pluginDescriptors
-[        ] Caching disabled for task ':gradle:pluginDescriptors' because:
+[        ] The input changes require a full rebuild for incremental task ':app:processReleaseResources'.
+[        ] Aapt output file /home/runner/work/ziyou-china/ziyou-china/build/app/intermediates/linked_resources_proto_format/release/processReleaseResources/linked-resources-proto-format-arm64-v8aRelease.ap_
+[+1264 ms] > Task :app:compileFlutterBuildRelease
+[        ] Caching disabled for task ':app:compileFlutterBuildRelease' because:
 [        ]   Build cache is disabled
-[        ]   Not worth caching
-[        ] Task ':gradle:pluginDescriptors' is not up-to-date because:
+[        ]   Caching has not been enabled for the task
+[        ] Task ':app:compileFlutterBuildRelease' is not up-to-date because:
 [        ]   No history is available.
-[        ] Resolve mutations for :gradle:processResources (Thread[#86,Execution worker Thread 3,5,main]) started.
-[        ] :gradle:processResources (Thread[#86,Execution worker Thread 3,5,main]) started.
-[  +97 ms] > Task :gradle:processResources
-[        ] Caching disabled for task ':gradle:processResources' because:
-[        ]   Build cache is disabled
-[        ]   Not worth caching
-[        ] Task ':gradle:processResources' is not up-to-date because:
-[        ]   No history is available.
-[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/resources', not found
-[+1598 ms] > Task :gradle:compileKotlin
-[        ] i: starting the daemon as: /usr/lib/jvm/temurin-25-jdk-amd64/bin/java -cp /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-build-tools-compat/2.4.10/a6a145a14d4fdec0cccc964e99d84f4c7cd13169/kotlin-build-tools-compat-2.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-build-tools-impl/2.4.10/6b385725aca7eff63c3f0f213ddb3d57c45ded79/kotlin-build-tools-impl-2.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrai
-[        ] i: #1 retrying connecting to the daemon 
-[        ] i: Options for KOTLIN DAEMON: IncrementalCompilationOptions(super=CompilationOptions(compilerMode=INCREMENTAL_COMPILER, targetPlatform=JVM, reportCategories=[0], reportSeverity=2, requestedCompilationResults=[0], kotlinScriptExtensions=[], generateCompilerRefIndex=false), sourceChanges=org.jetbrains.kotlin.buildtools.api.SourcesChanges$Unknown@316be89d, classpathChanges=NotAvailableDueToMissingClasspathSnapshot, workingDir=/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/package
+[        ] Starting process 'command '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/bin/flutter''. Working directory: /home/runner/work/ziyou-china/ziyou-china Command: /opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/bin/flutter --verbose assemble --no-version-check --depfile /home/runner/work/ziyou-china/ziyou-china/build/app/intermediates/flutter/release/flutter_build.d --output /home/runner/work/ziyou-china/ziyou-china/build/app/intermediates/flutter/release -dTargetFile=lib/m
+[        ] Successfully started process 'command '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/bin/flutter''
+[        ] [  +29 ms] Artifact Instance of 'MaterialFonts' is not required, skipping update.
+[        ] [   +1 ms] Artifact Instance of 'GradleWrapper' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterSdk' is not required, skipping update.
+[        ] [   +1 ms] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FontSubsetArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'PubDependencies' is not required, skipping update.
+[        ] [  +13 ms] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterEngineStamp' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[        ] [   +6 ms] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[        ] [  +96 ms] Artifact Instance of 'MaterialFonts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'GradleWrapper' is not required, skipping update.
+[        ] [   +1 ms] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterEngineStamp' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterSdk' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[        ] [   +1 ms] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FontSubsetArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'PubDependencies' is not required, skipping update.
+[        ] [  +12 ms] Initializing file store
+[        ] [  +63 ms] gen_localizations: Starting due to {}
+[        ] [ +687 ms] gen_dart_plugin_registrant: Starting due to {InvalidatedReasonKind.inputChanged: The following inputs have updated contents: /home/runner/work/ziyou-china/ziyou-china/.dart_tool/package_config.json}
+[        ] [   +2 ms] build_hooks: Starting due to {}
+[        ] [ +267 ms] Running build hooks for android_arm64.
+[        ] [  +65 ms] Running `/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/bin/cache/dart-sdk/bin/dart compile kernel --packages=/home/runner/work/ziyou-china/ziyou-china/.dart_tool/package_config.json --output=/home/runner/work/ziyou-china/ziyou-china/.dart_tool/hooks_runner/objective_c/24904ea25d/hook.dill --depfile=/home/runner/work/ziyou-china/ziyou-china/.dart_tool/hooks_runner/objective_c/24904ea25d/hook.dill.d /home/runner/.pub-cache/hosted/pub.dev/objective_c-9.5.0/hook/build.
+[        ] [ +139 ms] Found plugin integration_test at /opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/integration_test/
+[        ] [  +61 ms] Found plugin url_launcher at /home/runner/.pub-cache/hosted/pub.dev/url_launcher-6.3.3/
+[        ] [   +4 ms] Found plugin url_launcher_windows at /home/runner/.pub-cache/hosted/pub.dev/url_launcher_windows-3.1.7/
+[        ] [   +7 ms] Found plugin url_launcher_web at /home/runner/.pub-cache/hosted/pub.dev/url_launcher_web-2.4.3/
+[        ] [   +3 ms] Found plugin url_launcher_macos at /home/runner/.pub-cache/hosted/pub.dev/url_launcher_macos-3.2.6/
+[        ] [   +5 ms] Found plugin url_launcher_linux at /home/runner/.pub-cache/hosted/pub.dev/url_launcher_linux-3.2.3/
+[        ] [   +6 ms] Found plugin url_launcher_ios at /home/runner/.pub-cache/hosted/pub.dev/url_launcher_ios-6.4.2/
+[        ] [   +2 ms] Found plugin url_launcher_android at /home/runner/.pub-cache/hosted/pub.dev/url_launcher_android-6.3.35/
+[        ] [   +8 ms] Found plugin shared_preferences at /home/runner/.pub-cache/hosted/pub.dev/shared_preferences-2.5.6/
+[        ] [   +4 ms] Found plugin shared_preferences_windows at /home/runner/.pub-cache/hosted/pub.dev/shared_preferences_windows-2.4.1/
+[        ] [   +5 ms] Found plugin path_provider_windows at /home/runner/.pub-cache/hosted/pub.dev/path_provider_windows-2.3.0/
+[        ] [   +3 ms] Found plugin shared_preferences_web at /home/runner/.pub-cache/hosted/pub.dev/shared_preferences_web-2.4.3/
+[        ] [   +4 ms] Found plugin shared_preferences_linux at /home/runner/.pub-cache/hosted/pub.dev/shared_preferences_linux-2.4.1/
+[        ] [   +1 ms] Found plugin path_provider_linux at /home/runner/.pub-cache/hosted/pub.dev/path_provider_linux-2.2.2/
+[        ] [   +9 ms] Found plugin shared_preferences_foundation at /home/runner/.pub-cache/hosted/pub.dev/shared_preferences_foundation-2.5.7/
+[        ] [   +1 ms] Found plugin shared_preferences_android at /home/runner/.pub-cache/hosted/pub.dev/shared_preferences_android-2.5.5/
+[        ] [   +3 ms] Found plugin jni at /home/runner/.pub-cache/hosted/pub.dev/jni-1.2.1/
+[        ] [  +11 ms] Found plugin path_provider at /home/runner/.pub-cache/hosted/pub.dev/path_provider-2.1.6/
+[        ] [   +1 ms] Found plugin path_provider_foundation at /home/runner/.pub-cache/hosted/pub.dev/path_provider_foundation-2.6.0/
+[        ] [   +2 ms] Found plugin path_provider_android at /home/runner/.pub-cache/hosted/pub.dev/path_provider_android-2.3.1/
+[        ] [   +1 ms] Found plugin jni_flutter at /home/runner/.pub-cache/hosted/pub.dev/jni_flutter-1.1.0/
+[        ] [   +3 ms] Found plugin package_info_plus at /home/runner/.pub-cache/hosted/pub.dev/package_info_plus-10.2.2/
+[        ] [  +10 ms] Found plugin mobile_scanner at /home/runner/.pub-cache/hosted/pub.dev/mobile_scanner-7.5.0/
+[        ] [   +9 ms] gen_localizations: Complete
+[        ] [  +43 ms] Found plugin image_picker at /home/runner/.pub-cache/hosted/pub.dev/image_picker-1.2.4/
+[        ] [   +1 ms] Found plugin image_picker_windows at /home/runner/.pub-cache/hosted/pub.dev/image_picker_windows-0.2.2/
+[        ] [  +12 ms] Found plugin file_selector_windows at /home/runner/.pub-cache/hosted/pub.dev/file_selector_windows-0.9.3+6/
+[        ] [   +2 ms] Found plugin image_picker_macos at /home/runner/.pub-cache/hosted/pub.dev/image_picker_macos-0.2.2+1/
+[        ] [   +1 ms] Found plugin file_selector_macos at /home/runner/.pub-cache/hosted/pub.dev/file_selector_macos-0.9.5+2/
+[        ] [   +3 ms] Found plugin image_picker_linux at /home/runner/.pub-cache/hosted/pub.dev/image_picker_linux-0.2.2/
+[        ] [   +3 ms] Found plugin file_selector_linux at /home/runner/.pub-cache/hosted/pub.dev/file_selector_linux-0.9.4+1/
+[        ] [   +7 ms] Found plugin image_picker_ios at /home/runner/.pub-cache/hosted/pub.dev/image_picker_ios-0.8.13+16/
+[        ] [   +6 ms] Found plugin image_picker_for_web at /home/runner/.pub-cache/hosted/pub.dev/image_picker_for_web-3.1.1/
+[        ] [   +5 ms] Found plugin image_picker_android at /home/runner/.pub-cache/hosted/pub.dev/image_picker_android-0.8.13+25/
+[        ] [   +3 ms] Found plugin flutter_plugin_android_lifecycle at /home/runner/.pub-cache/hosted/pub.dev/flutter_plugin_android_lifecycle-2.0.35/
+[        ] [   +3 ms] Found plugin gal at /home/runner/.pub-cache/hosted/pub.dev/gal-3.0.2/
+[        ] [   +8 ms] Found plugin flutter_secure_storage at /home/runner/.pub-cache/hosted/pub.dev/flutter_secure_storage-11.2.0/
+[        ] [   +9 ms] Found plugin flutter_secure_storage_windows at /home/runner/.pub-cache/hosted/pub.dev/flutter_secure_storage_windows-4.2.2/
+[        ] [  +10 ms] Found plugin flutter_secure_storage_web at /home/runner/.pub-cache/hosted/pub.dev/flutter_secure_storage_web-2.1.1/
+[        ] [   +1 ms] Found plugin flutter_secure_storage_linux at /home/runner/.pub-cache/hosted/pub.dev/flutter_secure_storage_linux-3.0.3/
+[        ] [   +1 ms] Found plugin flutter_secure_storage_darwin at /home/runner/.pub-cache/hosted/pub.dev/flutter_secure_storage_darwin-0.4.3/
+[        ] [  +22 ms] Found plugin sqflite at /home/runner/.pub-cache/hosted/pub.dev/sqflite-2.4.6/
+[        ] [   +5 ms] Found plugin sqflite_darwin at /home/runner/.pub-cache/hosted/pub.dev/sqflite_darwin-2.4.6/
+[        ] [        ] Found plugin sqflite_android at /home/runner/.pub-cache/hosted/pub.dev/sqflite_android-2.4.6/
+[        ] [   +2 ms] Found plugin file_picker at /home/runner/.pub-cache/hosted/pub.dev/file_picker-13.5.0/
+[        ] [        ] Found plugin windows_file_picker at /home/runner/.pub-cache/hosted/pub.dev/windows_file_picker-2.1.0/
+[        ] [  +10 ms] Found plugin file_picker_web at /home/runner/.pub-cache/hosted/pub.dev/file_picker_web-4.2.3/
+[        ] [   +4 ms] Found plugin file_picker_linux at /home/runner/.pub-cache/hosted/pub.dev/file_picker_linux-2.0.6/
+[        ] [  +13 ms] Found plugin file_picker_darwin at /home/runner/.pub-cache/hosted/pub.dev/file_picker_darwin-2.6.0/
+[        ] [   +4 ms] Found plugin android_file_picker at /home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/
+[        ] [   +7 ms] Found plugin dynamic_color at /home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/
+[        ] [  +41 ms] gen_dart_plugin_registrant: Complete
+[        ] [   +3 ms] kernel_snapshot_program: Starting due to {}
+[        ] [  +18 ms] /opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/bin/cache/dart-sdk/bin/dartaotruntime /opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/bin/cache/dart-sdk/bin/snapshots/frontend_server_aot.dart.snapshot --sdk-root /opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/bin/cache/artifacts/engine/common/flutter_patched_sdk_product/ --target=flutter --no-print-incremental-dependencies -DAPP_ENV=stable -DFLUTTER_BUILD_NAME=0.9.7 -DFLUTTER_BUILD_NUMBER=2026110401 -DF
+[ +698 ms] [ +675 ms] input.json contents:
+[        ]            {
+[        ]              "assets": {},
+[        ]              "config": {
+[        ]                "build_asset_types": [
+[        ]                  "code_assets/code"
+[        ]                ],
+[        ]                "extensions": {
+[        ]                  "code_assets": {
+[        ]                    "android": {
+[        ]                      "target_ndk_api": 24
+[        ]                    },
+[        ]                    "c_compiler": {
+[        ]                      "ar": "/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar",
+[        ]                      "cc": "/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
+[        ]                      "ld": "/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld"
+[        ]                    },
+[        ]                    "link_mode_preference": "dynamic",
+[        ]                    "target_architecture": "arm64",
+[        ]                    "target_os": "android"
+[        ]                  }
+[        ]                },
+[        ]                "linking_enabled": true
+[   +2 ms]              },
+[        ]              "out_dir_shared": "/home/runner/work/ziyou-china/ziyou-china/.dart_tool/hooks_runner/shared/objective_c/build/",
+[        ]              "out_file": "/home/runner/work/ziyou-china/ziyou-china/.dart_tool/hooks_runner/objective_c/24904ea25d/output.json",
+[        ]              "package_name": "objective_c",
+[        ]              "package_root": "/home/runner/.pub-cache/hosted/pub.dev/objective_c-9.5.0/",
+[        ]              "user_defines": {}
+[        ]            }
+[        ] [  +14 ms] Running `(cd /home/runner/.pub-cache/hosted/pub.dev/objective_c-9.5.0/; DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 ANDROID_NDK=/usr/local/lib/android/sdk/ndk/27.3.13750724 ANDROID_NDK_LATEST_HOME=/usr/local/lib/android/sdk/ndk/30.0.16248370 DOTNET_MULTILEVEL_LOOKUP=0 HOME=/home/runner ANDROID_NDK_HOME=/opt/hostedtoolcache/ndk/r28c/x64 ANDROID_HOME=/usr/local/lib/android/sdk DOTNET_NOLOGO=1 ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/27.3.13750724 PATH=/usr/lib/jvm/temurin-25-j
+[ +292 ms] [ +289 ms] output.json contents:
+[        ]            {
+[        ]              "assets_for_linking": {},
+[        ]              "status": "success",
+[        ]              "timestamp": "2026-12-31 02:02:19.000"
+[        ]            }
+[        ] [  +48 ms] Running `/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/bin/cache/dart-sdk/bin/dart compile kernel --packages=/home/runner/work/ziyou-china/ziyou-china/.dart_tool/package_config.json --output=/home/runner/work/ziyou-china/ziyou-china/.dart_tool/hooks_runner/native/24904ea25d/hook.dill --depfile=/home/runner/work/ziyou-china/ziyou-china/.dart_tool/hooks_runner/native/24904ea25d/hook.dill.d /home/runner/work/ziyou-china/ziyou-china/plugins/native/hook/build.dart`.
 ```
 
 ## dist
 ```
 total 8
-drwxr-xr-x  2 runner runner 4096 Dec 31 01:48 .
-drwxr-xr-x 32 runner runner 4096 Dec 31 01:48 ..
+drwxr-xr-x  2 runner runner 4096 Dec 31 01:59 .
+drwxr-xr-x 32 runner runner 4096 Dec 31 01:59 ..
 ```
