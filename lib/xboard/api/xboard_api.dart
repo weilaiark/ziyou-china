@@ -142,6 +142,11 @@ class XboardApi {
         }
       }
     }
+    // Panel answered 200 with an empty body (no nodes for this plan / node
+    // backend down): say so instead of the puzzling 「HTTP 200」.
+    if (lastCode == 200) {
+      throw XboardException(tr('这次获取到的节点列表是空的，已保留原来的节点。稍后会自动重试'));
+    }
     if (lastCode != null) {
       throw XboardException(tr('节点获取失败（HTTP {0}），已保留原来的节点，稍后自动重试', [lastCode]));
     }

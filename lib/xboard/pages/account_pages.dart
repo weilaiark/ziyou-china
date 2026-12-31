@@ -34,7 +34,7 @@ class SessionsPage extends StatefulWidget {
 }
 
 class _SessionsPageState extends State<SessionsPage> {
-  late Future<List<ActiveSession>> _future = _load();
+  late Future<List<ActiveSession>> _future = _load()..ignore();
   String? _currentId;
 
   String get _prefKey {
@@ -64,7 +64,7 @@ class _SessionsPageState extends State<SessionsPage> {
   // Block body: an arrow would return the Future from the setState
   // callback (debug assertion -> 重试 / 下拉刷新 threw).
   void _reload() => setState(() {
-    _future = _load();
+    _future = _load()..ignore();
   });
 
   Future<void> _kick(ActiveSession s) async {

@@ -40,10 +40,13 @@ class _AuthPageState extends State<AuthPage> {
     email.text = session.email ?? '';
     _loadConfig();
     if (session.sessionExpired) {
-      // Logged out by the panel (not by the user): say why, once.
-      session.sessionExpired = false;
+      // Logged out by the panel (not by the user): say why, once. The flag
+      // is only consumed by a page that is still there to show it (the
+      // gate can rebuild its navigator right after logout).
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) toast(context, tr('登录已失效，请重新登录'));
+        if (!mounted || !session.sessionExpired) return;
+        session.sessionExpired = false;
+        toast(context, tr('登录已失效，请重新登录'));
       });
     }
   }

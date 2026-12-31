@@ -43,6 +43,14 @@ void ok(bool cond, String what) {
     QaReport.add('PASS $what');
   } else {
     QaReport.fail(what);
+    // What the user would see right now (diagnosis without a device).
+    final seen = <String>{};
+    for (final e in find.byType(Text).evaluate()) {
+      final d = (e.widget as Text).data?.trim();
+      if (d != null && d.isNotEmpty && d.length < 60) seen.add(d);
+      if (seen.length >= 30) break;
+    }
+    QaReport.add('  on screen: ${seen.join(' | ')}');
   }
 }
 
@@ -581,20 +589,16 @@ Future<void> _network(WidgetTester t) async {
   await shot(t, 'sc_orders_network_error', _issues);
   mockSet({'down': '0', 'api_status': '502'});
   await tapText(t, tr('重试'), step: 'orders retry 502');
-  await settle(t, frames: 15);
-  ok(hasText('服务器暂时出错（HTTP 502）', contains: true), 'network: 502 HTML -> 「服务器暂时出错（HTTP 502）」');
+  ok(await waitFor(t, () => hasText('服务器暂时出错（HTTP 502）', contains: true), frames: 40), 'network: 502 HTML -> 「服务器暂时出错（HTTP 502）」');
   mockSet({'api_status': '0', 'garbage': '1'});
   await tapText(t, tr('重试'), step: 'orders retry garbage');
-  await settle(t, frames: 15);
-  ok(hasText('服务器返回了无法识别的数据', contains: true), 'network: HTML 200 (captive portal) -> 「服务器返回了无法识别的数据」');
+  ok(await waitFor(t, () => hasText('服务器返回了无法识别的数据', contains: true), frames: 40), 'network: HTML 200 (captive portal) -> 「服务器返回了无法识别的数据」');
   mockSet({'garbage': '0', 'fail_rate': '1', 'fail_paths': 'order/fetch'});
   await tapText(t, tr('重试'), step: 'orders retry 500');
-  await settle(t, frames: 15);
-  ok(hasText('服务器内部错误', contains: true), 'network: Xboard 500 message passed through');
+  ok(await waitFor(t, () => hasText('服务器内部错误', contains: true), frames: 40), 'network: Xboard 500 message passed through');
   mockSet({'fail_rate': '0', 'fail_paths': ''});
   await tapText(t, tr('重试'), step: 'orders retry ok');
-  await settle(t, frames: 15);
-  ok(hasText(tr('还没有订单')), 'network: list loads after recovery');
+  ok(await waitFor(t, () => hasText(tr('还没有订单')), frames: 40), 'network: list loads after recovery');
   mockSet({'rate_limit_paths': 'order/fetch'});
   await _popTop(t);
   await _push(t, const OrdersPage(), frames: 20);
@@ -749,8 +753,9 @@ Future<void> _account(WidgetTester t) async {
   await drive(t, _s.refreshAll(silent: true));
   await settle(t, frames: 6);
   ok(
-    _core.nodes.length == n && _s.usingCachedNodes && _s.lastSyncError != null,
-    'account: empty node list -> old nodes kept + hint (${_s.lastSyncError})',
+    _core.nodes.length == n && _s.usingCachedNodes &&
+        (_s.lastSyncError ?? '').contains('空的'),
+    'account: empty node list -> old nodes kept + 「节点列表是空的…」 (${_s.lastSyncError})',
   );
   await shot(t, 'sc_home_empty_nodes', _issues);
   mockSet({'empty_sub': '0', 'sub_status': '500'});
@@ -906,10 +911,12 @@ Future<void> _orders(WidgetTester t) async {
     await t.pump(const Duration(seconds: 1));
   }
   await settle(t, frames: 5);
-  ok(hasText(tr('已停止自动查询')), 'orders: after 15 min -> 「已停止自动查询」');
-  ok(hasText(tr('我已支付，查询结果')), 'orders: manual 「我已支付」 still offered');
+  // the waiting card sits below the QR code: scroll to it (lazy list)
+  ok(await scrollTo(t, find.text(tr('已停止自动查询'))), 'orders: after 15 min -> 「已停止自动查询」');
+  ok(await scrollTo(t, find.text(tr('我已支付，查询结果'))), 'orders: manual 「我已支付」 still offered');
   await shot(t, 'sc_pay_timeout', _issues);
   await _clearToasts(t);
+  await scrollTo(t, find.text(tr('取消订单')));
   await tapText(t, tr('取消订单'), step: 'cancel upgrade');
   await settle(t, frames: 4);
   await tapText(t, tr('确定'), last: true, step: 'confirm cancel upgrade');
@@ -919,7 +926,10 @@ Future<void> _orders(WidgetTester t) async {
   );
   await _popToRoot(t);
 
-  // traffic reset package -> type 4
+  // traffic reset package -> type 4 (no unpaid order left over)
+  for (final o in (await drive(t, _s.api.orders())).where((o) => o.status == 0)) {
+    await drive(t, _s.api.cancelOrder(o.tradeNo));
+  }
   await _push(t, CheckoutPage(plan: p1, initialPeriod: 'reset_price'));
   await _clearToasts(t);
   await tapText(t, tr('提交订单'), step: 'reset package');

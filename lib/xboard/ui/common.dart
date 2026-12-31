@@ -294,12 +294,17 @@ class AsyncPage<T> extends StatefulWidget {
 }
 
 class _AsyncPageState<T> extends State<AsyncPage<T>> {
-  late Future<T> _future = widget.load();
+  late Future<T> _future = _start();
+
+  // The FutureBuilder only listens from the next frame; a request that
+  // fails before that (offline: instantly) was reported as an uncaught
+  // error. ignore() marks it handled; the builder still gets the error.
+  Future<T> _start() => widget.load()..ignore();
 
   // Block body: an arrow would return the Future from the setState
   // callback (debug assertion -> 重试 / 下拉刷新 threw).
   void _reload() => setState(() {
-    _future = widget.load();
+    _future = _start();
   });
 
   @override
