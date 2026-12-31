@@ -72,3 +72,4 @@
 2026-12-31T13:22:49Z 5b0e05f check success run=52970677192
 2026-12-31T13:48:53Z 5b0e05f windows-amd64 success run=52970677192
 2026-12-31T13:49:48Z 5b0e05f android-arm64 cancelled run=52970677192
+2026-12-31T13:49:57Z 5b0e05f macos-amd64 cancelled run=52970677192
