@@ -70,7 +70,15 @@ FLAGS = {
     "garbage": False,       # /api/ 请求返回 200 + HTML（运营商劫持 / 认证页）
     "date_offset": 0,       # 响应 Date 头偏移（秒），模拟手机时间不准（相对来说）
     "rate_limit_paths": "", # 这些路径子串返回 429（Worker 限流），逗号分隔
+    # 第 11 轮：App 内礼品卡商店
+    "gift_shop": "",        # 礼品卡商店 Worker 地址（如 http://127.0.0.1:8788）；/api/v1/x/gift/* 转发过去，空 = 404（商店没开）
+    "gift_down": False,     # 转发时返回 503（商店 Worker 挂了）
 }
+
+# 第 11 轮：Mock 易支付 / BEpusdt（礼品卡商店 Worker 的 EPAY_URL / USDT_URL 指向 <mock>/epay）
+MOCK_EPAY_PID = "1001"
+MOCK_EPAY_KEY = "mock-epay-key-0123456789"
+MOCK_USDT_TOKEN = "mock-usdt-token-0123456789"
 
 EMAIL_CODE = "123456"  # 所有邮箱验证码都是它
 
@@ -360,6 +368,10 @@ def initial_state():
         },
         "gift_used": set(),  # (email, code)
         "gift_history": [],
+        # 第 11 轮：管理员接口生成的礼品卡（单次使用、全局：谁先兑换就是谁的）
+        "gift_templates": [],
+        "epay_orders": {},   # out_trade_no -> 收银台参数（下单 / 打开收银台时记录）
+        "epay_paid": {},     # out_trade_no -> {money, trade_no}（易支付查单接口用）
     }
 
 
@@ -1080,6 +1092,10 @@ def gift_card(code):
     # 同 Xboard GiftCardService::validateIsActive
     if g.get("template_off"):
         raise Fail("该礼品卡类型已停用")
+    if g.get("template_id"):
+        t = next((t for t in STATE["gift_templates"] if t["id"] == g["template_id"]), None)
+        if not t or not t["status"]:
+            raise Fail("该礼品卡类型已停用")
     if g.get("status", 0) != 0:
         raise Fail("兑换码不可用：" + GIFT_STATUS[g["status"]])
     return g
@@ -1124,6 +1140,13 @@ def gift_redeem(req, p, u):
     if r.get("expire_days") and u["expired_at"]:
         u["expired_at"] += r["expire_days"] * 86400
     STATE["gift_used"].add((u["email"], code))
+    if g.get("single"):
+        # 管理员生成的卡：max_usage 1，用掉就是「已使用」，记下是谁用的
+        g["status"] = 1
+        g["usage_count"] = 1
+        g["user_email"] = u["email"]
+        g["user_id"] = u["id"]
+        g["used_at"] = now()
     STATE["gift_history"].append({"code": code, "user_id": u["id"], "template_name": g["name"],
                                   "rewards": r, "created_at": now()})
     return ok({"message": "兑换成功！", "rewards": dict(r), "invite_rewards": None,
@@ -1194,6 +1217,151 @@ a.c{{background:#999}}</style></head><body>
 </body></html>"""
 
 
+
+# 模板 / 兑换码 id 在 /__mock/reset 之后也继续往上加（和真实 Xboard 一样永不复用：商店 Worker 记着旧模板 id，
+# 复用的话会拿别的档位的模板发卡）
+GIFT_SEQ = {"template": 0, "code": 0}
+
+
+# ---------- 第 11 轮：礼品卡管理员接口（同 Xboard /api/v2/{secure_path}/gift-card/*，只做商店 Worker 用到的）
+def paginate(rows, p):
+    per = max(1, to_int(p.get("per_page"), 15))
+    page = max(1, to_int(p.get("page") or p.get("current"), 1))
+    total = len(rows)
+    return {"total": total, "current_page": page, "per_page": per,
+            "last_page": max(1, (total + per - 1) // per), "data": rows[(page - 1) * per: page * per]}
+
+
+def code_row(code, g):
+    return {"id": g["id"], "template_id": g["template_id"], "batch_id": g["batch_id"], "code": code,
+            "status": g.get("status", 0), "status_name": GIFT_STATUS[g.get("status", 0)],
+            "usage_count": g.get("usage_count", 0), "max_usage": 1,
+            "user_id": g.get("user_id"), "user": {"id": g.get("user_id"), "email": g["user_email"]} if g.get("user_email") else None,
+            "used_at": g.get("used_at"), "expires_at": None, "created_at": g["created_at"]}
+
+
+def admin_gift(method, sub, p):
+    """返回 (http_status, body)。"""
+    xfail = lambda msg, code=400: (code, {"status": "fail", "message": msg, "data": None, "error": None})
+    xok = lambda data: (200, {"status": "success", "message": "操作成功", "data": data})
+    act = sub[len("/gift-card/"):]
+    T = STATE["gift_templates"]
+    if act == "templates":
+        rows = []
+        for t in sorted(T, key=lambda t: -t["id"]):
+            codes = [g for g in STATE["gift_cards"].values() if g.get("template_id") == t["id"]]
+            rows.append({**t, "codes_count": len(codes), "used_count": sum(1 for g in codes if g.get("status") == 1)})
+        return 200, paginate(rows, p)
+    if act == "create-template":
+        if not isinstance(p.get("rewards"), dict) or not p.get("name"):
+            return 422, {"message": "rewards 必填", "errors": {"rewards": ["rewards 必填"]}}
+        GIFT_SEQ["template"] += 1
+        t = {"id": GIFT_SEQ["template"], "name": p["name"], "description": p.get("description", ""),
+             "type": to_int(p.get("type"), 1), "status": bool(p.get("status", True)), "conditions": p.get("conditions"),
+             "rewards": p["rewards"], "limits": p.get("limits"), "special_config": p.get("special_config"),
+             "theme_color": p.get("theme_color") or "#3B82F6", "sort": to_int(p.get("sort"), 0),
+             "created_at": now(), "updated_at": now()}
+        T.append(t)
+        return xok(t)
+    if act == "update-template":
+        t = next((x for x in T if x["id"] == to_int(p.get("id"))), None)
+        if not t:
+            return xfail("模板不存在")
+        for k in ("name", "description", "status", "rewards", "sort"):
+            if k in p:
+                t[k] = bool(p[k]) if k == "status" else p[k]
+        return xok(t)
+    if act == "delete-template":
+        tid = to_int(p.get("id"))
+        if any(g.get("template_id") == tid for g in STATE["gift_cards"].values()):
+            return xfail("该模板下存在礼品卡，无法删除")
+        STATE["gift_templates"] = [x for x in T if x["id"] != tid]
+        return xok(True)
+    if act == "generate-codes":
+        t = next((x for x in T if x["id"] == to_int(p.get("template_id"))), None)
+        if not t:
+            return 422, {"message": "The selected template id is invalid.", "errors": {"template_id": ["模板不存在"]}}
+        if not t["status"]:
+            return xfail("模板已被禁用")
+        prefix = str(p.get("prefix") or "")
+        if len(prefix) > 10 or any(c not in string.ascii_uppercase + string.digits for c in prefix):
+            return 422, {"message": "prefix 格式不对", "errors": {"prefix": ["prefix 格式不对"]}}
+        n = max(1, min(to_int(p.get("count"), 1), 100))
+        batch = "B" + secrets.token_hex(6).upper()
+        for _ in range(n):
+            GIFT_SEQ["code"] += 1
+            code = prefix + "".join(random.choice(string.ascii_uppercase + string.digits) for _ in range(12))
+            STATE["gift_cards"][code] = {"name": t["name"], "description": t["description"], "type": t["type"],
+                                         "type_name": "通用礼品卡", "rewards": dict(t["rewards"]), "status": 0,
+                                         "single": True, "id": GIFT_SEQ["code"], "template_id": t["id"],
+                                         "batch_id": batch, "created_at": now()}
+        return xok({"batch_id": batch, "count": n, "message": f"成功生成 {n} 个兑换码"})
+    if act == "codes":
+        rows = [code_row(c, g) for c, g in STATE["gift_cards"].items() if g.get("single")]
+        if p.get("batch_id"):
+            rows = [r for r in rows if r["batch_id"] == p["batch_id"]]
+        if p.get("template_id"):
+            rows = [r for r in rows if r["template_id"] == to_int(p["template_id"])]
+        rows.sort(key=lambda r: -r["id"])
+        return 200, paginate(rows, p)
+    if act == "toggle-code":
+        g = next((g for g in STATE["gift_cards"].values() if g.get("single") and g["id"] == to_int(p.get("id"))), None)
+        if not g:
+            return xfail("兑换码不存在")
+        if p.get("action") == "disable":
+            g["status"] = 3
+        elif p.get("action") == "enable" and g.get("status") == 3:
+            g["status"] = 0
+        return xok(True)
+    return 404, {"message": "Not Found"}
+
+
+def epay_sign(params, key):
+    items = sorted((k, str(v)) for k, v in params.items() if k not in ("sign", "sign_type") and str(v) != "")
+    return hashlib.md5(("&".join(f"{k}={v}" for k, v in items) + key).encode()).hexdigest()
+
+
+def epay_key_for(pid):
+    return MOCK_EPAY_KEY if str(pid) == MOCK_EPAY_PID else MOCK_USDT_TOKEN if str(pid) == "1000" else None
+
+
+def remember_pay_url(url):
+    """记下收银台参数（商店 Worker 下单返回的 pay_url）。"""
+    try:
+        q = {k: v[-1] for k, v in parse_qs(urlparse(url).query).items()}
+    except Exception:  # noqa
+        return
+    if q.get("out_trade_no"):
+        with LOCK:
+            STATE["epay_orders"][q["out_trade_no"]] = q
+
+
+def fire_gift_notify(trade_no, money=None, status="TRADE_SUCCESS", pay_no=None):
+    """模拟易支付 / BEpusdt 异步回调（GET notify_url），返回 (Worker 状态码, 回复正文)。不要在 LOCK 里调用。"""
+    import urllib.request
+    with LOCK:
+        q = dict(STATE["epay_orders"].get(trade_no) or {})
+    if not q:
+        return 404, "no such order (open the pay page or create the order through the mock first)"
+    key = epay_key_for(q.get("pid"))
+    n = {"pid": q.get("pid"), "trade_no": pay_no or ("MP" + trade_no[-10:]), "out_trade_no": trade_no,
+         "type": q.get("type", ""), "name": q.get("name", ""), "money": money or q.get("money"),
+         "trade_status": status}
+    n["sign"] = epay_sign(n, key)
+    n["sign_type"] = "MD5"
+    url = q["notify_url"] + ("&" if "?" in q["notify_url"] else "?") + __import__("urllib.parse").parse.urlencode(n)
+    if status == "TRADE_SUCCESS":
+        with LOCK:
+            STATE["epay_paid"][trade_no] = {"money": n["money"], "trade_no": n["trade_no"]}
+    try:
+        with urllib.request.urlopen(url, timeout=15) as r:
+            return r.status, r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf-8", "replace")
+    except Exception as e:  # noqa
+        return 599, str(e)
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "MockXboard/1.0"
     protocol_version = "HTTP/1.1"
@@ -1238,10 +1406,50 @@ class Handler(BaseHTTPRequestHandler):
         self.do_GET()
 
     def do_GET(self):
+        if self.path.startswith("/api/v1/x/gift"):
+            return self.proxy_gift("GET")
         self.dispatch("GET")
 
     def do_POST(self):
+        if self.path.startswith("/api/v1/x/gift"):
+            return self.proxy_gift("POST")
         self.dispatch("POST")
+
+    def proxy_gift(self, method):
+        """第 11 轮：像 api-guard 一样把 /api/v1/x/gift/* 原样转发给礼品卡商店 Worker（签名头 / 登录头都带上）。"""
+        import urllib.request
+        n = int(self.headers.get("Content-Length") or 0)
+        body = self.rfile.read(n) if n else None
+        if FLAGS["down"]:
+            self.close_connection = True
+            return
+        if not FLAGS["gift_shop"]:
+            return self.send(404, {"status": "fail", "message": "Not Found", "data": None, "error": None})
+        if FLAGS["gift_down"]:
+            return self.send(503, {"status": "fail", "message": "礼品卡服务暂时不可用，请稍后再试", "data": None, "error": None})
+        if FLAGS["slow"]:
+            time.sleep(float(FLAGS["slow"]))
+        url = FLAGS["gift_shop"].rstrip("/") + self.path
+        hdr = {k: v for k, v in self.headers.items()
+               if k.lower() in ("authorization", "content-type", "accept", "accept-language", "x-client-ts",
+                                "x-client-nonce", "x-client-sign", "x-client-version")}
+        req = urllib.request.Request(url, data=body if method == "POST" else None, method=method, headers=hdr)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                code, data, ctype = r.status, r.read(), r.headers.get("Content-Type", "application/json")
+        except urllib.error.HTTPError as e:
+            code, data, ctype = e.code, e.read(), e.headers.get("Content-Type", "application/json")
+        except Exception as e:  # noqa
+            return self.send(503, {"status": "fail", "message": f"礼品卡服务连不上: {e}", "data": None, "error": None})
+        try:
+            j = json.loads(data.decode("utf-8"))
+            d = j.get("data") if isinstance(j, dict) else None
+            for o in (d if isinstance(d, list) else [d]):
+                if isinstance(o, dict) and o.get("pay_url"):
+                    remember_pay_url(o["pay_url"])
+        except Exception:  # noqa
+            pass
+        self.send(code, data, ctype)
 
     def params(self, method):
         u = urlparse(self.path)
@@ -1292,7 +1500,13 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(200, {"status": "success", "message": "操作成功", "data": xboard_server_rows()})
                 if sub == "/server/group/fetch" and method == "GET":
                     return self.send(200, {"status": "success", "message": "操作成功", "data": XB_GROUPS})
+                if sub.startswith("/gift-card/"):
+                    with LOCK:
+                        code, body = admin_gift(method, sub, p)
+                    return self.send(code, body)
                 return self.send(404, {"message": "Not Found"})
+            if path.startswith("/epay/"):
+                return self.mock_epay(path, p)
             if path in ("/", "/api/v1", "/api/v1/"):
                 return self.send(200, "Mock Xboard OK\n", "text/plain; charset=utf-8")
             if not path.startswith("/api/v1/"):
@@ -1391,8 +1605,58 @@ class Handler(BaseHTTPRequestHandler):
             html = PAY_PAGE.format(method=m["name"], trade_no=trade_no, amount="%.2f" % amount, hint=hint)
         self.send(200, html, "text/html; charset=utf-8")
 
+    def mock_epay(self, path, p):
+        """Mock 易支付 / BEpusdt：/epay/submit.php 收银台，/epay/api.php?act=order 查单。"""
+        if path == "/epay/submit.php":
+            key = epay_key_for(p.get("pid"))
+            if not key or epay_sign(p, key) != str(p.get("sign", "")).lower():
+                return self.send(200, "<h2>签名错误</h2>", "text/html; charset=utf-8")
+            with LOCK:
+                STATE["epay_orders"][p.get("out_trade_no", "")] = dict(p)
+            tn = p.get("out_trade_no", "")
+            html = ("<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>"
+                    "<div style='font-family:sans-serif;text-align:center;margin-top:48px'>"
+                    f"<h3>Mock 收银台（{'USDT' if p.get('pid') == '1000' else p.get('type', '')}）</h3>"
+                    f"<p>订单 {tn}</p><p style='font-size:28px'>¥{p.get('money', '')}</p>"
+                    f"<p><a href='/__mock/gift_pay?trade_no={tn}'>模拟支付成功</a></p></div>")
+            return self.send(200, html, "text/html; charset=utf-8")
+        if path == "/epay/api.php":
+            if p.get("pid") != MOCK_EPAY_PID or p.get("key") != MOCK_EPAY_KEY:
+                return self.send(200, {"code": -1, "msg": "商户密钥错误"})
+            tn = p.get("out_trade_no", "")
+            with LOCK:
+                paid = STATE["epay_paid"].get(tn)
+                q = STATE["epay_orders"].get(tn)
+            if not q:
+                return self.send(200, {"code": -1, "msg": "订单不存在"})
+            return self.send(200, {"code": 1, "msg": "succ", "trade_no": (paid or {}).get("trade_no", ""),
+                                   "out_trade_no": tn, "type": q.get("type"), "pid": MOCK_EPAY_PID,
+                                   "money": (paid or {}).get("money", q.get("money")), "status": 1 if paid else 0})
+        return self.send(404, {"code": -1, "msg": "not found"})
+
     def mock_admin(self, path, p):
         global STATE
+        if path == "/__mock/gift_pay":
+            # 第 11 轮：模拟礼品卡订单付款成功（签名回调打到商店 Worker）。
+            #   /__mock/gift_pay?trade_no=GC...[&money=1.00][&status=TRADE_SUCCESS][&pay_no=...]
+            code, text = fire_gift_notify(p.get("trade_no", ""), p.get("money") or None,
+                                          p.get("status") or "TRADE_SUCCESS", p.get("pay_no") or None)
+            return self.send(200 if code == 200 else 502, {"ok": code == 200 and "success" in text, "worker_status": code, "reply": text[:200]})
+        if path == "/__mock/gift_mark_paid":
+            # 只在易支付查单接口里标记成已付款（不发回调：测试 Worker 定时对账）
+            tn = p.get("trade_no", "")
+            with LOCK:
+                q = STATE["epay_orders"].get(tn)
+                if not q:
+                    return self.send(404, {"ok": False})
+                STATE["epay_paid"][tn] = {"money": p.get("money") or q.get("money"), "trade_no": "MP" + tn[-10:]}
+            return self.send(200, {"ok": True})
+        if path == "/__mock/gift_codes":
+            # 查看 / 处理管理员生成的卡（测试用）：?email= 只看某人用掉的
+            with LOCK:
+                rows = [code_row(c, g) for c, g in STATE["gift_cards"].items() if g.get("single")]
+            return self.send(200, {"ok": True, "codes": len(rows), "used": sum(1 for r in rows if r["status"] == 1),
+                                   "templates": len(STATE["gift_templates"])})
         with LOCK:
             if path == "/__mock/reset":
                 STATE = initial_state()
@@ -1506,11 +1770,13 @@ def main():
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--test-nodes", default="", help="CI 连接测试：订阅改用这个 JSON 文件里的真实节点")
     ap.add_argument("--test-url", default="", help="配合 --test-nodes：自动选择组的测速地址")
+    ap.add_argument("--gift-shop", default="", help="礼品卡商店 Worker 地址（本地 node 跑的 giftcard-shop.js），/api/v1/x/gift/* 转发过去")
     a = ap.parse_args()
     FLAGS.update(slow=a.slow, fail_rate=a.fail_rate, fail_paths=a.fail_paths, empty_sub=a.empty_sub,
                  sub_status=a.sub_status, expire_session=a.expire_session, pay_after=a.pay_after,
                  email_verify=a.email_verify, invite_force=a.invite_force, public_url=a.public_url,
-                 quiet=a.quiet, test_nodes=a.test_nodes, test_url=a.test_url)
+                 quiet=a.quiet, test_nodes=a.test_nodes, test_url=a.test_url,
+                 gift_shop=a.gift_shop)
     srv = ThreadingHTTPServer((a.host, a.port), Handler)
     srv.tls = False
     if a.tls_cert:

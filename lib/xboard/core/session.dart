@@ -9,6 +9,7 @@ import '../brand_config.dart';
 import 'anti_block.dart';
 import 'boot_config.dart';
 import 'boot_loader.dart';
+import 'gift_shop.dart';
 import 'keep_alive.dart' show XboardNotifyPlatform;
 import 'secure_store.dart';
 import '../l10n/strings.dart';
@@ -277,6 +278,9 @@ class XboardSession extends ChangeNotifier {
       rethrow; // refreshAll(silent: true) swallows it
     }
     _afterRefresh(ok);
+    // 礼品卡：本机下过的「给自己充值」订单，付了款还没兑换的自动兑换（没有就不联网）
+    unawaited(GiftShop.instance.resumePending().catchError((Object _) {}));
+    unawaited(GiftShop.instance.loadConfig().then((_) {}, onError: (Object _) {}));
     unawaited(
       _loadNotices().then((_) async {
         // 到期 / 流量 / 订单已支付 / 新公告 本地通知（去重，见 notifier.dart）

@@ -722,3 +722,188 @@ class GiftCardRedeemResult {
   final GiftRewards rewards;
   final String templateName;
 }
+
+// ======================================================== gift card shop
+// 第 11 轮：App 内礼品卡商店（cloudflare-worker/giftcard-shop.js，经 api-guard 转发
+// /api/v1/x/gift/*）。金额都是「分」。
+
+class GiftTier {
+  GiftTier({
+    required this.id,
+    required this.label,
+    required this.price,
+    required this.balance,
+    required this.badge,
+    required this.desc,
+  });
+
+  factory GiftTier.fromJson(Map<String, dynamic> j) => GiftTier(
+    id: asStr(j['id']),
+    label: asStr(j['label']),
+    price: asInt(j['price']),
+    balance: asInt(j['balance']),
+    badge: asStr(j['badge']),
+    desc: asStr(j['desc']),
+  );
+
+  final String id;
+  final String label;
+  final int price;
+  final int balance;
+  final String badge;
+  final String desc;
+
+  /// 送的部分（到账 - 售价），没有送就是 0。
+  int get bonus => balance > price ? balance - price : 0;
+}
+
+class GiftShopConfig {
+  GiftShopConfig({
+    required this.enabled,
+    required this.notice,
+    required this.tiers,
+    required this.methods,
+    required this.orderTimeout,
+    this.online = true,
+  });
+
+  factory GiftShopConfig.fromJson(Map<String, dynamic> j) => GiftShopConfig(
+    enabled: asBool(j['enabled']),
+    notice: asStr(j['notice']),
+    tiers: asList(j['tiers']).map((e) => GiftTier.fromJson(asMap(e))).toList(),
+    methods: asList(j['methods'])
+        .map((e) => GiftPayMethod.fromJson(asMap(e)))
+        .where((m) => m.key.isNotEmpty)
+        .toList(),
+    orderTimeout: asInt(j['order_timeout']),
+  );
+
+  static final disabled = GiftShopConfig(
+    enabled: false,
+    notice: '',
+    tiers: const [],
+    methods: const [],
+    orderTimeout: 0,
+    online: false,
+  );
+
+  final bool enabled;
+
+  /// The shop Worker answered (it may still not be selling): 「我的礼品卡」
+  /// stays reachable after selling is switched off.
+  final bool online;
+  final String notice;
+  final List<GiftTier> tiers;
+  final List<GiftPayMethod> methods;
+  final int orderTimeout;
+
+  bool get sellable => enabled && tiers.isNotEmpty && methods.isNotEmpty;
+}
+
+/// alipay / wxpay / usdt. [asPaymentMethod] lets the plan pay-page widgets
+/// (method cards, brand colours) render it the same way.
+class GiftPayMethod {
+  GiftPayMethod({required this.key, required this.name});
+
+  factory GiftPayMethod.fromJson(Map<String, dynamic> j) =>
+      GiftPayMethod(key: asStr(j['key']), name: asStr(j['name']));
+
+  final String key;
+  final String name;
+
+  PaymentMethod get asPaymentMethod => PaymentMethod(
+    id: switch (key) {
+      'alipay' => 1,
+      'wxpay' => 2,
+      'usdt' => 3,
+      _ => 9,
+    },
+    name: name,
+    payment: key == 'usdt' ? 'USDT' : 'EPay $key',
+    icon: '',
+    feeFixed: 0,
+    feePercent: 0,
+  );
+}
+
+class GiftOrder {
+  GiftOrder({
+    required this.tradeNo,
+    required this.tierLabel,
+    required this.price,
+    required this.balance,
+    required this.method,
+    required this.methodName,
+    required this.purpose,
+    required this.note,
+    required this.status,
+    required this.createdAt,
+    required this.expiresIn,
+    required this.payUrl,
+    required this.code,
+    required this.codeState,
+    required this.usedSelf,
+    required this.usedBy,
+    required this.usedAt,
+    required this.message,
+  });
+
+  factory GiftOrder.fromJson(Map<String, dynamic> j) => GiftOrder(
+    tradeNo: asStr(j['trade_no']),
+    tierLabel: asStr(j['tier_label']),
+    price: asInt(j['price']),
+    balance: asInt(j['balance']),
+    method: asStr(j['method']),
+    methodName: asStr(j['method_name']),
+    purpose: asStr(j['purpose']) == 'gift' ? 'gift' : 'self',
+    note: asStr(j['note']),
+    status: asStr(j['status']),
+    createdAt: asInt(j['created_at']),
+    expiresIn: asInt(j['expires_in']),
+    payUrl: j['pay_url'] == null ? null : asStr(j['pay_url']),
+    code: j['code'] == null ? null : asStr(j['code']),
+    codeState: asStr(j['code_state']),
+    usedSelf: j['used_self'] == null ? null : asBool(j['used_self']),
+    usedBy: asStr(j['used_by']),
+    usedAt: asInt(j['used_at']),
+    message: asStr(j['message']),
+  );
+
+  final String tradeNo;
+  final String tierLabel;
+  final int price;
+  final int balance;
+  final String method;
+  final String methodName;
+
+  /// self = 给自己充值，gift = 送给别人
+  final String purpose;
+  final String note;
+
+  /// pending / paid（已付款，正在生成卡）/ issued / review / cancelled / expired
+  final String status;
+  final int createdAt;
+  final int expiresIn;
+  final String? payUrl;
+
+  /// 只有本人、而且已发卡时才有。不要写进日志。
+  final String? code;
+
+  /// unused / used / expired / disabled / unknown
+  final String codeState;
+  final bool? usedSelf;
+  final String usedBy;
+  final int usedAt;
+  final String message;
+
+  bool get isGift => purpose == 'gift';
+  bool get issued => status == 'issued' && (code ?? '').isNotEmpty;
+  bool get paid => status == 'paid' || status == 'issued' || status == 'review';
+  bool get closed => status == 'cancelled' || status == 'expired';
+  bool get used => codeState == 'used';
+  DateTime get created =>
+      DateTime.fromMillisecondsSinceEpoch(createdAt * 1000);
+
+  @override
+  String toString() => 'GiftOrder($tradeNo, $status)'; // never the code
+}

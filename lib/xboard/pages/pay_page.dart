@@ -845,3 +845,32 @@ class _PayBadgeSmall extends StatelessWidget {
     );
   }
 }
+
+// ------------------------------------------------- shared with gift shop
+// 第 11 轮：礼品卡商店（gift_pages.dart）用同一套支付方式卡片 / 步骤条 / 打开收银台。
+
+Widget payMethodCard({
+  required PaymentMethod method,
+  required bool selected,
+  required bool locked,
+  required VoidCallback onTap,
+}) => _MethodCard(
+  method: method,
+  selected: selected,
+  locked: locked,
+  onTap: onTap,
+);
+
+Widget paySteps(int step) => _PaySteps(step: step);
+
+/// Opens a cashier (易支付 submit.php / BEpusdt) in the system browser.
+Future<void> openPayUrlExternal(BuildContext context, String url) async {
+  final uri = Uri.tryParse(url);
+  var ok = false;
+  if (uri != null) {
+    try {
+      ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {}
+  }
+  if (!ok && context.mounted) await openUrl(context, url);
+}

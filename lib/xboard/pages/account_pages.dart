@@ -1,5 +1,6 @@
 // 账号相关页面（第 4 轮）：登录设备、Telegram 绑定、礼品卡、邮件提醒、
 // 注销账号、外观 / 语言 / 分应用代理设置。
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
@@ -10,9 +11,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../api/models.dart';
 import '../brand_config.dart';
+import '../core/gift_shop.dart';
 import '../core/session.dart';
 import '../ui/common.dart';
 import 'flclash_extras.dart';
+import 'gift_pages.dart';
 import 'onboarding_page.dart' show showLanguagePicker;
 
 final _session = XboardSession.instance;
@@ -337,6 +340,12 @@ class _GiftCardPageState extends State<GiftCardPage> {
     super.dispose();
   }
 
+  @override
+  void initState() {
+    super.initState();
+    unawaited(GiftShop.instance.loadConfig());
+  }
+
   // Codes are pasted from the card shop: drop spaces / line breaks that come
   // along (Xboard codes never contain whitespace).
   String get _input => _code.text.replaceAll(RegExp(r'\s'), '');
@@ -407,13 +416,44 @@ class _GiftCardPageState extends State<GiftCardPage> {
           const SizedBox(height: 12),
           if (c == null) ...[
             FilledButton(onPressed: _doCheck, child: Text(tr('查询'))),
-            // Optional: where users buy balance / plan cards (发卡网).
-            if (BrandConfig.giftCardShopUrl.isNotEmpty)
-              TextButton.icon(
-                onPressed: () => openUrl(context, BrandConfig.giftCardShopUrl),
-                icon: const Icon(Icons.shopping_bag_outlined, size: 18),
-                label: Text(tr('去购买礼品卡')),
-              ),
+            // 第 11 轮：礼品卡在 App 里买（商店页「礼品卡」区域）；只有 App 内商店
+            // 没开、又填了旧的发卡网地址时，才显示跳网页的按钮。
+            ValueListenableBuilder<GiftShopConfig?>(
+              valueListenable: GiftShop.instance.config,
+              builder: (context, cfg, _) {
+                if (cfg != null && cfg.online) {
+                  return Wrap(
+                    alignment: WrapAlignment.center,
+                    children: [
+                      if (cfg.sellable)
+                      TextButton.icon(
+                        key: const ValueKey('gift-buy-in-app'),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const GiftStorePage()),
+                        ),
+                        icon: const Icon(Icons.shopping_bag_outlined, size: 18),
+                        label: Text(tr('去购买礼品卡')),
+                      ),
+                      TextButton.icon(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const MyGiftCardsPage()),
+                        ),
+                        icon: const Icon(Icons.card_giftcard_rounded, size: 18),
+                        label: Text(tr('我的礼品卡')),
+                      ),
+                    ],
+                  );
+                }
+                if (BrandConfig.giftCardShopUrl.isNotEmpty) {
+                  return TextButton.icon(
+                    onPressed: () => openUrl(context, BrandConfig.giftCardShopUrl),
+                    icon: const Icon(Icons.shopping_bag_outlined, size: 18),
+                    label: Text(tr('去购买礼品卡')),
+                  );
+                }
+                return const SizedBox.shrink();
+              },
+            ),
           ]
           else ...[
             Card(

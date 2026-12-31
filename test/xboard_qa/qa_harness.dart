@@ -13,6 +13,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:fl_clash/xboard/core/flclash_bridge.dart';
 import 'package:fl_clash/xboard/core/geodata.dart';
+import 'package:fl_clash/xboard/core/gift_shop.dart';
 import 'package:fl_clash/xboard/core/anti_block.dart' show PanelDomains;
 import 'package:fl_clash/xboard/core/net_security.dart';
 import 'package:fl_clash/xboard/core/node_catalog.dart';
@@ -320,6 +321,7 @@ Future<void> qaSetUp({Map<String, Object> prefs = const {}}) async {
   NetSecurity.debugAdapter ??= CurlAdapter(qaPort);
   FlClashBridge.qa = QaCore();
   XboardSession.instance.debugReset();
+  GiftShop.instance.debugReset();
 }
 
 /// Stop every periodic timer the singletons may have started.

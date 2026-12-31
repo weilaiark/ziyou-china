@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../api/models.dart';
 import '../brand_config.dart';
 import '../core/desktop_guide.dart';
+import '../core/gift_shop.dart';
 import '../core/keep_alive.dart' show showKeepAliveGuide;
 import '../core/session.dart';
 import '../core/telemetry.dart';
@@ -14,6 +15,7 @@ import 'update_dialog.dart';
 import 'store_page.dart' show OrdersPage;
 import 'account_pages.dart';
 import 'devices_page.dart';
+import 'gift_pages.dart' show MyGiftCardsPage;
 import 'onboarding_page.dart' show LegalDoc, openLegal;
 import 'support_pages.dart';
 
@@ -37,11 +39,13 @@ class _MeTabState extends ConsumerState<MeTab> {
   void initState() {
     super.initState();
     _session.addListener(_rebuild);
+    GiftShop.instance.config.addListener(_rebuild);
   }
 
   @override
   void dispose() {
     _session.removeListener(_rebuild);
+    GiftShop.instance.config.removeListener(_rebuild);
     super.dispose();
   }
 
@@ -129,6 +133,15 @@ class _MeTabState extends ConsumerState<MeTab> {
             color: x.danger,
             title: tr('兑换礼品卡'),
             onTap: () => _push(context, const GiftCardPage()),
+          ),
+        // 第 11 轮：App 内礼品卡商店上线后才出现
+        if (GiftShop.instance.config.value?.online == true)
+          XbTile(
+            key: const ValueKey('me-my-gift-cards'),
+            icon: Icons.card_giftcard_rounded,
+            color: x.warning,
+            title: tr('我的礼品卡'),
+            onTap: () => _push(context, const MyGiftCardsPage()),
           ),
       ]),
       XbGroup(title: tr('安全与通知'), [

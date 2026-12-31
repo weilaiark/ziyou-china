@@ -282,6 +282,21 @@ class XbKeepAlive {
     }
   }
 
+  /// 第 11 轮：系统分享面板（Android）。其他平台 / 没有 Kotlin 代码时返回 false，
+  /// 调用方改成复制到剪贴板。
+  static Future<bool> shareText(String text, {String? title}) async {
+    if (!supported) return false;
+    try {
+      return await _channel.invokeMethod<bool>('shareText', {
+            'text': text,
+            'title': title,
+          }) ??
+          false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// 打开本 App 的系统「应用详情」页（通知、电池、权限都在这里）。
   static Future<bool> openAppDetails() async {
     if (!supported) return false;

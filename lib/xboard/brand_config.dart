@@ -30,8 +30,9 @@ class BrandConfig {
   /// 客服 / Telegram 群链接（「我的」页面「联系客服」按钮）。留空则隐藏。
   static const String supportUrl = 'https://t.me/your_group';
 
-  /// 礼品卡购买地址（你的发卡网）。填了以后「我的 → 兑换礼品卡」页面会多一个
-  /// 「去购买礼品卡」按钮，用户买到卡密后回 App 兑换成余额 / 套餐。留空则不显示。
+  /// （旧，第 10 轮）外部发卡网地址。第 11 轮起礼品卡直接在 App 里卖
+  /// （见 [giftShopEnabled]），这个留空即可；只有在 App 内商店没开时，填了才会在
+  /// 「兑换礼品卡」页显示一个跳到网页的「去购买礼品卡」按钮。
   static const String giftCardShopUrl = '';
 
   /// 更多客服渠道（国内用户常用）。留空的不显示。
@@ -268,6 +269,11 @@ class BrandConfig {
 
   /// 「我的 → 兑换礼品卡」（Xboard 新版礼品卡功能，后台没建礼品卡也不影响）。
   static const bool giftCardEnabled = true;
+
+  /// 第 11 轮：App 内礼品卡商店（商店页「礼品卡」区域、「我的礼品卡」）。
+  /// 还需要部署 cloudflare-worker/giftcard-shop.js 并在后台开启销售（见
+  /// 礼品卡商店部署步骤.md）；没部署 / 没开时 App 里自动不显示，不用改这里。
+  static const bool giftShopEnabled = true;
 
   /// 「iOS 使用说明」页的一键导入小火箭（Shadowrocket）。
   /// ⚠️ 导入后，这个用户在小火箭里能看到自己的订阅链接（含节点地址）。

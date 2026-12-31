@@ -561,4 +561,54 @@ class XboardApi {
       GiftCardRedeemResult.fromJson(
         asMap(await _post('/user/gift-card/redeem', {'code': code})),
       );
+
+  // ------------------------------------------- gift card shop (round 11)
+  // giftcard-shop Worker behind api-guard: /api/v1/x/gift/*. Same signed
+  // headers + Authorization as every other call; the Worker asks the panel
+  // who the token belongs to.
+
+  Future<GiftShopConfig> giftShopConfig() async =>
+      GiftShopConfig.fromJson(asMap(await _get('/x/gift/config')));
+
+  /// [clientRef] makes double taps / network retries land on one order.
+  Future<GiftOrder> giftCreateOrder({
+    required String tierId,
+    required String method,
+    required String purpose,
+    required String clientRef,
+    String note = '',
+  }) async => GiftOrder.fromJson(
+    asMap(
+      await _post('/x/gift/order', {
+        'tier_id': tierId,
+        'method': method,
+        'purpose': purpose,
+        'client_ref': clientRef,
+        if (note.isNotEmpty) 'note': note,
+      }),
+    ),
+  );
+
+  Future<GiftOrder> giftOrder(String tradeNo, {bool refresh = false}) async =>
+      GiftOrder.fromJson(
+        asMap(
+          await _get('/x/gift/order', {
+            'trade_no': tradeNo,
+            if (refresh) 'refresh': '1',
+          }),
+        ),
+      );
+
+  Future<List<GiftOrder>> giftOrders({int page = 1}) async =>
+      asList(await _get('/x/gift/orders', {'page': page}))
+          .map((e) => GiftOrder.fromJson(asMap(e)))
+          .toList();
+
+  Future<GiftOrder> giftCancel(String tradeNo) async => GiftOrder.fromJson(
+    asMap(await _post('/x/gift/cancel', {'trade_no': tradeNo})),
+  );
+
+  /// Hint after redeeming our own card (saves the Worker one lookup).
+  Future<void> giftRedeemed(String tradeNo) =>
+      _post('/x/gift/redeemed', {'trade_no': tradeNo});
 }

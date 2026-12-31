@@ -73,6 +73,19 @@ class XboardKeepAlivePlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Ac
             "notify" -> result.success(notify(call))
             // 第 7 轮：SIM 卡国家（不需要任何权限），只在系统语言 App 不支持时用来猜语言
             "simCountry" -> result.success(simCountry())
+            // 第 11 轮：礼品卡「分享给朋友」——系统分享面板（微信 / QQ / Telegram …）
+            "shareText" -> result.success(
+                start(
+                    Intent.createChooser(
+                        Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_TEXT, call.argument<String>("text") ?: "")
+                            call.argument<String>("subject")?.let { putExtra(Intent.EXTRA_SUBJECT, it) }
+                        },
+                        call.argument<String>("title"),
+                    ),
+                ),
+            )
             else -> result.notImplemented()
         }
     }

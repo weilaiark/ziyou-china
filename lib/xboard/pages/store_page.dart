@@ -5,6 +5,7 @@ import '../api/xboard_api.dart' show XboardException;
 import '../core/node_catalog.dart';
 import '../core/session.dart';
 import '../ui/common.dart';
+import 'gift_pages.dart';
 import 'pay_page.dart';
 
 final _api = XboardSession.instance.api;
@@ -65,7 +66,17 @@ class StoreTab extends StatelessWidget {
         load: _api.plans,
         builder: (context, plans, _) {
           final visible = plans.where((p) => p.sell || p.renew).toList();
-          if (visible.isEmpty) return EmptyHint(tr('暂时没有可购买的套餐'));
+          if (visible.isEmpty) {
+            // 第 11 轮：没有套餐时礼品卡区域照样显示
+            return ListView(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+              children: [
+                const SizedBox(height: 72),
+                XbEmpty(icon: Icons.inbox_outlined, title: tr('暂时没有可购买的套餐')),
+                const GiftShopSection(),
+              ],
+            );
+          }
           return _StoreBody(plans: visible);
         },
       ),
@@ -150,9 +161,11 @@ class _StoreBodyState extends State<_StoreBody> {
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-            itemCount: widget.plans.length,
+            itemCount: widget.plans.length + 1,
             separatorBuilder: (_, _) => const SizedBox(height: 14),
             itemBuilder: (context, i) {
+              // 第 11 轮：最后是礼品卡区域（商店没开时是空的）
+              if (i == widget.plans.length) return const GiftShopSection();
               final p = widget.plans[i];
               return _PlanCard(
                 plan: p,
