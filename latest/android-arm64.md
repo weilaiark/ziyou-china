@@ -1,8 +1,8 @@
-# android-arm64: cancelled
+# android-arm64: success
 
-- commit: 4d6cabd23c58fdf989f310d05cacac48670da2ed
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52979048586 (attempt 1)
-- time: 2026-12-31T14:35:37Z
+- commit: 7fb2dac0ca31e0b997d0a06e67e4079ca8afa0c9
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52982859188 (attempt 1)
+- time: 2026-12-31T15:32:38Z
 
 ## steps
 ```
@@ -17,8 +17,8 @@ go: success
 deps: success
 ca: success
 geo: success
-package: cancelled
-upload: skipped
+package: success
+upload: success
 ```
 
 ## deps (exit 0, 73 lines)
@@ -40,471 +40,279 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## package (exit running, 34065 lines)
-
-### error lines
+## package (exit 0, 41380 lines)
 ```
-175:[  +22 ms] Top-level Gradle build file not found, skipping migration of task "clean".
-177:[        ] CMake project not found, skipping support Android 15 16k page size migration.
-303:[ +100 ms] Downloading https://plugins.gradle.org/m2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom to /home/runner/.gradle/.tmp/gradle_download13841098383303751113bin
-304:[        ] Downloading https://plugins.gradle.org/m2/com/google/errorprone/error_prone_parent/2.27.0/error_prone_parent-2.27.0.pom to /home/runner/.gradle/.tmp/gradle_download1222724046086626556bin
-328:[        ] Downloading https://plugins.gradle.org/m2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.jar to /home/runner/.gradle/.tmp/gradle_download2260627902552350831bin
-395:[        ] Caching disabled for InstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.27.0/91b2c29d8a6148b5e2e4930f070d4840e2e48e34/error_prone_annotations-2.27.0.jar because:
-740:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.27.0/91b2c29d8a6148b5e2e4930f070d4840e2e48e34/error_prone_annotations-2.27.0.jar because:
-752:[        ] Caching disabled for ExternalDependencyInstrumentingArtifactTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.27.0/91b2c29d8a6148b5e2e4930f070d4840e2e48e34/error_prone_annotations-2.27.0.jar because:
-765:[+3496 ms] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
-784:[        ] Skipping task ':gradle:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
-1021:[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
-1022:[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
-1023:[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
-1024:[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/java', not found
-1047:[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/src/main/resources', not found
-1094:[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/build/classes/java/main', not found
-1095:[        ] file or directory '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/packages/flutter_tools/gradle/build/classes/groovy/main', not found
-1292:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.3.1/error_prone_annotations-2.3.1.pom]
-1301:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.3.1/error_prone_annotations-2.3.1.pom to /home/runner/.gradle/.tmp/gradle_download2450878999155249155bin
-1304:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.3.1/error_prone_parent-2.3.1.pom]
-1307:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.3.1/error_prone_parent-2.3.1.pom to /home/runner/.gradle/.tmp/gradle_download10677140626565757475bin
-1312:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.18.0/error_prone_annotations-2.18.0.pom]
-1313:[  +99 ms] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.18.0/error_prone_annotations-2.18.0.pom to /home/runner/.gradle/.tmp/gradle_download186742526756682197bin
-1314:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.18.0/error_prone_parent-2.18.0.pom]
-1315:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.18.0/error_prone_parent-2.18.0.pom to /home/runner/.gradle/.tmp/gradle_download15732404749611142503bin
-1322:[        ] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom]
-1323:[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom, /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.27.0/85103026aa50b0e4efafee8f486e3ecd9ebfde31/error_prone_annotations-2.27.0.pom]
-1324:[        ] Resource missing. [HTTP HEAD: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.27.0/error_prone_parent-2.27.0.pom]
-1325:[        ] Found locally available resource with matching checksum: [https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.27.0/error_prone_parent-2.27.0.pom, /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_parent/2.27.0/336f77abf2668b10cae4ab136ea0c8258875de00/error_prone_parent-2.27.0.pom]
-1354:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.pom]
-1355:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.pom to /home/runner/.gradle/.tmp/gradle_download4195363700828118121bin
-1356:[  +99 ms] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.36.0/error_prone_parent-2.36.0.pom]
-1357:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.36.0/error_prone_parent-2.36.0.pom to /home/runner/.gradle/.tmp/gradle_download17604775432668876379bin
-1469:[  +99 ms] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar to /home/runner/.gradle/.tmp/gradle_download4340794652451575348bin
-1737:[        ] Caching disabled for InstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.36.0/227d4d4957ccc3dc5761bd897e3a0ee587e750a7/error_prone_annotations-2.36.0.jar because:
-3066:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.36.0/227d4d4957ccc3dc5761bd897e3a0ee587e750a7/error_prone_annotations-2.36.0.jar because:
-3081:[        ] Caching disabled for ExternalDependencyInstrumentingArtifactTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.36.0/227d4d4957ccc3dc5761bd897e3a0ee587e750a7/error_prone_annotations-2.36.0.jar because:
-3606:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.11.0/error_prone_annotations-2.11.0.pom]
-3607:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.11.0/error_prone_annotations-2.11.0.pom to /home/runner/.gradle/.tmp/gradle_download6779462785741365936bin
-3608:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.11.0/error_prone_parent-2.11.0.pom]
-3609:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.11.0/error_prone_parent-2.11.0.pom to /home/runner/.gradle/.tmp/gradle_download3564410393407070234bin
-3783:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.18.0/error_prone_annotations-2.18.0.jar to /home/runner/.gradle/.tmp/gradle_download4846291644198361694bin
-4069:[        ] Caching disabled for InstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar because:
-5638:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar because:
-5647:[        ] Caching disabled for ExternalDependencyInstrumentingArtifactTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar because:
-7025:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.36.0/227d4d4957ccc3dc5761bd897e3a0ee587e750a7/error_prone_annotations-2.36.0.jar because:
-7416:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.30.0/error_prone_annotations-2.30.0.pom]
-7417:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.30.0/error_prone_annotations-2.30.0.pom to /home/runner/.gradle/.tmp/gradle_download12254103443137798014bin
-7418:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.30.0/error_prone_parent-2.30.0.pom]
-7419:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.30.0/error_prone_parent-2.30.0.pom to /home/runner/.gradle/.tmp/gradle_download12549580861519164533bin
-7535:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.30.0/error_prone_annotations-2.30.0.jar to /home/runner/.gradle/.tmp/gradle_download7683903005808446040bin
-7731:[        ] Caching disabled for InstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.30.0/ff171acb7fb9cbe2b9f50b391e1d52459d30ee62/error_prone_annotations-2.30.0.jar because:
-8985:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.30.0/ff171acb7fb9cbe2b9f50b391e1d52459d30ee62/error_prone_annotations-2.30.0.jar because:
-8991:[        ] Caching disabled for ExternalDependencyInstrumentingArtifactTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.30.0/ff171acb7fb9cbe2b9f50b391e1d52459d30ee62/error_prone_annotations-2.30.0.jar because:
-10464:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.30.0/ff171acb7fb9cbe2b9f50b391e1d52459d30ee62/error_prone_annotations-2.30.0.jar because:
-11876:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.36.0/227d4d4957ccc3dc5761bd897e3a0ee587e750a7/error_prone_annotations-2.36.0.jar because:
-13945:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.30.0/ff171acb7fb9cbe2b9f50b391e1d52459d30ee62/error_prone_annotations-2.30.0.jar because:
-15401:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.30.0/ff171acb7fb9cbe2b9f50b391e1d52459d30ee62/error_prone_annotations-2.30.0.jar because:
-16641:[        ] Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.30.0/ff171acb7fb9cbe2b9f50b391e1d52459d30ee62/error_prone_annotations-2.30.0.jar because:
-17313:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/baselineProfiles', not found
-17314:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/baselineProfiles', not found
-17904:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-17905:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-17906:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
-17910:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-17911:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-17912:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
-17913:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-17914:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-17915:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-17916:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-17917:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
-17918:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-17919:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18022:[+1393 ms] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18023:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18024:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
-18025:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18026:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18033:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18034:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18035:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18036:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18037:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
-18038:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
-18039:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18040:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18041:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18042:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18043:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18044:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18045:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
-18046:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18047:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18048:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18049:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18050:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18051:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18052:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18053:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
-18054:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
-18055:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18056:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18057:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18058:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18059:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18060:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18061:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18062:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18063:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
-18064:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
-18065:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18066:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18067:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18068:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18069:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18070:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18071:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18072:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18073:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
-18074:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/kotlin', not found
-18075:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18076:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/main/java', not found
-18077:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18078:[        ] file or directory '/home/runner/.pub-cache/hosted/pub.dev/android_file_picker-2.3.0/android/src/release/java', not found
-18326:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
-18327:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18328:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
-18329:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18330:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
-18331:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18332:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
-18333:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18342:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.pom]
-18343:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.pom to /home/runner/.gradle/.tmp/gradle_download6601353661094169370bin
-18344:[        ] Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.48.0/error_prone_parent-2.48.0.pom]
-18345:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.48.0/error_prone_parent-2.48.0.pom to /home/runner/.gradle/.tmp/gradle_download9775345975887124610bin
-18367:[        ] Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar to /home/runner/.gradle/.tmp/gradle_download3426634272712001377bin
-18368:[        ] Caching disabled for IdentityTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.48.0/bbe30942a31d1778c74cb272321267eca82dc708/error_prone_annotations-2.48.0.jar because:
-18388:[        ] Caching disabled for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.48.0/bbe30942a31d1778c74cb272321267eca82dc708/error_prone_annotations-2.48.0.jar because:
-18390:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
-18391:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18392:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
-18393:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18400:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
-18401:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
-18402:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18403:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18404:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
-18405:[   +3 ms] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
-18406:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18407:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18408:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
-18409:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18410:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
-18411:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18412:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
-18413:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
-18414:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18415:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18416:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
-18417:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
-18418:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18419:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18420:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
-18421:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
-18422:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18423:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18424:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
-18425:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
-18426:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18427:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18428:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
-18429:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/main/kotlin', not found
-18430:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18431:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18432:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
-18433:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/kotlin', not found
-18434:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18435:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/android/common/src/release/java', not found
-18444:[   +2 ms] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/main/java', not found
-18445:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/release/java', not found
-18446:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/release/kotlin', not found
-18447:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/main/java', not found
-18448:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/release/java', not found
-18449:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/main/java', not found
-18450:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/release/java', not found
-18451:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/release/kotlin', not found
-18452:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/main/java', not found
-18453:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/release/java', not found
-18764:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/main/java', not found
-18765:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/release/java', not found
-18766:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/release/kotlin', not found
-18767:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/main/java', not found
-18768:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/release/java', not found
-18775:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/main/java', not found
-18776:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/main/java', not found
-18777:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/release/java', not found
-18778:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/release/java', not found
-18779:[        ] file or directory '/home/runner/work/ziyou-china/ziyou-china/plugins/dynamic_color/android/src/release/kotlin', not found
-grep: write error: Broken pipe
-grep: write error: Broken pipe
+[        ] [Incubating] Problems report is available at: file:///home/runner/work/ziyou-china/ziyou-china/build/reports/problems/problems-report.html
+[        ] Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+[        ] You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+[        ] For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+[  +97 ms] BUILD SUCCESSFUL in 17m 12s
+[        ] 720 actionable tasks: 720 executed
+[ +381 ms] Running Gradle task 'assembleRelease'... (completed in 1033.2s)
+[  +24 ms] Calculate SHA1: LocalDirectory: '/home/runner/work/ziyou-china/ziyou-china/build/app/outputs/flutter-apk'/app-arm64-v8a-release.apk
+[ +426 ms] ✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-release.apk (51.0MB)
+[  +14 ms] "flutter apk" took 1,034,297ms.
+[   +7 ms] Running 2 shutdown hooks
+[   +2 ms] Shutdown hooks complete
+[   +1 ms] exiting with code 0
+# copy app-arm64-v8a-release.apk from build/app/outputs/flutter-apk into /home/runner/work/ziyou-china/ziyou-china/dist
+4adc6f8767ee333f68959ea09090cccf30e05f46285e07234c1e13cfc2a87685  FlClash-0.9.7-nightly.20261231.7fb2dac-android-arm64.apk
 ```
 
-### last 250 lines
+## perf (exit 0, 112 lines)
 ```
-[ +799 ms]    Compiling rustls v0.23.46 (/home/runner/work/ziyou-china/ziyou-china/concord/vendor/rustls)
-[        ]    Compiling base64 v0.23.1
-[ +401 ms]    Compiling mime v0.3.17
-[ +198 ms]    Compiling untrusted v0.9.0
-[        ]    Compiling litemap v0.8.3
-[  +99 ms]    Compiling utf_types v1.0.0
-[ +199 ms]    Compiling writeable v0.6.4
-[ +100 ms]    Compiling icu_locale_core v2.4.0
-[ +100 ms]    Compiling utf8_iter v1.1.0
-[ +400 ms]    Compiling rust-embed-utils v8.13.0
-[  +99 ms]    Compiling potential_utf v0.1.6
-[  +99 ms]    Compiling zerotrie v0.2.5
-[ +300 ms]    Compiling icu_normalizer_data v2.4.0
-[ +100 ms]    Compiling icu_properties_data v2.4.0
-[ +101 ms]    Compiling icu_provider v2.4.0
-[ +198 ms]    Compiling icu_collections v2.4.0
-[ +199 ms]    Compiling rust-embed-impl v8.13.0
-[ +299 ms]    Compiling sha3 v0.12.0
-[   +3 ms]    Compiling shake v0.1.0
-[        ]    Compiling chacha20poly1305 v0.11.0
-[  +96 ms]    Compiling toml v0.5.11
-[ +200 ms]    Compiling basic-toml v0.1.10
-[ +300 ms]    Compiling type-map v0.5.1
-[ +101 ms]    Compiling arc-swap v1.9.3
-[ +100 ms]    Compiling module-lattice v0.2.4
-[  +98 ms]    Compiling kem v0.3.0
-[ +100 ms]    Compiling fslock v0.2.1
-[   +1 ms]    Compiling aho-corasick v1.1.5
-[ +101 ms]    Compiling boring-sys v5.4.0
-[+3001 ms]    Compiling ml-kem v0.3.4
-[+1095 ms]    Compiling intl-memoizer v0.5.3
-[ +200 ms]    Compiling find-crate v0.6.3
-[  +99 ms]    Compiling i18n-config v0.4.8
-[ +800 ms]    Compiling fluent-syntax v0.12.0
-[ +300 ms]    Compiling p521 v0.14.1
-[ +999 ms]    Compiling p384 v0.14.0
-[+2000 ms]    Compiling p256 v0.14.0
-[ +300 ms]    Compiling x25519-dalek v3.0.0
-[ +200 ms]    Compiling fluent-langneg v0.13.1
-[ +100 ms]    Compiling intl_pluralrules v7.0.2
-[ +201 ms]    Compiling self_cell v1.3.0
-[ +198 ms]    Compiling hex v0.4.3
-[ +199 ms]    Compiling fluent-bundle v0.16.0
-[ +400 ms]    Compiling icu_properties v2.4.0
-[        ]    Compiling icu_normalizer v2.4.0
-[ +200 ms]    Compiling i18n-embed-impl v0.8.4
-[ +899 ms]    Compiling num-integer v0.1.47
-[ +300 ms]    Compiling foreign-types-macros v0.2.4
-[        ]    Compiling pin-project-internal v1.1.13
-[ +101 ms]    Compiling memoffset v0.9.1
-[  +98 ms]    Compiling foreign-types-shared v0.3.1
-[        ]    Compiling crc32fast v1.5.3
-[ +199 ms]    Compiling data-encoding v2.11.1
-[ +102 ms]    Compiling pin-project v1.1.13
-[ +997 ms]    Compiling foreign-types v0.5.0
-[ +299 ms]    Compiling idna_adapter v1.2.2
-[ +199 ms]    Compiling fluent v0.17.0
-[ +200 ms]    Compiling x-wing v0.1.1
-[ +301 ms]    Compiling rust-embed v8.13.0
-[        ]    Compiling turboshake v0.7.1
-[  +98 ms]    Compiling quinn-udp v0.5.16
-[ +400 ms]    Compiling nix v0.31.4
-[ +102 ms]    Compiling form_urlencoded v1.2.3
-[  +97 ms]    Compiling openssl-macros v0.1.1
-[ +100 ms]    Compiling synstructure v0.13.2
-[        ]    Compiling proc-macro-error-attr3 v3.1.1
-[ +101 ms]    Compiling alloc-no-stdlib v3.0.0
-[        ]    Compiling adler2 v2.0.1
-[  +98 ms]    Compiling simd-adler32 v0.3.10
-[  +99 ms]    Compiling tinyvec v1.13.3
-[ +100 ms]    Compiling asn1-rs-derive v0.6.0
-[ +100 ms]    Compiling miniz_oxide v0.9.1
-[ +300 ms]    Compiling alloc-stdlib v0.3.0
-[        ]    Compiling proc-macro-error3 v3.1.1
-[  +99 ms]    Compiling i18n-embed v0.16.0
-[ +500 ms]    Compiling hpke v0.15.2
-[  +99 ms]    Compiling idna v1.1.0
-[+1001 ms]    Compiling rusticata-macros v4.1.0
-[ +602 ms]    Compiling cookie-factory v0.3.3
-[ +296 ms]    Compiling quinn v0.11.12 (/home/runner/work/ziyou-china/ziyou-china/concord/vendor/quinn)
-[ +399 ms]    Compiling sha1 v0.11.0
-[ +400 ms]    Compiling blake2 v0.11.0
-[ +299 ms]    Compiling secrecy v0.10.3
-[ +100 ms]    Compiling asn1-rs-impl v0.2.0
-[ +100 ms]    Compiling nom v8.0.0
-[ +500 ms]    Compiling rand_pcg v0.10.2
-[  +99 ms]    Compiling ipnetwork v0.21.1
-[ +200 ms]    Compiling bit-vec v0.8.0
-[ +199 ms]    Compiling bech32 v0.12.0
-[ +600 ms]    Compiling strsim v0.11.1
-[ +200 ms]    Compiling io_tee v0.1.1
-[        ]    Compiling lru-slab v0.1.3
-[ +100 ms]    Compiling age-core v0.13.0
-[        ]    Compiling i18n-embed-fl v0.10.1
-[ +400 ms]    Compiling bit-set v0.8.0
-[        ]    Compiling asn1-rs v0.7.2
-[ +299 ms]    Compiling flate2 v1.1.10
-[+2800 ms]    Compiling rustls-webpki v0.103.16
-[        ]    Compiling url v2.5.9
-[+1099 ms]    Compiling brotli-decompressor v6.2.0
-[ +502 ms]    Compiling num-bigint v0.4.8
-[+1797 ms]    Compiling quinn-proto v0.11.19 (/home/runner/work/ziyou-china/ziyou-china/concord/vendor/quinn-proto)
-[ +602 ms]    Compiling tokio-rustls v0.26.6
-[  +97 ms]    Compiling jni-macros v0.22.4
-[ +100 ms]    Compiling oid-registry v0.8.1
-[  +99 ms]    Compiling byteorder v1.5.0
-[ +100 ms]    Compiling arraydeque v0.5.1
-[  +99 ms]    Compiling simdutf8 v0.1.5
-[ +200 ms]    Compiling lazy_static v1.5.1
-[ +100 ms]    Compiling simd_cesu8 v1.2.0
-[  +99 ms]    Compiling granit-parser v2.0.0
-[+3599 ms]    Compiling age v0.13.0
-[+2300 ms]    Compiling fancy-regex v0.20.0
-[+3099 ms]    Compiling jni v0.22.4
-[ +100 ms]    Compiling ssh-encoding v0.3.0
-[ +600 ms]    Compiling jni-sys-macros v0.4.1
-[ +499 ms]    Compiling blake3 v1.8.7
-[ +301 ms]    Compiling crossbeam-utils v0.8.23
-[  +98 ms]    Compiling ryu v1.0.23
-[ +100 ms]    Compiling ipnet v2.12.2
-[ +201 ms]    Compiling constant_time_eq v0.4.2
-[ +298 ms]    Compiling fastrand v2.5.0
-[ +399 ms]    Compiling base64 v0.22.1
-[ +300 ms]    Compiling h3 v0.0.8 (/home/runner/work/ziyou-china/ziyou-china/concord/vendor/h3)
-[ +899 ms]    Compiling jni-sys v0.4.1
-[ +300 ms]    Compiling concord-config v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/config)
-[+2801 ms]    Compiling blowfish v0.10.0
-[ +198 ms]    Compiling der-parser v10.0.0
-[ +900 ms]    Compiling ed25519 v3.0.0
-[ +601 ms]    Compiling hyper-util v0.1.21
-[ +198 ms]    Compiling http-body-util v0.1.5
-[ +100 ms]    Compiling eyre v0.6.14
-[ +100 ms]    Compiling combine v4.6.9
-[ +101 ms]    Compiling libloading v0.9.0
-[ +298 ms]    Compiling zerocopy v0.8.63
-[ +101 ms]    Compiling arrayvec v0.7.8
-[+1298 ms]    Compiling concord-dylib v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/dylib)
-[ +699 ms]    Compiling ed25519-dalek v3.0.0
-[ +599 ms]    Compiling x509-parser v0.18.1
-[+8000 ms]    Compiling bcrypt-pbkdf v0.11.0
-[ +300 ms]    Compiling h3-quinn v0.0.10 (/home/runner/work/ziyou-china/ziyou-china/concord/vendor/h3-quinn)
-[+1399 ms]    Compiling ssh-cipher v0.3.0
-[+1799 ms]    Compiling argon2 v0.6.0
-[ +700 ms]    Compiling pem v4.0.0
-[ +301 ms]    Compiling yasna v0.6.0
-[ +399 ms]    Compiling aes-gcm-siv v0.12.1
-[ +199 ms]    Compiling ccm v0.6.1
-[ +300 ms]    Compiling camellia v0.2.1
-[ +200 ms]    Compiling sm4 v0.6.0
-[ +200 ms]    Compiling md-5 v0.11.0
-[ +201 ms]    Compiling zerocopy-derive v0.8.63
-[        ]    Compiling typed-builder-macro v0.21.2
-[+1497 ms]    Compiling dynosaur_derive v0.3.1
-[ +999 ms]    Compiling hashbrown v0.14.5
-[ +103 ms]    Compiling ip_network_table-deps-treebitmap v0.5.0
-[ +296 ms]    Compiling rustix v1.1.6
-[ +300 ms]    Compiling ip_network v0.4.1
-[+1201 ms]    Compiling dyn-clone v1.0.20
-[  +98 ms]    Compiling anyhow v1.0.104
-[ +101 ms]    Compiling indenter v0.3.4
-[ +697 ms]    Compiling dashmap v6.2.1
-[ +400 ms]    Compiling ip_network_table v0.2.0
-[ +201 ms]    Compiling dynosaur v0.3.1
-[        ]    Compiling enum_dispatch v0.3.13
-[ +998 ms]    Compiling typed-builder v0.21.2
-[  +99 ms]    Compiling shadowsocks-crypto v0.8.0
-[+3600 ms]    Compiling rcgen v0.14.10
-[+2100 ms]    Compiling ssh-key v0.7.0-rc.11
-[ +799 ms]    Compiling hickory-proto v0.26.3
-[+7099 ms]    Compiling serde_urlencoded v0.7.1
-[ +401 ms]    Compiling russh-cryptovec v0.62.0
-[ +298 ms]    Compiling concord-quic v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/quic)
-[+1100 ms]    Compiling tokio-tfo v0.4.3
-[ +499 ms]    Compiling num-bigint v0.5.1
-[+2100 ms]    Compiling rquickjs-sys v0.14.0
-[+1599 ms]    Compiling concord-netstack v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/netstack)
-[+1000 ms]    Compiling generic-array v1.4.5
-[ +399 ms]    Compiling sendfd v0.4.5
-[ +200 ms]    Compiling russh-util v0.52.0
-[ +102 ms]    Compiling sealed v0.7.0
-[ +297 ms]    Compiling bitfield-struct v0.12.1
-[ +999 ms]    Compiling trait-variant v0.1.3
-[ +399 ms]    Compiling delegate v0.13.5
-[ +702 ms]    Compiling spin v0.12.3
-[ +297 ms]    Compiling lru_time_cache v0.11.11
-[ +300 ms]    Compiling concord-easytier-abi v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/easytier-abi)
-[ +100 ms]    Compiling libm v0.2.16
-[ +199 ms]    Compiling byte_string v1.0.0
-[  +99 ms]    Compiling hex-literal v1.1.0
-[ +100 ms]    Compiling linux-raw-sys v0.12.1
-[ +299 ms]    Compiling ref-cast v1.0.27
-[  +99 ms]    Compiling duplicate v2.0.1
-[ +400 ms]    Compiling md5 v0.8.1
-[  +99 ms]    Compiling gotatun v0.10.2 (/home/runner/work/ziyou-china/ziyou-china/concord/vendor/gotatun)
-[        ]    Compiling russh v0.65.1
-[+3300 ms]    Compiling shadowsocks v1.25.0 (/home/runner/work/ziyou-china/ziyou-china/concord/vendor/shadowsocks)
-[ +899 ms]    Compiling concord-easytier-host v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/easytier-host)
-[+2399 ms]    Compiling concord-net v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/net)
-[+1699 ms]    Compiling lzokay-native v0.2.1
-[  +99 ms]    Compiling itertools v0.14.0
-[        ]    Compiling ref-cast-impl v1.0.27
-[ +200 ms]    Compiling serde_derive_internals v0.30.0
-[ +399 ms]    Compiling jiff-core v0.1.8
-[  +99 ms]    Compiling typed-arena v2.0.2
-[        ]    Compiling jaq-core v3.1.2
-[ +799 ms]    Compiling jiff v0.2.46
-[ +501 ms]    Compiling prost-derive v0.14.4
-[ +598 ms]    Compiling schemars_derive v1.2.3
-[+1600 ms]    Compiling concord-tsnet v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/tsnet)
-[ +400 ms]    Compiling bstr v1.13.1
-[ +899 ms]    Compiling urlencoding v2.1.3
-[ +100 ms]    Compiling tun-rs v2.8.16 (/home/runner/work/ziyou-china/ziyou-china/concord/vendor/tun-rs)
-[ +100 ms]    Compiling regex-bites v0.1.6
-[ +999 ms]    Compiling jaq-std v3.0.4
-[ +499 ms]    Compiling schemars v1.2.3
-[+3099 ms]    Compiling prost v0.14.4
-[ +499 ms]    Compiling maxminddb v0.32.0
-[+1500 ms]    Compiling getifaddrs v0.6.2
-[  +99 ms]    Compiling boring v5.4.0 (/home/runner/work/ziyou-china/ziyou-china/concord/vendor/boring)
-[ +600 ms]    Compiling concord-tun v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/tun)
-[ +200 ms]    Compiling foldhash v0.1.5
-[  +99 ms]    Compiling hifijson v0.5.0
-[ +500 ms]    Compiling jaq-json v2.0.3
-[+5099 ms]    Compiling tokio-boring v5.3.0
-[ +206 ms]    Compiling concord-tls v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/tls)
-[+1995 ms]    Compiling concord-rules v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/rules)
-[+9798 ms]    Compiling concord-transport v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/transport)
-[+12300 ms]    Compiling concord-proxy v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/proxy)
-[+4199 ms]    Compiling rquickjs-core v0.14.0
-[+2301 ms]    Compiling concord-download v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/download)
-[+1398 ms]    Compiling rquickjs v0.14.0
-[        ]    Compiling concord-dns v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/dns)
-[+17502 ms]    Compiling concord-proto v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/proto)
-[+4397 ms]    Compiling sharded-slab v0.1.7
-[ +400 ms]    Compiling concord-inbound v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/inbound)
-[+3499 ms]    Compiling concord-mitm v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/mitm)
-[+4699 ms]    Compiling thread_local v1.1.10
-[ +200 ms]    Compiling tracing-subscriber v0.3.23
-[ +299 ms]    Compiling tungstenite v0.30.0
-[+1399 ms]    Compiling tokio-tungstenite v0.30.0
-[ +100 ms]    Compiling concord-android v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/bins/android)
-[+3801 ms]    Compiling concord-group v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/group)
-[        ]    Compiling concord-mesh v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/mesh)
-[+20298 ms]    Compiling concord-tunnel v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/tunnel)
-[+9600 ms]    Compiling concord-engine v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/engine)
-[+12599 ms]    Compiling concord-api v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/api)
-[+2699 ms]    Compiling concord-rpc v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/rpc)
-[ +800 ms]    Compiling concord-ffi v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/ffi)
-[+3800 ms]    Compiling concord-controller v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/controller)
-[+10101 ms]    Compiling concord-embed v0.1.0 (/home/runner/work/ziyou-china/ziyou-china/concord/crates/embed)
+BUILD FAILED in 28s
+Running Gradle task 'assembleProfile'...                           29.0s
+Gradle task assembleProfile failed with exit code 1
+[perf +809s] cold start (before) skipped
+[perf +809s] sdk: Unzipping emulator... [#########################################################] 100% ( 851.6 MB/ 851.6 MB) ETA: -----  Unzipping system-images/android-34/google_apis/x86_64... [######################] 100% (   4.2 GB/   4.2 GB) ETA: -----  exit 0 
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+[perf +858s] emulator booted at +858s
+8787
+[perf +1113s] perf B1: done in 218s, starts=2
+[perf +1301s] perf B2: done in 182s, starts=1
+[perf +1484s] perf B3: done in 177s, starts=1
+[perf +1565s] cold start runs done
+[perf +1565s] emulator part done at +1565s
+[perf +1670s] build profile-arm64 ok in 105s (73M)
+```
+
+## perf (Android emulator, profile build)
+
+```
+kvm ok (crw-rw-rw- 1 root kvm 10, 232 Dec 31 15:05 /dev/kvm)
+build perf-test-B ok in 602s (68M)
+build app-B ok in 99s (81M)
+build perf-test-A FAILED after 27s
+before build failed
+build app-A FAILED after 30s
+cold start (before) skipped
+sdk: Unzipping emulator... [#########################################################] 100% ( 851.6 MB/ 851.6 MB) ETA: -----  Unzipping system-images/android-34/google_apis/x86_64... [######################] 100% (   4.2 GB/   4.2 GB) ETA: -----  exit 0 
+emulator booted at +858s
+perf B1: done in 218s, starts=2
+perf B2: done in 182s, starts=1
+perf B3: done in 177s, starts=1
+cold start runs done
+emulator part done at +1565s
+build profile-arm64 ok in 105s (73M)
+Physical size: 720x1560
+Physical density: 320
+14
+  refresh-rate              : 60.00 Hz
+```
+
+Median of the passes. ms per frame: build = UI thread, raster = GPU thread (SwiftShader software rendering here). A = before, B = after.
+
+| scenario | build p90 A→B | build p99 A→B | build max A→B | raster p90 A→B | raster max A→B | >16.7 ms % A→B | >33 ms frames A→B | errors |
+|---|---|---|---|---|---|---|---|---|
+| login_to_home | None → 12.4 | None → 81.1 | None → 81.1 | None → 75.4 | None → 214.1 | None → 100.0 | None → 27 |  |
+| tabs_first_switch | None → 9.9 | None → 19.6 | None → 22.6 | None → 99.1 | None → 593.6 | None → 100.0 | None → 67 |  |
+| tabs_repeat_switch | None → 11.1 | None → 30.0 | None → 48.7 | None → 80.9 | None → 111.6 | None → 100.0 | None → 160 |  |
+| connect_animation | None → 8.0 | None → 39.0 | None → 48.0 | None → 68.2 | None → 188.9 | None → 100.0 | None → 92 |  |
+| home_connected_idle | None → 9.8 | None → 20.6 | None → 24.1 | None → 66.2 | None → 78.1 | None → 100.0 | None → 92 |  |
+| node_sheet_open_fling_close | None → 20.2 | None → 41.5 | None → 69.0 | None → 79.3 | None → 201.1 | None → 100.0 | None → 198 |  |
+| unlock_sheet | None → 18.6 | None → 53.0 | None → 68.9 | None → 83.6 | None → 134.0 | None → 100.0 | None → 138 |  |
+| notice_dialog | None → 11.3 | None → 28.0 | None → 38.6 | None → 80.6 | None → 247.2 | None → 100.0 | None → 62 |  |
+| store_scroll | None → 7.8 | None → 26.4 | None → 55.8 | None → 80.1 | None → 251.9 | None → 100.0 | None → 104 |  |
+| pay_page_qr_countdown | None → 7.2 | None → 42.1 | None → 55.4 | None → 79.3 | None → 287.4 | None → 100.0 | None → 145 | 2 |
+| discover_grid_scroll | None → 15.4 | None → 34.0 | None → 42.0 | None → 90.4 | None → 125.2 | None → 100.0 | None → 167 |  |
+| me_scroll | None → 8.4 | None → 29.0 | None → 78.1 | None → 96.7 | None → 125.6 | None → 100.0 | None → 109 |  |
+| orders_list | None → 12.7 | None → 22.4 | None → 26.7 | None → 88.6 | None → 147.2 | None → 100.0 | None → 154 |  |
+| tickets_list | None → 11.9 | None → 25.4 | None → 32.0 | None → 90.4 | None → 139.6 | None → 100.0 | None → 146 |  |
+| knowledge_list | None → 10.3 | None → 27.0 | None → 44.2 | None → 78.1 | None → 149.6 | None → 100.0 | None → 163 |  |
+| traffic_log | None → 12.4 | None → 30.6 | None → 58.5 | None → 87.2 | None → 136.3 | None → 100.0 | None → 151 |  |
+| theme_switch | None → 21.1 | None → 47.1 | None → 59.0 | None → 62.4 | None → 79.1 | None → 100.0 | None → 61 |  |
+| language_switch | None → 22.6 | None → 73.8 | None → 85.3 | None → 66.8 | None → 82.0 | None → 100.0 | None → 73 |  |
+| wide_layout_resize | None → 47.6 | None → 116.2 | None → 123.2 | None → 76.5 | None → 101.0 | None → 100.0 | None → 121 |  |
+
+All passes (build avg/p90/p99/max | raster avg/p90/p99/max | frames):
+```
+B1 login_to_home                  0.32/  0.32/  0.32/  0.32 |  48.96/ 48.96/ 48.96/ 48.96 |    1
+B2 login_to_home                 14.18/ 39.05/ 81.81/ 81.81 |  79.41/ 92.34/238.38/238.38 |   27
+B3 login_to_home                   9.1/ 12.36/ 81.14/ 81.14 |   71.8/ 75.41/214.14/214.14 |   29
+B1 tabs_first_switch              5.31/ 12.59/ 61.86/ 61.86 | 130.58/ 191.9/1054.98/1054.98 |   48
+B2 tabs_first_switch              3.55/  7.84/ 19.56/  22.6 |  76.85/ 99.13/380.25/ 593.6 |   69
+B3 tabs_first_switch              2.87/  9.88/  17.4/ 17.86 |  71.58/  86.1/365.02/579.12 |   74
+B1 tabs_repeat_switch             7.18/ 15.06/ 91.03/ 136.5 |  79.49/119.33/161.76/185.78 |  118
+B2 tabs_repeat_switch             5.32/ 11.07/ 23.84/ 48.74 |  58.36/ 80.86/ 97.82/103.03 |  163
+B3 tabs_repeat_switch             3.19/  6.42/ 30.02/ 35.65 |  56.62/ 80.86/ 98.91/111.61 |  166
+B1 connect_animation              7.47/ 18.22/ 40.49/ 47.95 |  80.87/ 99.41/268.04/283.21 |   63
+B2 connect_animation              5.19/  7.96/ 38.97/ 48.42 |  55.74/ 66.17/ 99.15/145.93 |   94
+B3 connect_animation               3.0/  6.29/ 11.44/ 16.44 |  55.97/ 68.24/ 89.88/188.92 |   93
+B1 home_connected_idle            5.45/ 11.18/ 23.07/ 71.55 |  77.15/ 102.1/111.16/122.32 |   64
+B2 home_connected_idle            5.01/  9.84/  20.6/ 24.12 |  53.91/  63.6/ 72.32/ 76.62 |   92
+B3 home_connected_idle            2.91/  5.77/  9.15/ 13.81 |  52.81/ 66.19/ 74.75/ 78.09 |   95
+B1 node_sheet_open_fling_close     9.4/ 22.33/ 36.99/  77.3 |  85.07/105.87/134.69/238.72 |  174
+B2 node_sheet_open_fling_close   10.18/  20.2/ 66.17/ 68.99 |  65.79/ 79.35/118.59/179.93 |  198
+B3 node_sheet_open_fling_close    6.93/ 14.17/ 41.55/ 59.14 |  63.41/ 74.66/ 97.05/201.14 |  200
+B1 unlock_sheet                  11.28/ 27.35/ 88.84/ 99.98 |  85.66/108.68/151.14/ 237.1 |  122
+B2 unlock_sheet                    9.0/ 18.61/ 53.04/ 68.88 |  67.73/ 83.59/ 94.54/134.02 |  143
+B3 unlock_sheet                   6.69/ 13.12/ 38.51/ 51.92 |  65.77/ 79.38/ 101.6/112.45 |  138
+B1 notice_dialog                  6.74/ 16.49/ 28.04/ 38.62 |  76.53/ 97.75/ 105.1/229.91 |   56
+B2 notice_dialog                  6.67/ 11.27/ 30.31/ 54.48 |   66.8/ 80.61/ 95.02/247.22 |   62
+B3 notice_dialog                  3.99/  9.41/ 14.83/ 18.52 |  64.33/ 78.83/104.02/276.17 |   66
+B1 store_scroll                   4.25/  7.87/  48.0/  64.6 |  78.65/106.47/158.12/185.54 |   96
+B2 store_scroll                   4.02/  7.83/ 20.52/ 55.83 |  61.79/ 78.37/ 97.32/251.89 |  117
+B3 store_scroll                   2.67/  5.25/ 26.36/  35.6 |  62.87/ 80.08/126.97/289.29 |  105
+B1 pay_page_qr_countdown           3.2/  7.23/ 42.06/ 55.41 |  61.85/ 79.31/205.92/287.36 |  150
+B2 pay_page_qr_countdown          1.87/  2.08/ 22.72/ 41.93 |  27.05/ 44.86/ 70.01/ 85.27 |  266  ERROR Bad state: no text "支付宝"
+B3 pay_page_qr_countdown           1.1/  1.61/ 10.49/ 22.35 |   25.5/ 44.31/ 61.79/ 77.25 |  268  ERROR Bad state: no text "支付宝"
+B1 discover_grid_scroll           6.37/ 18.17/ 42.39/ 72.32 |   79.9/110.72/132.72/150.43 |  153
+B2 discover_grid_scroll           6.77/ 15.41/ 33.99/ 42.04 |  67.16/ 90.44/ 119.3/125.18 |  168
+B3 discover_grid_scroll           4.39/  9.47/ 21.27/ 26.06 |  64.27/ 86.73/ 96.78/108.54 |  167
+B1 me_scroll                      5.24/ 10.44/ 53.19/111.94 |  79.63/115.86/128.78/134.63 |  101
+B2 me_scroll                      4.53/  8.37/ 29.03/ 61.79 |  66.65/ 96.71/124.35/125.23 |  110
+B3 me_scroll                       2.5/   4.1/ 16.99/ 78.14 |  64.85/ 88.28/107.55/ 125.6 |  110
+B1 orders_list                    6.01/ 15.23/ 40.94/ 43.76 |  74.85/105.42/168.67/182.06 |  141
+B2 orders_list                    5.28/ 12.69/ 19.49/ 26.69 |  63.43/ 88.59/105.78/ 147.2 |  158
+B3 orders_list                    3.54/  9.63/  22.4/ 25.78 |  60.97/ 83.87/102.48/106.46 |  163
+B1 tickets_list                   4.79/ 11.89/ 24.14/ 31.38 |  76.09/106.34/149.17/306.89 |  141
+B2 tickets_list                   5.97/ 16.39/ 25.43/ 31.98 |  63.99/ 89.98/116.58/139.04 |  156
+B3 tickets_list                   3.86/   7.7/ 40.25/ 74.06 |  63.73/ 90.42/117.77/139.56 |  151
+B1 knowledge_list                 5.33/ 16.41/ 32.53/ 61.42 |  65.46/ 95.76/127.08/175.32 |  158
+B2 knowledge_list                 4.48/ 10.32/ 27.02/  44.2 |  54.06/ 78.07/ 98.27/ 126.9 |  178
+B3 knowledge_list                 3.07/  9.06/ 24.73/  33.4 |  53.89/  75.7/117.26/149.57 |  175
+B1 traffic_log                    5.88/ 18.74/ 55.22/ 58.51 |  77.08/106.84/143.71/186.16 |  135
+B2 traffic_log                    5.82/ 12.43/ 27.21/ 79.02 |  63.68/ 86.56/106.95/115.49 |  156
+B3 traffic_log                    4.02/  9.11/ 30.62/ 49.37 |   62.8/ 87.16/127.99/136.33 |  155
+B1 theme_switch                   9.31/ 24.41/ 42.99/ 53.41 |  58.46/ 75.68/ 90.51/ 93.49 |   52
+B2 theme_switch                   8.74/ 21.15/ 55.82/ 59.03 |  50.42/ 62.43/ 71.18/ 79.11 |   65
+B3 theme_switch                   7.54/  13.9/ 47.09/ 64.13 |  48.53/ 58.68/ 70.37/ 75.89 |   65
+B1 language_switch                13.2/ 38.21/104.87/113.93 |  64.46/ 78.15/ 96.16/ 97.43 |   64
+B2 language_switch               10.15/  20.0/ 73.77/ 85.27 |  54.39/ 66.76/ 74.44/ 77.33 |   73
+B3 language_switch                7.82/ 22.63/ 49.47/ 61.59 |  53.13/ 64.43/ 73.81/ 81.98 |   76
+B1 wide_layout_resize            24.17/ 56.12/ 116.2/123.21 |  59.17/ 87.46/110.08/118.41 |  122
+B2 wide_layout_resize            20.57/ 47.63/122.97/152.98 |  55.77/ 76.49/ 95.12/101.04 |  124
+B3 wide_layout_resize            17.96/ 43.25/  80.1/119.62 |  53.21/ 74.02/  87.0/ 91.87 |  128
+```
+
+```
+B1 starts=2 rss_mb=342.24 max_rss_mb=351.6 requests=36 notes=["session was already logged in at start", "nodes=110"]
+B2 starts=1 rss_mb=334.16 max_rss_mb=344.74 requests=34 notes=["nodes=110", "pay_page_qr_countdown failed: Bad state: no text \"支付宝\" #0      main.<anonymous closure>.tapText (file:///home/runner/work/ziyou-china/ziyou-china/integration_test/xboard_perf_test.dart:193) | #1      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/ziyou-china/ziyou-china/integration_test/xboard_perf_test.dart:406) | <asynchronous suspension>"]
+B3 starts=1 rss_mb=336.72 max_rss_mb=347.47 requests=34 notes=["nodes=110", "pay_page_qr_countdown failed: Bad state: no text \"支付宝\" #0      main.<anonymous closure>.tapText (file:///home/runner/work/ziyou-china/ziyou-china/integration_test/xboard_perf_test.dart:193) | #1      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/ziyou-china/ziyou-china/integration_test/xboard_perf_test.dart:406) | <asynchronous suspension>"]
+```
+
+cold start, real app (profile x86_64), login saved, ms since process start; run 1 of each variant = first launch after install (left out of the medians)
+
+```
+variant=B run=1 total=3831 gate=2566 session_init=2567 prefs=2584 first_frame=2987 secure_read=5101 session_ready=5102 home_ready=5199
+variant=B run=2 total=3562 gate=2200 session_init=2201 prefs=2226 first_frame=2714 secure_read=4708 session_ready=4708 home_ready=4839
+variant=B run=3 total=3806 gate=2339 session_init=2340 prefs=2364 first_frame=3156 secure_read=3759 session_ready=3759 home_ready=4396
+variant=B run=4 total=3649 gate=2225 session_init=2226 prefs=2245 first_frame=2688 secure_read=4992 session_ready=4993 home_ready=5072
+variant=B run=5 total=3868 gate=2271 session_init=2272 prefs=2288 first_frame=3337 secure_read=3820 session_ready=3821 home_ready=3951
+variant=B run=6 total=3258 gate=1496 session_init=1497 prefs=1536 first_frame=2084 secure_read=4554 session_ready=4554 home_ready=4621
+median total          A None  B 3649
+median gate           A None  B 2225
+median session_init   A None  B 2226
+median prefs          A None  B 2245
+median first_frame    A None  B 2714
+median secure_read    A None  B 4554
+median session_ready  A None  B 4554
+median home_ready     A None  B 4621
+```
+
+meminfo-app-B.txt: Java Heap: 12648 30116 | Native Heap: 58664 59964 | Graphics: 0 0 | TOTAL PSS: 235546 TOTAL RSS: 329428 TOTAL SWAP PSS: 413
+
+meminfo-perf-B1.txt: Java Heap: 11436 28976 | Native Heap: 101152 102448 | Graphics: 0 0 | TOTAL PSS: 254153 TOTAL RSS: 356548 TOTAL SWAP PSS: 151
+
+meminfo-perf-B2.txt: Java Heap: 11928 29476 | Native Heap: 92948 94244 | Graphics: 0 0 | TOTAL PSS: 247619 TOTAL RSS: 349012 TOTAL SWAP PSS: 151
+
+meminfo-perf-B3.txt: Java Heap: 11948 29508 | Native Heap: 92184 93480 | Graphics: 0 0 | TOTAL PSS: 245590 TOTAL RSS: 348468 TOTAL SWAP PSS: 151
+
+build-app-A.log (tail):
+```
+Running Gradle task 'assembleProfile'...                        
+lib/xboard/pages/gift_pages.dart:324:11: Error: The method 'openPayUrlExternal' isn't defined for the type '_GiftBuyPageState'.
+ - '_GiftBuyPageState' is from 'package:fl_clash/xboard/pages/gift_pages.dart' ('lib/xboard/pages/gift_pages.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'openPayUrlExternal'.
+    await openPayUrlExternal(context, url);
+          ^^^^^^^^^^^^^^^^^^
+lib/xboard/pages/gift_pages.dart:481:21: Error: The method 'paySteps' isn't defined for the type '_GiftBuyPageState'.
+ - '_GiftBuyPageState' is from 'package:fl_clash/xboard/pages/gift_pages.dart' ('lib/xboard/pages/gift_pages.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'paySteps'.
+                    paySteps(1),
+                    ^^^^^^^^
+lib/xboard/pages/gift_pages.dart:527:24: Error: The method 'payMethodCard' isn't defined for the type '_GiftBuyPageState'.
+ - '_GiftBuyPageState' is from 'package:fl_clash/xboard/pages/gift_pages.dart' ('lib/xboard/pages/gift_pages.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'payMethodCard'.
+                child: payMethodCard(
+                       ^^^^^^^^^^^^^
+lib/xboard/pages/gift_pages.dart:607:69: Error: The method 'openPayUrlExternal' isn't defined for the type '_GiftBuyPageState'.
+ - '_GiftBuyPageState' is from 'package:fl_clash/xboard/pages/gift_pages.dart' ('lib/xboard/pages/gift_pages.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'openPayUrlExternal'.
+                  onPressed: () => order?.payUrl == null ? _pay() : openPayUrlExternal(context, order!.payUrl!),
+                                                                    ^^^^^^^^^^^^^^^^^^
+Target kernel_snapshot_program failed: Exception
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileFlutterBuildProfile' (registered by plugin 'com.android.internal.application').
+> Process 'command '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/bin/flutter'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 28s
+Running Gradle task 'assembleProfile'...                           29.0s
+Gradle task assembleProfile failed with exit code 1
+```
+
+build-perf-test-A.log (tail):
+```
+Running Gradle task 'assembleProfile'...                        
+lib/xboard/pages/gift_pages.dart:324:11: Error: The method 'openPayUrlExternal' isn't defined for the type '_GiftBuyPageState'.
+ - '_GiftBuyPageState' is from 'package:fl_clash/xboard/pages/gift_pages.dart' ('lib/xboard/pages/gift_pages.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'openPayUrlExternal'.
+    await openPayUrlExternal(context, url);
+          ^^^^^^^^^^^^^^^^^^
+lib/xboard/pages/gift_pages.dart:481:21: Error: The method 'paySteps' isn't defined for the type '_GiftBuyPageState'.
+ - '_GiftBuyPageState' is from 'package:fl_clash/xboard/pages/gift_pages.dart' ('lib/xboard/pages/gift_pages.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'paySteps'.
+                    paySteps(1),
+                    ^^^^^^^^
+lib/xboard/pages/gift_pages.dart:527:24: Error: The method 'payMethodCard' isn't defined for the type '_GiftBuyPageState'.
+ - '_GiftBuyPageState' is from 'package:fl_clash/xboard/pages/gift_pages.dart' ('lib/xboard/pages/gift_pages.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'payMethodCard'.
+                child: payMethodCard(
+                       ^^^^^^^^^^^^^
+lib/xboard/pages/gift_pages.dart:607:69: Error: The method 'openPayUrlExternal' isn't defined for the type '_GiftBuyPageState'.
+ - '_GiftBuyPageState' is from 'package:fl_clash/xboard/pages/gift_pages.dart' ('lib/xboard/pages/gift_pages.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'openPayUrlExternal'.
+                  onPressed: () => order?.payUrl == null ? _pay() : openPayUrlExternal(context, order!.payUrl!),
+                                                                    ^^^^^^^^^^^^^^^^^^
+Target kernel_snapshot_program failed: Exception
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileFlutterBuildProfile' (registered by plugin 'com.android.internal.application').
+> Process 'command '/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter/bin/flutter'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 25s
+Running Gradle task 'assembleProfile'...                           26.1s
+Gradle task assembleProfile failed with exit code 1
 ```
 
 ## dist
 ```
-total 8
-drwxr-xr-x  2 runner runner 4096 Dec 31 14:23 .
-drwxr-xr-x 32 runner runner 4096 Dec 31 14:23 ..
+total 49856
+drwxr-xr-x  3 runner runner     4096 Dec 31 15:32 .
+drwxr-xr-x 32 runner runner     4096 Dec 31 14:47 ..
+-rw-r--r--  1 runner runner      123 Dec 31 15:04 FlClash-0.9.7-nightly.20261231.7fb2dac-SHA256SUMS
+-rw-r--r--  1 runner runner 51028548 Dec 31 15:04 FlClash-0.9.7-nightly.20261231.7fb2dac-android-arm64.apk
+-rw-r--r--  1 runner runner      490 Dec 31 15:04 manifest.json
+drwxr-xr-x  2 runner runner     4096 Dec 31 15:32 profile
 ```
