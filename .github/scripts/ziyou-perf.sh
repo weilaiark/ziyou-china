@@ -48,7 +48,7 @@ build_apk() { # <name> <target-platform> [flutter args...]
 }
 
 report() {
-  python3 .github/scripts/ziyou-perf-report.py "$work" "$out/perf.md" || {
+  python3 .github/scripts/ziyou-perf-report.py "$work" "$out/perf.md" > /dev/null || {
     echo "perf report failed"
     { echo "# perf"; echo; echo '```'; cat "$status"; echo '```'; } > "$out/perf.md"
   }
@@ -66,15 +66,36 @@ echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
   sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
 sudo udevadm control --reload-rules
 sudo udevadm trigger --name-match=kvm
-if [ ! -w /dev/kvm ]; then
-  note "no usable /dev/kvm"
-  ls -la /dev/kvm
+sudo udevadm settle -t 30 2> /dev/null
+[ -e /dev/kvm ] && sudo chmod 666 /dev/kvm
+if [ -w /dev/kvm ]; then
+  note "kvm ok ($(ls -la /dev/kvm))"
+else
+  note "no usable /dev/kvm: $(ls -la /dev/kvm 2>&1) vmx/svm=$(grep -c -E 'vmx|svm' /proc/cpuinfo) $(uname -r)"
 fi
 
 # Emulator image downloads while the APKs build.
+# The runner's cmdline-tools can be older than the SDK repository format:
+# install the current ones first and use those.
+newest_cmdline() {
+  local best="" bestv="0" d v
+  for d in "$sdk"/cmdline-tools/*/; do
+    [ -x "$d/bin/sdkmanager" ] || continue
+    v="$(grep -m1 Pkg.Revision "$d/source.properties" 2> /dev/null | cut -d= -f2 | tr -d ' ')"
+    if [ "$(printf '%s\n%s\n' "$bestv" "${v:-0}" | sort -V | tail -n 1)" = "${v:-0}" ]; then
+      best="${d%/}"
+      bestv="${v:-0}"
+    fi
+  done
+  echo "$best/bin"
+}
 (
   yes | "$cmdline/sdkmanager" --licenses > /dev/null 2>&1
-  "$cmdline/sdkmanager" --install emulator platform-tools "$img" > "$work/sdk.log" 2>&1
+  "$cmdline/sdkmanager" --install "cmdline-tools;latest" > "$work/sdk.log" 2>&1
+  cm="$(newest_cmdline)"
+  echo "cmdline-tools: $cm" >> "$work/sdk.log"
+  yes | "$cm/sdkmanager" --licenses > /dev/null 2>&1
+  "$cm/sdkmanager" --install emulator platform-tools "$img" >> "$work/sdk.log" 2>&1
   echo "exit $?" >> "$work/sdk.log"
 ) &
 sdk_pid=$!
@@ -87,14 +108,19 @@ build_apk perf-test android-x64 -t integration_test/xboard_perf_test.dart || exi
 build_apk app-x64 android-x64 || note "cold start skipped (no app build)"
 
 wait "$sdk_pid"
-tail -n 3 "$work/sdk.log"
-echo no | "$cmdline/avdmanager" create avd -n perf -k "$img" --force > "$work/avd.log" 2>&1
-cfg="$HOME/.android/avd/perf.avd/config.ini"
+cmdline="$(newest_cmdline)"
+note "sdk: $(grep -v '^\[' "$work/sdk.log" | tr '\r' '\n' | grep -v '^\s*$' | tail -n 3 | tr '\n' ' ')"
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+echo no | "$cmdline/avdmanager" create avd -n perf -k "$img" -d pixel_6 --force > "$work/avd.log" 2>&1 ||
+  echo no | "$cmdline/avdmanager" create avd -n perf -k "$img" --force >> "$work/avd.log" 2>&1
+cfg="$ANDROID_AVD_HOME/perf.avd/config.ini"
 if [ ! -f "$cfg" ]; then
-  note "avd not created"
-  cat "$work/avd.log"
+  note "avd not created: $(tr '\r' '\n' < "$work/avd.log" | grep -v '^\s*$' | grep -v '%' | tail -n 8 | tr '\n' ' ')"
+  note "avds: $(find "$HOME" -maxdepth 4 -name '*.avd' 2> /dev/null | tr '\n' ' ')"
   exit 0
 fi
+sed -i -E '/^(hw\.lcd\.|hw\.ramSize|hw\.cpu\.ncore|hw\.gpu\.|hw\.keyboard|disk\.dataPartition)/d' "$cfg"
 cat >> "$cfg" << 'EOF'
 hw.lcd.width=720
 hw.lcd.height=1560

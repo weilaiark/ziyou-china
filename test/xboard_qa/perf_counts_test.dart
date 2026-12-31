@@ -183,7 +183,8 @@ Future<void> _counts(WidgetTester t, _Counter c) async {
   c.stop();
   QaReport.add(
     'live ticker, 5 ticks: rebuilds=${c.total} '
-    '(${(c.total / 5).toStringAsFixed(1)}/tick)  HomeTab rebuilt: '
+    '(${(c.total / 5).toStringAsFixed(1)}/tick) paints=${c.paints} '
+    '(${(c.paints / 5).toStringAsFixed(1)}/tick)  HomeTab rebuilt: '
     '${c.built('HomeTab')}  top: ${c.top(6)}',
   );
 
@@ -237,7 +238,7 @@ Future<void> _payCounts(WidgetTester t, _Counter c) async {
   c.stop();
   QaReport.add(
     'pay page, 3 countdown seconds: rebuilds=${c.total} '
-    '(${(c.total / 3).toStringAsFixed(1)}/s) QR rebuilt: '
+    '(${(c.total / 3).toStringAsFixed(1)}/s) paints=${c.paints} QR rebuilt: '
     '${c.built('QrImageView')} PayPage rebuilt: ${c.built('PayPage')}  '
     'top: ${c.top(6)}',
   );
