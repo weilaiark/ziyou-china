@@ -162,9 +162,12 @@ class GiftShop {
     if (code == null || code.isEmpty) {
       return Future.value(GiftRedeemOutcome.failed(''));
     }
-    return _redeeming[o.tradeNo] ??= _redeem(o, code).whenComplete(
-      () => _redeeming.remove(o.tradeNo),
-    );
+    // Block body on purpose: `=> _redeeming.remove(..)` would hand
+    // whenComplete the removed future (this very future) and it would wait
+    // for itself forever.
+    return _redeeming[o.tradeNo] ??= _redeem(o, code).whenComplete(() {
+      _redeeming.remove(o.tradeNo);
+    });
   }
 
   Future<GiftRedeemOutcome> _redeem(GiftOrder o, String code) async {
