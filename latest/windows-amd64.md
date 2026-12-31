@@ -1,8 +1,8 @@
 # windows-amd64: cancelled
 
-- commit: f89a482aa6a39eae180bc8dede86272a59fc61cb
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/53005800871 (attempt 1)
-- time: 2026-12-31T17:29:32Z
+- commit: 88db20ef6605fcb3504f36598c0ca5e76a7d0330
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/53008619713 (attempt 1)
+- time: 2026-12-31T18:02:04Z
 
 ## steps
 ```
@@ -46,7 +46,7 @@ Try `flutter pub outdated` for more information.
 ```
 258:[   +5 ms]   Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
 274:[   +1 ms]   Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
-459:[  +16 ms]   [  +16 ms] C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\snapshots\frontend_server_aot.dart.snapshot --sdk-root C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\artifacts\engine\common\flutter_patched_sdk_product/ --target=flutter --no-print-incremental-dependencies -DAPP_ENV=stable -DFLUTTER_BUILD_NAME=0.9.7 -DFLUTTER
+459:[  +17 ms]   [  +16 ms] C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\snapshots\frontend_server_aot.dart.snapshot --sdk-root C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\artifacts\engine\common\flutter_patched_sdk_product/ --target=flutter --no-print-incremental-dependencies -DAPP_ENV=stable -DFLUTTER_BUILD_NAME=0.9.7 -DFLUTTER
 ```
 
 ### last 250 lines
@@ -67,15 +67,15 @@ Try `flutter pub outdated` for more information.
 [        ]                "package_root": "C:\\Users\\runneradmin\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\objective_c-9.5.0\\",
 [        ]                "user_defines": {}
 [        ]              }
-[   +5 ms]   [   +7 ms] Running `(cd C:\Users\runneradmin\AppData\Local\Pub\Cache\hosted\pub.dev\objective_c-9.5.0\; ANDROID_HOME=C:\Android\android-sdk ANDROID_NDK=C:\Android\android-sdk\ndk\27.3.13750724 ANDROID_NDK_HOME= ANDROID_NDK_LATEST_HOME=C:\Android\android-sdk\ndk\30.0.16248370 ANDROID_NDK_ROOT=C:\Android\android-sdk\ndk\27.3.13750724 APPDATA=C:\Users\runneradmin\AppData\Roaming DOTNET_MULTILEVEL_LOOKUP=0 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 HOME=C:\Users\runneradmin LIB
-[ +217 ms]   [ +218 ms] output.json contents:
+[   +3 ms]   [   +6 ms] Running `(cd C:\Users\runneradmin\AppData\Local\Pub\Cache\hosted\pub.dev\objective_c-9.5.0\; ANDROID_HOME=C:\Android\android-sdk ANDROID_NDK=C:\Android\android-sdk\ndk\27.3.13750724 ANDROID_NDK_HOME= ANDROID_NDK_LATEST_HOME=C:\Android\android-sdk\ndk\30.0.16248370 ANDROID_NDK_ROOT=C:\Android\android-sdk\ndk\27.3.13750724 APPDATA=C:\Users\runneradmin\AppData\Roaming DOTNET_MULTILEVEL_LOOKUP=0 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 HOME=C:\Users\runneradmin LIB
+[ +223 ms]   [ +224 ms] output.json contents:
 [        ]              {
 [        ]                "assets_for_linking": {},
 [        ]                "status": "success",
-[        ]                "timestamp": "2026-12-31 17:25:37.000"
+[        ]                "timestamp": "2026-12-31 17:45:31.000"
 [        ]              }
-[  +47 ms]   [  +46 ms] Running `C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\dart.exe compile kernel --packages=D:\a\ziyou-china\ziyou-china\.dart_tool\package_config.json --output=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\native\ea9f8df98e\hook.dill --depfile=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\native\ea9f8df98e\hook.dill.d D:\a\ziyou-china\ziyou-china\plugins\native\hook\build.dart`.
-[+1167 ms]   [+1168 ms] input.json contents:
+[  +56 ms]   [  +55 ms] Running `C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\dart.exe compile kernel --packages=D:\a\ziyou-china\ziyou-china\.dart_tool\package_config.json --output=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\native\ea9f8df98e\hook.dill --depfile=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\native\ea9f8df98e\hook.dill.d D:\a\ziyou-china\ziyou-china\plugins\native\hook\build.dart`.
+[+1332 ms]   [+1333 ms] input.json contents:
 [        ]              {
 [        ]                "assets": {},
 [        ]                "config": {
@@ -115,99 +115,99 @@ Try `flutter pub outdated` for more information.
 [        ]                  }
 [        ]                }
 [        ]              }
-[   +3 ms]   [   +5 ms] Running `(cd D:\a\ziyou-china\ziyou-china\plugins\native\; ANDROID_HOME=C:\Android\android-sdk ANDROID_NDK=C:\Android\android-sdk\ndk\27.3.13750724 ANDROID_NDK_HOME= ANDROID_NDK_LATEST_HOME=C:\Android\android-sdk\ndk\30.0.16248370 ANDROID_NDK_ROOT=C:\Android\android-sdk\ndk\27.3.13750724 APPDATA=C:\Users\runneradmin\AppData\Roaming DOTNET_MULTILEVEL_LOOKUP=0 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 HOME=C:\Users\runneradmin LIBCLANG_PATH=C:\Program Files\LLVM\b
-[+45367 ms]   [+45367 ms] kernel_snapshot_program: Complete
-[+2290 ms]   [+2289 ms] aot_elf_release: Starting due to {InvalidatedReasonKind.inputChanged: The following inputs have updated contents: C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\packages\flutter_tools\lib\src\build_system\targets\common.dart,D:\a\ziyou-china\ziyou-china\.dart_tool\flutter_build\e9073adc48d8938a971f15c4b7c2890c\app.dill,C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\engine.stamp,C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flut
-[   +2 ms]   [   +2 ms] targetingApplePlatform = false
+[        ]   [   +2 ms] Running `(cd D:\a\ziyou-china\ziyou-china\plugins\native\; ANDROID_HOME=C:\Android\android-sdk ANDROID_NDK=C:\Android\android-sdk\ndk\27.3.13750724 ANDROID_NDK_HOME= ANDROID_NDK_LATEST_HOME=C:\Android\android-sdk\ndk\30.0.16248370 ANDROID_NDK_ROOT=C:\Android\android-sdk\ndk\27.3.13750724 APPDATA=C:\Users\runneradmin\AppData\Roaming DOTNET_MULTILEVEL_LOOKUP=0 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 HOME=C:\Users\runneradmin LIBCLANG_PATH=C:\Program Files\LLVM\b
+[+54873 ms]   [+54875 ms] kernel_snapshot_program: Complete
+[+2648 ms]   [+2648 ms] aot_elf_release: Starting due to {InvalidatedReasonKind.inputChanged: The following inputs have updated contents: C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\packages\flutter_tools\lib\src\build_system\targets\common.dart,D:\a\ziyou-china\ziyou-china\.dart_tool\flutter_build\e9073adc48d8938a971f15c4b7c2890c\app.dill,C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\engine.stamp,C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flut
+[   +2 ms]   [   +3 ms] targetingApplePlatform = false
 [        ]   [        ] extractAppleDebugSymbols = true
 [        ]   [        ] targetingAndroidPlatform = false
 [        ]   [        ] Will strip AOT snapshot during build.
-[   +1 ms]   [   +1 ms] executing: C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\artifacts\engine\windows-x64-release\gen_snapshot --deterministic --snapshot_kind=app-aot-elf --elf=D:\a\ziyou-china\ziyou-china\.dart_tool\flutter_build\e9073adc48d8938a971f15c4b7c2890c\app.so --strip D:\a\ziyou-china\ziyou-china\.dart_tool\flutter_build\e9073adc48d8938a971f15c4b7c2890c\app.dill
-[+57697 ms]   [+57696 ms] aot_elf_release: Complete
-[ +164 ms]   [ +164 ms] windows_aot_bundle: Starting due to {InvalidatedReasonKind.inputChanged: The following inputs have updated contents: D:\a\ziyou-china\ziyou-china\.dart_tool\flutter_build\e9073adc48d8938a971f15c4b7c2890c\app.so, InvalidatedReasonKind.outputSetAddition: The following outputs were added to the output set: D:\a\ziyou-china\ziyou-china\build\windows\app.so}
-[  +11 ms]   [  +12 ms] windows_aot_bundle: Complete
-[+15823 ms]   [+15822 ms] output.json contents:
-[        ]               {
-[        ]                 "assets": [
-[        ]                   {
-[        ]                     "encoding": {
-[        ]                       "file": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\frb_native_assets_2ee99bdb\\ea9f8df98e\\target\\x86_64-pc-windows-msvc\\release\\native.dll",
-[        ]                       "id": "package:native/src/rust/frb_generated.io.dart",
-[        ]                       "link_mode": {
-[        ]                         "type": "dynamic_loading_bundle"
-[        ]                       }
-[        ]                     },
-[        ]                     "type": "code_assets/code"
-[        ]                   }
-[        ]                 ],
-[        ]                 "assets_for_linking": {},
-[        ]                 "dependencies": [
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\app_icon.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\charset.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\device.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\editor.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\fonts.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\hotkey.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\init.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\ipc.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\launch.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\link.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\mod.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\network.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\proxy.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\tray.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\wifi.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\window.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\app_icon\\mod.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\app_icon\\png.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\app_icon\\windows.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\device\\mod.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\editor\\buffer.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\editor\\folds.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\editor\\guides.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\editor\\mod.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\editor\\words.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\fonts\\mod.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\fonts\\windows.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\frb_generated.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\hotkey\\keys.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\hotkey\\mod.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\hotkey\\owner.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\hotkey\\service.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\ipc\\access.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\ipc\\frame.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\ipc\\mod.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\ipc\\outbox.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\ipc\\server.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\launch\\entries.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\launch\\mod.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\launch\\windows.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\lib.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\network\\facts.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\network\\mod.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\network\\windows.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\proxy\\mod.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\proxy\\pac.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\proxy\\windows.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\proxy\\wininet.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\tray\\mod.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\tray\\windows.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\wifi\\mod.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\wifi\\windows.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\link.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\mod.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\top_edge.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\windows\\display.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\windows\\instance.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\windows\\mod.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\windows\\style.rs",
-[        ]                   "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\windows\\taskbar.rs"
-[        ]                 ],
-[        ]                 "status": "success",
-[        ]                 "timestamp": "2026-12-31 17:25:39.000"
-[        ]               }
-[  +80 ms]   [  +87 ms] Running `C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\dart.exe compile kernel --packages=D:\a\ziyou-china\ziyou-china\.dart_tool\package_config.json --output=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\sqlite3\ea9f8df98e\hook.dill --depfile=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\sqlite3\ea9f8df98e\hook.dill.d C:\Users\runneradmin\AppData\Local\Pub\Cache\hosted\pub.dev\sqlite3-3.9.3\hook\build.dart`.
-[ +944 ms]   [ +944 ms] input.json contents:
+[   +2 ms]   [   +3 ms] executing: C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\artifacts\engine\windows-x64-release\gen_snapshot --deterministic --snapshot_kind=app-aot-elf --elf=D:\a\ziyou-china\ziyou-china\.dart_tool\flutter_build\e9073adc48d8938a971f15c4b7c2890c\app.so --strip D:\a\ziyou-china\ziyou-china\.dart_tool\flutter_build\e9073adc48d8938a971f15c4b7c2890c\app.dill
+[+56903 ms]   [+56903 ms] aot_elf_release: Complete
+[ +141 ms]   [ +141 ms] windows_aot_bundle: Starting due to {InvalidatedReasonKind.inputChanged: The following inputs have updated contents: D:\a\ziyou-china\ziyou-china\.dart_tool\flutter_build\e9073adc48d8938a971f15c4b7c2890c\app.so, InvalidatedReasonKind.outputSetAddition: The following outputs were added to the output set: D:\a\ziyou-china\ziyou-china\build\windows\app.so}
+[   +9 ms]   [   +9 ms] windows_aot_bundle: Complete
+[+5285 ms]   [+5284 ms] output.json contents:
+[        ]              {
+[        ]                "assets": [
+[        ]                  {
+[        ]                    "encoding": {
+[        ]                      "file": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\frb_native_assets_2ee99bdb\\ea9f8df98e\\target\\x86_64-pc-windows-msvc\\release\\native.dll",
+[        ]                      "id": "package:native/src/rust/frb_generated.io.dart",
+[        ]                      "link_mode": {
+[        ]                        "type": "dynamic_loading_bundle"
+[        ]                      }
+[        ]                    },
+[        ]                    "type": "code_assets/code"
+[        ]                  }
+[        ]                ],
+[        ]                "assets_for_linking": {},
+[        ]                "dependencies": [
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\app_icon.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\charset.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\device.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\editor.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\fonts.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\hotkey.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\init.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\ipc.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\launch.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\link.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\mod.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\network.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\proxy.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\tray.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\wifi.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\api\\window.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\app_icon\\mod.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\app_icon\\png.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\app_icon\\windows.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\device\\mod.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\editor\\buffer.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\editor\\folds.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\editor\\guides.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\editor\\mod.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\editor\\words.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\fonts\\mod.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\fonts\\windows.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\frb_generated.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\hotkey\\keys.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\hotkey\\mod.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\hotkey\\owner.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\hotkey\\service.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\ipc\\access.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\ipc\\frame.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\ipc\\mod.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\ipc\\outbox.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\ipc\\server.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\launch\\entries.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\launch\\mod.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\launch\\windows.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\lib.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\network\\facts.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\network\\mod.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\network\\windows.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\proxy\\mod.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\proxy\\pac.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\proxy\\windows.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\proxy\\wininet.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\tray\\mod.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\tray\\windows.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\wifi\\mod.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\wifi\\windows.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\link.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\mod.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\top_edge.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\windows\\display.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\windows\\instance.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\windows\\mod.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\windows\\style.rs",
+[        ]                  "D:\\a\\ziyou-china\\ziyou-china\\plugins\\native\\rust\\src\\window\\windows\\taskbar.rs"
+[        ]                ],
+[        ]                "status": "success",
+[        ]                "timestamp": "2026-12-31 17:45:33.000"
+[        ]              }
+[  +69 ms]   [  +77 ms] Running `C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\dart.exe compile kernel --packages=D:\a\ziyou-china\ziyou-china\.dart_tool\package_config.json --output=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\sqlite3\ea9f8df98e\hook.dill --depfile=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\sqlite3\ea9f8df98e\hook.dill.d C:\Users\runneradmin\AppData\Local\Pub\Cache\hosted\pub.dev\sqlite3-3.9.3\hook\build.dart`.
+[+1008 ms]   [+1007 ms] input.json contents:
 [        ]              {
 [        ]                "assets": {},
 [        ]                "config": {
@@ -240,8 +240,8 @@ Try `flutter pub outdated` for more information.
 [        ]                "package_root": "C:\\Users\\runneradmin\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\sqlite3-3.9.3\\",
 [        ]                "user_defines": {}
 [        ]              }
-[        ]   [   +3 ms] Running `(cd C:\Users\runneradmin\AppData\Local\Pub\Cache\hosted\pub.dev\sqlite3-3.9.3\; ANDROID_HOME=C:\Android\android-sdk ANDROID_NDK=C:\Android\android-sdk\ndk\27.3.13750724 ANDROID_NDK_HOME= ANDROID_NDK_LATEST_HOME=C:\Android\android-sdk\ndk\30.0.16248370 ANDROID_NDK_ROOT=C:\Android\android-sdk\ndk\27.3.13750724 APPDATA=C:\Users\runneradmin\AppData\Roaming DOTNET_MULTILEVEL_LOOKUP=0 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 HOME=C:\Users\runneradmin LIBCLAN
-[ +752 ms]   [ +753 ms] output.json contents:
+[        ]   [   +2 ms] Running `(cd C:\Users\runneradmin\AppData\Local\Pub\Cache\hosted\pub.dev\sqlite3-3.9.3\; ANDROID_HOME=C:\Android\android-sdk ANDROID_NDK=C:\Android\android-sdk\ndk\27.3.13750724 ANDROID_NDK_HOME= ANDROID_NDK_LATEST_HOME=C:\Android\android-sdk\ndk\30.0.16248370 ANDROID_NDK_ROOT=C:\Android\android-sdk\ndk\27.3.13750724 APPDATA=C:\Users\runneradmin\AppData\Roaming DOTNET_MULTILEVEL_LOOKUP=0 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 HOME=C:\Users\runneradmin LIBCLAN
+[ +627 ms]   [ +629 ms] output.json contents:
 [        ]              {
 [        ]                "assets": [
 [        ]                  {
@@ -257,10 +257,10 @@ Try `flutter pub outdated` for more information.
 [        ]                ],
 [        ]                "assets_for_linking": {},
 [        ]                "status": "success",
-[        ]                "timestamp": "2026-12-31 17:27:41.000"
+[        ]                "timestamp": "2026-12-31 17:47:34.000"
 [        ]              }
-[  +32 ms]   [  +34 ms] Running `C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\dart.exe compile kernel --packages=D:\a\ziyou-china\ziyou-china\.dart_tool\package_config.json --output=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\setup\ea9f8df98e\hook.dill --depfile=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\setup\ea9f8df98e\hook.dill.d D:\a\ziyou-china\ziyou-china\plugins\setup\hook\build.dart`.
-[ +788 ms]   [ +788 ms] input.json contents:
+[  +18 ms]   [  +20 ms] Running `C:\hostedtoolcache\windows\flutter\master-3.50.3-x64\flutter\bin\cache\dart-sdk\bin\dart.exe compile kernel --packages=D:\a\ziyou-china\ziyou-china\.dart_tool\package_config.json --output=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\setup\ea9f8df98e\hook.dill --depfile=D:\a\ziyou-china\ziyou-china\.dart_tool\hooks_runner\setup\ea9f8df98e\hook.dill.d D:\a\ziyou-china\ziyou-china\plugins\setup\hook\build.dart`.
+[ +837 ms]   [ +837 ms] input.json contents:
 [        ]              {
 [        ]                "assets": {},
 [        ]                "config": {
@@ -306,6 +306,6 @@ Try `flutter pub outdated` for more information.
 ## dist
 ```
 total 8
-drwxr-xr-x 1 runneradmin 197121 0 Dec 31 17:25 .
-drwxr-xr-x 1 runneradmin 197121 0 Dec 31 17:25 ..
+drwxr-xr-x 1 runneradmin 197121 0 Dec 31 17:45 .
+drwxr-xr-x 1 runneradmin 197121 0 Dec 31 17:45 ..
 ```
