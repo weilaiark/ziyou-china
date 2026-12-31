@@ -73,7 +73,60 @@ FLAGS = {
     # 第 11 轮：App 内礼品卡商店
     "gift_shop": "",        # 礼品卡商店 Worker 地址（如 http://127.0.0.1:8788）；/api/v1/x/gift/* 转发过去，空 = 404（商店没开）
     "gift_down": False,     # 转发时返回 503（商店 Worker 挂了）
+    # 第 12 轮：流畅度测试用 —— Mock 自己回答 /api/v1/x/gift/config、/orders、/order（不需要 Worker / 签名），
+    # 「我的礼品卡」里有 N 张卡（各种状态），商店里显示礼品卡区
+    "perf_gift": 0,
+    "gift_drop": "",        # 第 12 轮：路径含这些子串（逗号分隔，如 "/order"）的礼品卡请求照常转发给 Worker，但回复丢掉（模拟超时：订单其实建好了）
+    "gift_html_502": False, # 第 12 轮：礼品卡请求返回 Cloudflare 式 502 HTML 错误页（Worker 崩了 / 超时）
 }
+
+def perf_gift_orders():
+    """第 12 轮：流畅度测试的假礼品卡（和 giftcard-shop.js orderOut 同格式），最新的在前。"""
+    n = int(FLAGS["perf_gift"] or 0)
+    t0 = 1798700000
+    tiers = [("c50", "50 元礼品卡", 5000, 5000), ("c100", "110 元礼品卡", 10000, 11000), ("c500", "600 元礼品卡", 50000, 60000)]
+    out = []
+    for i in range(n):
+        tid, label, price, bal = tiers[i % 3]
+        gift = i % 2 == 0
+        st = ["unused", "used", "used", "unused", "expired"][i % 5]
+        used = st == "used"
+        out.append({
+            "trade_no": "GC20261231%06d%06d" % (120000 + i, i), "tier_id": tid, "tier_label": label,
+            "price": price, "balance": bal, "method": ["alipay", "wxpay", "usdt"][i % 3],
+            "method_name": ["支付宝", "微信支付", "USDT"][i % 3], "purpose": "gift" if gift else "self",
+            "note": ("新年快乐 %d" % i) if gift else "", "status": "issued", "status_code": 3,
+            "created_at": t0 - i * 3600, "expires_at": t0 - i * 3600 + 900, "expires_in": 0,
+            "paid_at": t0 - i * 3600 + 60, "issued_at": t0 - i * 3600 + 61, "pay_url": None,
+            "code": "G%07d0PERF%04d" % (i, i), "code_state": st,
+            "used_self": (not gift) if used else None, "used_by": ("new***@***" if gift else "dem***@***") if used else None,
+            "used_at": (t0 - i * 3600 + 600) if used else None, "message": "",
+        })
+    return out
+
+
+def perf_gift_answer(method, raw_path):
+    u = urlparse(raw_path)
+    sub = u.path[len("/api/v1/x/gift"):] or "/"
+    q = {k: v[-1] for k, v in parse_qs(u.query).items()}
+    okj = lambda d: (200, {"status": "success", "message": "", "data": d})
+    if sub == "/config":
+        return okj({"enabled": True, "notice": "",
+                    "tiers": [{"id": "c50", "label": "50 元礼品卡", "price": 5000, "balance": 5000, "badge": "", "desc": ""},
+                              {"id": "c100", "label": "110 元礼品卡", "price": 10000, "balance": 11000, "badge": "多送 10 元", "desc": ""},
+                              {"id": "c500", "label": "600 元礼品卡", "price": 50000, "balance": 60000, "badge": "最划算", "desc": "多送 100 元"}],
+                    "methods": [{"id": 1, "key": "alipay", "name": "支付宝"}, {"id": 2, "key": "wxpay", "name": "微信支付"},
+                                {"id": 3, "key": "usdt", "name": "USDT"}],
+                    "order_timeout": 900})
+    rows = perf_gift_orders()
+    if sub == "/orders":
+        page = max(1, to_int(q.get("page"), 1))
+        return okj(rows[(page - 1) * 20: page * 20])
+    if sub == "/order" and method == "GET":
+        o = next((o for o in rows if o["trade_no"] == q.get("trade_no")), None)
+        return okj(o) if o else (404, {"status": "fail", "message": "订单不存在", "data": None})
+    return 404, {"status": "fail", "message": "Not Found", "data": None, "error": None}
+
 
 # 第 11 轮：Mock 易支付 / BEpusdt（礼品卡商店 Worker 的 EPAY_URL / USDT_URL 指向 <mock>/epay）
 MOCK_EPAY_PID = "1001"
@@ -1148,14 +1201,15 @@ def gift_redeem(req, p, u):
         g["user_id"] = u["id"]
         g["used_at"] = now()
     STATE["gift_history"].append({"code": code, "user_id": u["id"], "template_name": g["name"],
-                                  "rewards": r, "created_at": now()})
+                                  "rewards_given": dict(r), "created_at": now()})
     return ok({"message": "兑换成功！", "rewards": dict(r), "invite_rewards": None,
                "template_name": g["name"]})
 
 
 @route("GET", "/user/gift-card/history")
 def gift_history(req, p, u):
-    rows = [h for h in STATE["gift_history"] if h["user_id"] == u["id"]]
+    # 同 Xboard：兑换码只给前 8 位 + ****，最新的在前
+    rows = [dict(h, code=h["code"][:8] + "****") for h in reversed(STATE["gift_history"]) if h["user_id"] == u["id"]]
     return raw({"data": rows, "total": len(rows)})
 
 
@@ -1236,7 +1290,8 @@ def code_row(code, g):
     return {"id": g["id"], "template_id": g["template_id"], "batch_id": g["batch_id"], "code": code,
             "status": g.get("status", 0), "status_name": GIFT_STATUS[g.get("status", 0)],
             "usage_count": g.get("usage_count", 0), "max_usage": 1,
-            "user_id": g.get("user_id"), "user": {"id": g.get("user_id"), "email": g["user_email"]} if g.get("user_email") else None,
+            # 第 12 轮：同 Xboard GiftCardController::codes —— 只有 user_id 和打码的 user_email，没有完整邮箱
+            "user_id": g.get("user_id"), "user_email": (g["user_email"][:3] + "***@***") if g.get("user_email") else None,
             "used_at": g.get("used_at"), "expires_at": None, "created_at": g["created_at"]}
 
 
@@ -1423,10 +1478,15 @@ class Handler(BaseHTTPRequestHandler):
         if FLAGS["down"]:
             self.close_connection = True
             return
+        if FLAGS["perf_gift"]:
+            return self.send(*perf_gift_answer(method, self.path))
         if not FLAGS["gift_shop"]:
             return self.send(404, {"status": "fail", "message": "Not Found", "data": None, "error": None})
         if FLAGS["gift_down"]:
             return self.send(503, {"status": "fail", "message": "礼品卡服务暂时不可用，请稍后再试", "data": None, "error": None})
+        if FLAGS["gift_html_502"]:
+            return self.send(502, "<html><head><title>502 Bad Gateway</title></head><body><center><h1>502 Bad Gateway</h1></center><hr><center>cloudflare</center></body></html>",
+                             "text/html; charset=utf-8")
         if FLAGS["slow"]:
             time.sleep(float(FLAGS["slow"]))
         url = FLAGS["gift_shop"].rstrip("/") + self.path
@@ -1437,10 +1497,17 @@ class Handler(BaseHTTPRequestHandler):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 code, data, ctype = r.status, r.read(), r.headers.get("Content-Type", "application/json")
+                skew = r.headers.get("x-ts-skew")
         except urllib.error.HTTPError as e:
             code, data, ctype = e.code, e.read(), e.headers.get("Content-Type", "application/json")
+            skew = e.headers.get("x-ts-skew")
         except Exception as e:  # noqa
             return self.send(503, {"status": "fail", "message": f"礼品卡服务连不上: {e}", "data": None, "error": None})
+        drops = [x for x in FLAGS["gift_drop"].split(",") if x.strip()]
+        if drops and any(x.strip() in urlparse(self.path).path for x in drops) and method == "POST":
+            # Worker 已经处理了，但回复在路上丢了：直接断开
+            self.close_connection = True
+            return
         try:
             j = json.loads(data.decode("utf-8"))
             d = j.get("data") if isinstance(j, dict) else None
@@ -1449,7 +1516,8 @@ class Handler(BaseHTTPRequestHandler):
                     remember_pay_url(o["pay_url"])
         except Exception:  # noqa
             pass
-        self.send(code, data, ctype)
+        # 第 12 轮：像 api-guard 一样把「手机时间不准」的提示头带回给 App（App 按 Date 校准后重试一次）
+        self.send(code, data, ctype, extra={"x-ts-skew": skew} if skew else None)
 
     def params(self, method):
         u = urlparse(self.path)
@@ -1500,6 +1568,14 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(200, {"status": "success", "message": "操作成功", "data": xboard_server_rows()})
                 if sub == "/server/group/fetch" and method == "GET":
                     return self.send(200, {"status": "success", "message": "操作成功", "data": XB_GROUPS})
+                if sub == "/user/getUserInfoById" and method == "GET":
+                    # 同 Xboard：管理员按 id 查用户（商店 Worker 用它判断「兑换人是不是买家本人」）
+                    with LOCK:
+                        uid = to_int(p.get("id"))
+                        u = next((u for u in STATE["users"].values() if u["id"] == uid), None)
+                    if not u:
+                        return self.send(400, {"status": "fail", "message": "用户不存在", "data": None})
+                    return self.send(200, {"status": "success", "message": "操作成功", "data": {"id": u["id"], "email": u["email"]}})
                 if sub.startswith("/gift-card/"):
                     with LOCK:
                         code, body = admin_gift(method, sub, p)

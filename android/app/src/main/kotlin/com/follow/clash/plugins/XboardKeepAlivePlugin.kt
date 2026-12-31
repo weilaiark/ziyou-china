@@ -71,6 +71,9 @@ class XboardKeepAlivePlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Ac
             "openAppDetails" -> result.success(start(detailsIntent()))
             "areNotificationsEnabled" -> result.success(canNotify())
             "notify" -> result.success(notify(call))
+            // 第 12 轮：退出登录 / 换账号时清掉上一个账号的提醒（到期、流量、支付成功、公告），
+            // 不让别人在通知栏看到，也避免点开后只看到登录页
+            "cancelAccountNotifications" -> result.success(cancelAccountNotifications())
             // 第 7 轮：SIM 卡国家（不需要任何权限），只在系统语言 App 不支持时用来猜语言
             "simCountry" -> result.success(simCountry())
             // 第 11 轮：礼品卡「分享给朋友」——系统分享面板（微信 / QQ / Telegram …）
@@ -207,6 +210,16 @@ class XboardKeepAlivePlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Ac
         } catch (_: SecurityException) {
             false
         }
+    }
+
+    private fun cancelAccountNotifications(): Boolean = try {
+        val nm = NotificationManagerCompat.from(context)
+        // ids used by notify(): 7101 到期 / 7102 流量 / 7103 订单 / 7200..7200+0x7ff 公告
+        for (id in 7101..7103) nm.cancel(id)
+        for (id in 7200..(7200 + 0x7ff)) nm.cancel(id)
+        true
+    } catch (_: Exception) {
+        false
     }
 
     private companion object {

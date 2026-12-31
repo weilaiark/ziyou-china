@@ -157,9 +157,16 @@ class GiftShop {
   /// Redeem [o] (our own, issued) into this account. Safe to call twice:
   /// concurrent calls share one request; a second request is refused by
   /// Xboard (single-use code) and reported as [GiftRedeemOutcome.already].
-  Future<GiftRedeemOutcome> redeemSelf(GiftOrder o) {
+  ///
+  /// Round 12: [owner] = the account (email) the order was loaded for. If
+  /// the user logged out / switched account in the meantime the card is NOT
+  /// redeemed into the account that happens to be logged in now.
+  Future<GiftRedeemOutcome> redeemSelf(GiftOrder o, {String? owner}) {
     final code = o.code;
     if (code == null || code.isEmpty) {
+      return Future.value(GiftRedeemOutcome.failed(''));
+    }
+    if (!_ownerStillHere(owner)) {
       return Future.value(GiftRedeemOutcome.failed(''));
     }
     // Block body on purpose: `=> _redeeming.remove(..)` would hand
@@ -169,6 +176,11 @@ class GiftShop {
       _redeeming.remove(o.tradeNo);
     });
   }
+
+  /// The account that loaded an order is still the logged-in one.
+  bool _ownerStillHere(String? owner) =>
+      XboardSession.instance.loggedIn &&
+      (owner == null || owner.toLowerCase() == _who);
 
   Future<GiftRedeemOutcome> _redeem(GiftOrder o, String code) async {
     if (o.used && o.usedSelf == true) {
@@ -190,7 +202,18 @@ class GiftShop {
       }
       if (_looksUsed(e.message)) {
         // Used already - by us (an earlier auto-redeem whose answer got
-        // lost) or by someone we shared the code with. Ask the shop.
+        // lost) or by someone we shared the code with. Round 12: ask the
+        // panel's own redemption history first (authoritative, works even
+        // when the shop cannot tell who redeemed it), then the shop.
+        try {
+          if (await _api.giftCardRedeemedByMe(code)) {
+            await _markDone(o.tradeNo);
+            unawaited(_api.giftRedeemed(o.tradeNo).catchError((Object _) {}));
+            redeemedTick.value++;
+            unawaited(XboardSession.instance.refreshAll(silent: true));
+            return GiftRedeemOutcome.already();
+          }
+        } catch (_) {}
         try {
           final now = await _api.giftOrder(o.tradeNo, refresh: true);
           if (now.used && now.usedSelf == true) {
@@ -217,8 +240,13 @@ class GiftShop {
 
   Future<void> _resume() async {
     if (!enabledInBrand || !XboardSession.instance.loggedIn) return;
+    // Round 12: everything below belongs to this account; stop as soon as
+    // the user logs out or switches account (never redeem account A's card
+    // with account B's login).
+    final who = _who;
     final pending = await _list(_kPendingPrefix);
     for (final tn in pending) {
+      if (!_ownerStillHere(who)) return;
       if (await _isDone(tn)) {
         await _removePending(tn);
         continue;
@@ -232,11 +260,12 @@ class GiftShop {
       } catch (_) {
         continue;
       }
+      if (!_ownerStillHere(who)) return;
       if (o.issued) {
         if (o.isGift) {
           await _removePending(tn);
         } else {
-          await redeemSelf(o);
+          await redeemSelf(o, owner: who);
         }
       } else if (o.closed &&
           DateTime.now().difference(o.created) > const Duration(days: 2)) {

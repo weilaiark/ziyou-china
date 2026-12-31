@@ -179,6 +179,8 @@ class XboardSession extends ChangeNotifier {
     try {
       await XboardNotifyPlatform.notifier.reset(); // 换账号后重新建立基线
     } catch (_) {}
+    unawaited(XboardNotifyPlatform.cancelAll()); // round 12
+
     api.authData = null;
     subscribe = null;
     user = null;

@@ -562,6 +562,23 @@ class XboardApi {
         asMap(await _post('/user/gift-card/redeem', {'code': code})),
       );
 
+  /// Round 12: did *this account* already redeem [code]? Xboard's own
+  /// history (newest first) shows codes as the first 8 characters + `****`,
+  /// so this only answers for codes longer than 8 (our shop codes are 9+).
+  /// Used when a redeem answers 「已使用」 but the earlier reply was lost.
+  Future<bool> giftCardRedeemedByMe(String code) async {
+    final c = code.trim().toUpperCase();
+    if (c.length <= 8) return false;
+    final head = c.substring(0, 8);
+    final rows = asList(
+      await _get('/user/gift-card/history', {'per_page': 100}),
+    );
+    return rows.any((e) {
+      final x = asStr(asMap(e)['code']).toUpperCase();
+      return x.startsWith(head) && x.endsWith('****');
+    });
+  }
+
   // ------------------------------------------- gift card shop (round 11)
   // giftcard-shop Worker behind api-guard: /api/v1/x/gift/*. Same signed
   // headers + Authorization as every other call; the Worker asks the panel

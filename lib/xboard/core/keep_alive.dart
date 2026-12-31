@@ -430,6 +430,19 @@ class XboardNotifyPlatform {
     onInApp?.call(n);
   }
 
+  /// Round 12: logout / account switch removes the previous account's
+  /// notifications from the system shade (Android; no-op elsewhere).
+  static Future<void> cancelAll() async {
+    if (!Platform.isAndroid) return;
+    try {
+      await XbKeepAlive._channel.invokeMethod<bool>('cancelAccountNotifications');
+    } on MissingPluginException {
+      // older native code
+    } on PlatformException {
+      // ignore
+    }
+  }
+
   /// Android：系统是否允许本 App 发通知（Android 13+ 需要用户授权；
   /// FlClash 第一次连接时已经会申请 POST_NOTIFICATIONS）。其他平台返回 true。
   static Future<bool> enabled() async {

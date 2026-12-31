@@ -116,6 +116,10 @@ Future<void> runGift(
     QaReport.fail('$title stopped: $e\n${s.toString().split('\n').take(12).join('\n')}');
     netTail(20);
   } finally {
+    NetSecurity.clockOffsetMs = 0;
+    t.platformDispatcher.clearAllTestValues();
+    mockSet({'perf_gift': '0', 'gift_down': '0', 'gift_drop': '', 'gift_html_502': '0', 'down': '0'});
+    shopAdmin('/__config?enabled=1');
     await t.pumpWidget(const SizedBox());
     qaStopTimers();
     GiftShop.instance.debugReset();
@@ -152,6 +156,20 @@ void main() {
     ('en', Brightness.light, false),
     ('fa', Brightness.light, false),
     ('ru', Brightness.light, false),
+    // round 12: the other 12 languages (3 of them dark)
+    ('zh_TW', Brightness.light, false),
+    ('uk', Brightness.light, false),
+    ('ar', Brightness.dark, false),
+    ('tr', Brightness.light, false),
+    ('es', Brightness.light, false),
+    ('pt_BR', Brightness.light, false),
+    ('fr', Brightness.light, false),
+    ('de', Brightness.dark, false),
+    ('vi', Brightness.light, false),
+    ('th', Brightness.light, false),
+    ('id', Brightness.light, false),
+    ('ja', Brightness.dark, false),
+    ('ko', Brightness.light, false),
   ]) {
     testWidgets('gift pages $lang ${b.name}', (t) async {
       await runGift(t, 'pages $lang ${b.name}', issues, () => _pages(t, lang, b, all, issues));
@@ -167,6 +185,17 @@ void main() {
   });
   testWidgets('gift scenarios', (t) async {
     await runGift(t, 'scenarios', issues, () => _scenarios(t, issues));
+  });
+
+  // ---------------------------------------------------------------- round 12
+  testWidgets('gift pages: small phone + font 2.0, landscape, font 1.3 dark', (t) async {
+    await runGift(t, 'r12 sizes', issues, () => _sizes(t, issues));
+  });
+  testWidgets('gift: 60 cards in 我的礼品卡', (t) async {
+    await runGift(t, 'r12 long list', issues, () => _longList(t, issues));
+  });
+  testWidgets('gift scenarios r12', (t) async {
+    await runGift(t, 'r12 scenarios', issues, () => _scenariosR12(t, issues));
   });
 }
 
@@ -565,5 +594,298 @@ Future<void> _scenarios(WidgetTester t, IssueCollector issues) async {
     await _open(t, const MyGiftCardsPage(), b);
     await settle(t, frames: 10);
     check(issues.issues.isEmpty, 'session expired on 「我的礼品卡」: no crash');
+  }
+}
+
+// ================================================================= round 12
+
+int _shopCount(String email) =>
+    (shopAdmin('/__count?email=${Uri.encodeQueryComponent(email)}')['n'] as num?)?.toInt() ?? -1;
+
+/// Creates + pays an order through the API and waits until the shop issued
+/// the card. Returns the issued order as the app sees it.
+Future<GiftOrder> _issued(WidgetTester t, {String purpose = 'self', String tier = 'c50', bool pending = true}) async {
+  final api = XboardSession.instance.api;
+  final o = await net(t, api.giftCreateOrder(tierId: tier, method: 'alipay', purpose: purpose, clientRef: 'r12${DateTime.now().microsecondsSinceEpoch}'));
+  if (pending && purpose == 'self') await drive(t, GiftShop.instance.addPending(o.tradeNo));
+  mockGiftPay(o.tradeNo);
+  await waitFor(t, () => shopStatus(o.tradeNo) == 'issued', frames: 300);
+  return net(t, api.giftOrder(o.tradeNo, refresh: true));
+}
+
+String _authOf(String email) {
+  final login = curlRequest('POST', '/api/v1/passport/auth/login',
+      headers: {'Content-Type': 'application/json'}, body: utf8.encode(jsonEncode({'email': email, 'password': '12345678'})));
+  return '${((jsonDecode(login.text) as Map)['data'] as Map)['auth_data']}';
+}
+
+int _giftStatusRequests() {
+  final a = NetSecurity.debugAdapter;
+  if (a is! CurlAdapter) return -1;
+  return a.log.where((l) => l.startsWith('GET /api/v1/x/gift/order ')).length;
+}
+
+Future<void> _sizes(WidgetTester t, IssueCollector issues) async {
+  await setLang(t, 'zh_CN');
+  await _open(t, const Scaffold(body: SizedBox.expand()), Brightness.light);
+  await qaLogin(t);
+  final c = await _config(t);
+  final card = await _issued(t, purpose: 'gift', tier: 'c500');
+  for (final (size, scale, b, tag) in <(Size, double, Brightness, String)>[
+    (const Size(320, 568), 2.0, Brightness.light, '320_font2'),
+    (const Size(860, 390), 1.0, Brightness.light, 'landscape'),
+    (const Size(390, 844), 1.3, Brightness.dark, 'font13_dark'),
+  ]) {
+    setPhone(t, size: size);
+    t.platformDispatcher.textScaleFactorTestValue = scale;
+    Future<void> snap(String name) => shot(t, 'gift_r12_${tag}__$name', issues);
+
+    await _open(t, const StoreTab(), b, frames: 20);
+    await scrollTo(t, find.byKey(const ValueKey('gift-tier-c500')), steps: 25);
+    final tierSeen = find.byKey(const ValueKey('gift-tier-c500')).evaluate().isNotEmpty;
+    if (tierSeen) await t.ensureVisible(find.byKey(const ValueKey('gift-tier-c500')));
+    await settle(t, frames: 4);
+    check(tierSeen, '[$tag] store: gift tiers reachable');
+    await snap('store');
+
+    await _open(t, GiftBuyPage(tier: _tier(c, 'c500'), methods: c.methods), b);
+    await tapKey(t, 'gift-purpose-gift');
+    await settle(t, frames: 3);
+    await snap('buy');
+    final pay = find.byKey(const ValueKey('gift-pay'));
+    if (await scrollTo(t, pay)) await t.ensureVisible(pay);
+    await settle(t, frames: 2);
+    check(pay.hitTestable().evaluate().isNotEmpty, '[$tag] buy page: 「立即支付」 reachable');
+
+    await _open(t, GiftCardPageFor(order: card), b);
+    await settle(t, frames: 6);
+    check(_codeOnScreen() == card.code, '[$tag] card page shows the code');
+    await snap('card');
+
+    await _open(t, const MyGiftCardsPage(), b);
+    await snap('my_cards');
+    await _open(t, const GiftCardPage(), b, frames: 10);
+    await snap('redeem');
+  }
+  t.platformDispatcher.clearTextScaleFactorTestValue();
+  setPhone(t);
+}
+
+Future<void> _longList(WidgetTester t, IssueCollector issues) async {
+  mockSet({'perf_gift': '60'});
+  try {
+    await setLang(t, 'zh_CN');
+    await _open(t, const Scaffold(body: SizedBox.expand()), Brightness.light);
+    await qaLogin(t);
+    await _open(t, const MyGiftCardsPage(), Brightness.light, frames: 20);
+    check(find.byKey(const ValueKey('gift-item-GC20261231120000000000')).evaluate().isNotEmpty, '60 cards: newest card first');
+    await shot(t, 'gift_r12_60cards_top', issues);
+    // scroll to the end: pages 2 and 3 load by themselves
+    final last = find.byKey(const ValueKey('gift-item-GC20261231120059000059'));
+    var seen = false;
+    for (var i = 0; i < 60 && !seen; i++) {
+      await t.drag(find.byType(Scrollable).last, const Offset(0, -500), warnIfMissed: false);
+      await t.pump(const Duration(milliseconds: 120));
+      await realTick(t);
+      seen = last.evaluate().isNotEmpty;
+    }
+    check(seen, '60 cards: scrolling down loads all 3 pages by itself (no 「加载更多」 tap)');
+    await settle(t, frames: 6);
+    for (var i = 0; i < 5; i++) {
+      await t.drag(find.byType(Scrollable).last, const Offset(0, -800), warnIfMissed: false);
+      await t.pump(const Duration(milliseconds: 120));
+      await realTick(t);
+    }
+    check(find.byKey(const ValueKey('gift-more')).evaluate().isEmpty, '60 cards: no 「加载更多」 left at the end');
+    await shot(t, 'gift_r12_60cards_end', issues);
+    // a redeem elsewhere refreshes the list: still 60, still at the end
+    GiftShop.instance.redeemedTick.value++;
+    await settle(t, frames: 20);
+    check(last.evaluate().isNotEmpty, '60 cards: refresh keeps the loaded pages (no jump back to the first 20)');
+    // reload fails (shop down): list stays on screen
+    mockSet({'gift_down': '1'});
+    GiftShop.instance.redeemedTick.value++;
+    await settle(t, frames: 20);
+    check(last.evaluate().isNotEmpty && find.byType(XbError).evaluate().isEmpty, '60 cards: failed refresh keeps the list (toast only)');
+    mockSet({'gift_down': '0'});
+    await settle(t, frames: 30);
+  } finally {
+    mockSet({'perf_gift': '0', 'gift_down': '0'});
+  }
+}
+
+Future<void> _scenariosR12(WidgetTester t, IssueCollector issues) async {
+  const b = Brightness.light;
+  final api = XboardSession.instance.api;
+  var n = 0;
+  Future<void> snap(String name) => shot(t, 'gift_r12_sc_${(++n).toString().padLeft(2, '0')}_$name', issues);
+  await setLang(t, 'zh_CN');
+  await _open(t, const Scaffold(body: SizedBox.expand()), b);
+  await qaLogin(t);
+  final c = await _config(t);
+
+  // 1. redeem reply lost: the panel credited the balance, the app never saw
+  //    the answer and the shop was not told -> next try reports 已到账 once
+  {
+    final o = await _issued(t);
+    final b0 = mockBalance('demo@example.com');
+    final red = curlRequest('POST', '/api/v1/user/gift-card/redeem',
+        headers: {'Content-Type': 'application/json', 'Authorization': _authOf('demo@example.com')},
+        body: utf8.encode(jsonEncode({'code': o.code})));
+    check(red.status == 200 && mockBalance('demo@example.com') == b0 + 5000, 'reply lost: panel credited the card');
+    final r = await net(t, GiftShop.instance.redeemSelf(o));
+    check(r.ok && r.alreadyDone, 'reply lost: app reports 「已到账」, not an error');
+    check(mockBalance('demo@example.com') == b0 + 5000, 'reply lost: credited exactly once');
+    check(!(await drive(t, GiftShop.instance.debugPending())).contains(o.tradeNo), 'reply lost: order no longer pending');
+    final now = await net(t, api.giftOrder(o.tradeNo, refresh: true));
+    check(now.used && now.usedSelf == true, 'reply lost: shop knows it was redeemed by the buyer (Xboard masked email + user lookup)');
+  }
+
+  // 2. account switched after loading an order: never redeem into the other account
+  {
+    final o = await _issued(t);
+    final demo0 = mockBalance('demo@example.com');
+    await _relogin(t, 'new@example.com');
+    final new0 = mockBalance('new@example.com');
+    final r = await net(t, GiftShop.instance.redeemSelf(o, owner: 'demo@example.com'));
+    check(!r.ok && mockBalance('new@example.com') == new0, 'account switched: A\'s card is not redeemed into B');
+    await net(t, GiftShop.instance.resumePending());
+    check(mockBalance('new@example.com') == new0, 'account switched: B\'s start does not touch A\'s pending card');
+    await _relogin(t, 'demo@example.com');
+    await net(t, GiftShop.instance.resumePending());
+    check(mockBalance('demo@example.com') == demo0 + 5000, 'back to A: pending card topped up once');
+    await net(t, GiftShop.instance.resumePending());
+    check(mockBalance('demo@example.com') == demo0 + 5000 && mockBalance('new@example.com') == new0, 'back to A: no second top-up, B untouched');
+  }
+
+  // 3. paid while the app was in the background, then repeated resume
+  {
+    await _open(t, GiftBuyPage(tier: _tier(c, 'c50'), methods: c.methods), b);
+    final tn = await _buyOnPage(t, gift: false, payNow: false);
+    final b0 = mockBalance('demo@example.com');
+    await _bg(t);
+    if (tn != null) mockGiftPay(tn);
+    await t.pump(const Duration(milliseconds: 300));
+    final before = _giftStatusRequests();
+    for (var i = 0; i < 8; i++) {
+      await _fg(t);
+      await _bg(t);
+    }
+    await _fg(t);
+    final ok = await _waitCardPage(t);
+    check(ok, 'paid in background: card page opens after coming back');
+    await waitFor(t, () => hasText(tr('已到账 {0}', [money(5000)])), frames: 300);
+    check(mockBalance('demo@example.com') == b0 + 5000, 'paid in background + 9 resumes: topped up exactly once');
+    final reqs = _giftStatusRequests() - before;
+    check(issues.issues.isEmpty && reqs >= 1 && reqs <= 12, 'repeated resume: no crash, status checks not multiplied ($reqs requests)');
+    await snap('bg_paid');
+  }
+
+  // 4. phone clock 1 hour off: the shop rejects the signature, the app
+  //    learns the server time and retries once
+  {
+    NetSecurity.clockOffsetMs = -3600 * 1000;
+    final before = _shopCount('demo@example.com');
+    GiftOrder? o;
+    try {
+      o = await net(t, api.giftCreateOrder(tierId: 'c50', method: 'alipay', purpose: 'gift', clientRef: 'skew${DateTime.now().microsecondsSinceEpoch}'));
+    } catch (e) {
+      QaReport.add('  clock skew error: $e');
+    }
+    check(o != null && _shopCount('demo@example.com') == before + 1, 'clock 1 h off: gift order still created (recalibrated, one order)');
+    check(NetSecurity.clockOffsetMs.abs() < 120000, 'clock 1 h off: offset corrected');
+    if (o != null) await net(t, api.giftCancel(o.tradeNo));
+    NetSecurity.clockOffsetMs = 0;
+  }
+
+  // 5. shop Worker 5xx (HTML error page) while waiting for the payment
+  {
+    await _open(t, GiftBuyPage(tier: _tier(c, 'c50'), methods: c.methods), b);
+    final tn = await _buyOnPage(t, gift: true, payNow: false);
+    mockSet({'gift_html_502': '1'});
+    await settle(t, frames: 20);
+    await tapKey(t, 'gift-check');
+    await settle(t, frames: 4);
+    final shown = find.byType(Text).evaluate().map((e) => (e.widget as Text).data ?? '').join(' ');
+    check(!shown.contains('<html') && !shown.contains('Bad Gateway'), 'Worker 502: no raw HTML shown to the user');
+    await snap('worker_502');
+    if (tn != null) mockGiftPay(tn);
+    mockSet({'gift_html_502': '0'});
+    check(await _waitCardPage(t), 'Worker back: card page opens by itself');
+  }
+
+  // 6. reply to 「立即支付」 lost (timeout after the shop created the order):
+  //    tapping again gives the same order, not a second one
+  {
+    final before = _shopCount('demo@example.com');
+    await _open(t, GiftBuyPage(tier: _tier(c, 'c50'), methods: c.methods), b);
+    await tapKey(t, 'gift-purpose-gift');
+    mockSet({'gift_drop': '/x/gift/order'});
+    await tapKey(t, 'gift-pay');
+    await settle(t, frames: 10);
+    check(find.byKey(const ValueKey('gift-pay')).evaluate().isNotEmpty, 'reply lost on create: page still offers 「立即支付」');
+    mockSet({'gift_drop': ''});
+    await tapKey(t, 'gift-pay');
+    await waitFor(t, () => find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty, frames: 200);
+    check(_shopCount('demo@example.com') == before + 1, 'reply lost on create + tap again: exactly one order');
+    await scrollTo(t, find.text(tr('取消订单')));
+    await tapText(t, tr('取消订单'), step: 'cancel');
+    await settle(t, frames: 3);
+    await tapText(t, tr('确定'), last: true, step: 'confirm cancel');
+    await settle(t, frames: 8);
+  }
+
+  // 7. selling switched off while the user is on the pay page
+  {
+    await _open(t, GiftBuyPage(tier: _tier(c, 'c50'), methods: c.methods), b);
+    final tn = await _buyOnPage(t, gift: true, payNow: false);
+    shopAdmin('/__config?enabled=0');
+    await settle(t, frames: 10);
+    check(find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty, 'shop off while paying: pay page stays');
+    if (tn != null) mockGiftPay(tn);
+    check(await _waitCardPage(t), 'shop off while paying: the paid order still gets its card');
+    shopAdmin('/__config?enabled=1');
+  }
+
+  // 8. cold start: saved session expired + a paid self card pending
+  {
+    final o = await _issued(t);
+    final b0 = mockBalance('demo@example.com');
+    curlRequest('GET', '/__mock/drop_sessions', query: 'email=demo%40example.com');
+    GiftShop.instance.debugReset(); // "restart"
+    try {
+      await net(t, XboardSession.instance.refreshAll());
+    } catch (_) {}
+    await net(t, GiftShop.instance.resumePending());
+    await settle(t, frames: 6);
+    check(!XboardSession.instance.loggedIn && mockBalance('demo@example.com') == b0, 'expired session: logged out, nothing redeemed blindly');
+    await qaLogin(t);
+    await settle(t, frames: 10);
+    await waitFor(t, () => mockBalance('demo@example.com') == b0 + 5000, frames: 200);
+    check(mockBalance('demo@example.com') == b0 + 5000, 'after logging in again: pending card topped up once');
+    check(!(await drive(t, GiftShop.instance.debugPending())).contains(o.tradeNo), 'after logging in again: pending cleared');
+    check(issues.issues.isEmpty, 'expired session + pending card: no crash');
+  }
+
+  // 9. balance shown to the cent (6.66 / 0.01 / 1 234.56)
+  {
+    for (final cents in [666, 1, 123456, 1999]) {
+      check(money(cents) == '${BrandConfig.currencySymbol}${(cents ~/ 100)}.${(cents % 100).toString().padLeft(2, '0')}', 'money($cents) exact');
+    }
+    check(asInt(1999.9999999) == 2000 && asInt('1999.9999999') == 2000 && asInt('2000') == 2000, 'panel amounts with float noise round to the nearest cent');
+  }
+}
+
+Future<void> _bg(WidgetTester t) async {
+  for (final s in const [AppLifecycleState.inactive, AppLifecycleState.hidden, AppLifecycleState.paused]) {
+    t.binding.handleAppLifecycleStateChanged(s);
+    await t.pump(const Duration(milliseconds: 20));
+  }
+}
+
+Future<void> _fg(WidgetTester t) async {
+  for (final s in const [AppLifecycleState.hidden, AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+    t.binding.handleAppLifecycleStateChanged(s);
+    await t.pump(const Duration(milliseconds: 20));
   }
 }

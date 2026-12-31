@@ -19,9 +19,12 @@ List<dynamic> asList(dynamic v) => v is List ? v : const [];
 
 int asInt(dynamic v) {
   if (v is int) return v;
-  if (v is num) return v.toInt();
+  // Round 12: round, don't truncate - a panel / driver that answers
+  // 1999.9999999 (float noise) means 2000 cents, not 1999.
+  if (v is num) return v.isFinite ? v.round() : 0;
   if (v is bool) return v ? 1 : 0;
-  return int.tryParse('$v') ?? double.tryParse('$v')?.toInt() ?? 0;
+  final d = double.tryParse('$v');
+  return int.tryParse('$v') ?? (d != null && d.isFinite ? d.round() : 0);
 }
 
 int? asIntOrNull(dynamic v) => v == null || '$v'.isEmpty ? null : asInt(v);

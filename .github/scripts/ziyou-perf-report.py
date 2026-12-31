@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Turns the emulator smoothness run (ziyou-perf.sh) into markdown.
-A = before the smoothness work (tools/perf_baseline), B = this commit; both
+A = previous round (tools/perf_baseline_r12), B = this commit; both
 run interleaved on the same emulator, 3 passes each; tables show the median
 of the passes per scenario.
 usage: ziyou-perf-report.py <work dir> <out.md>"""

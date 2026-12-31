@@ -312,6 +312,7 @@ void main() {
   testWidgets('scenarios: support', (t) => _run(t, 'support', _support));
   testWidgets('scenarios: ui', (t) => _run(t, 'ui', _ui));
   testWidgets('scenarios: connection', (t) => _run(t, 'connection', _conn));
+  testWidgets('scenarios: round 12', (t) => _run(t, 'round 12', _r12));
 }
 
 Future<void> _run(
@@ -1277,4 +1278,65 @@ Future<void> _conn(WidgetTester t) async {
   await shot(t, 'sc_vpn_denied', _issues);
   _core.holdConnect = false;
   debugDefaultTargetPlatformOverride = null;
+}
+
+// ================================================================= round 12
+
+Future<void> _r12(WidgetTester t) async {
+  await _pumpGate(t);
+  await _apiLogin(t, 'demo@example.com');
+  final plans = await _plans(t);
+  final p1 = _plan(plans, 1)!;
+
+  // 1. account switched while A's pay page is open
+  await _push(t, CheckoutPage(plan: p1, initialPeriod: 'month_price'));
+  await _clearToasts(t);
+  await tapText(t, tr('提交订单'), step: 'r12 submit A');
+  await waitFor(t, () => find.byType(PayPage).evaluate().isNotEmpty, frames: 80);
+  await settle(t, frames: 6);
+  final aOrder = (mockState()['orders'] as List).cast<Map>().lastOrNull;
+  ok(find.byType(PayPage).evaluate().isNotEmpty && aOrder != null, 'r12: A on the pay page');
+  await drive(t, _s.logout());
+  await settle(t, frames: 10);
+  ok(find.byType(PayPage).evaluate().isEmpty && find.byType(AuthPage).evaluate().isNotEmpty,
+      'r12: logout mid-payment closes the pay page, login page shown');
+  final mark = _net.log.length;
+  for (var i = 0; i < 3; i++) {
+    await _toBackground(t);
+    await _toForeground(t);
+  }
+  await settle(t, frames: 6);
+  final userCalls = _net.log.skip(mark).where((l) => l.contains('/user/')).length;
+  ok(userCalls == 0 && _issues.issues.isEmpty, 'r12: resume while logged out: no account requests, no errors ($userCalls)');
+  await _apiLogin(t, 'new@example.com');
+  await _push(t, CheckoutPage(plan: p1, initialPeriod: 'month_price'));
+  await _clearToasts(t);
+  await tapText(t, tr('提交订单'), step: 'r12 submit B');
+  await waitFor(t, () => find.byType(PayPage).evaluate().isNotEmpty || hasText(tr('你有一个未完成的订单')), frames: 80);
+  ok(!hasText(tr('你有一个未完成的订单')) && find.byType(PayPage).evaluate().isNotEmpty,
+      'r12: B is not asked about A\'s unpaid order');
+  await settle(t, frames: 6);
+  ok(aOrder != null && !hasText('${aOrder['trade_no']}'), 'r12: B\'s pay page is B\'s own order');
+  final orders = (mockState()['orders'] as List).cast<Map>();
+  ok(orders.where((o) => o['status'] == 0).length == 2, 'r12: A\'s unpaid order untouched, B has its own');
+  await _popToRoot(t);
+
+  // 2. 20 quick background/foreground switches: refresh not multiplied
+  await _apiLogin(t, 'demo@example.com');
+  final subs = _calls('getSubscribe');
+  for (var i = 0; i < 20; i++) {
+    await _toBackground(t);
+    await _toForeground(t);
+  }
+  await settle(t, frames: 20);
+  final n = _calls('getSubscribe') - subs;
+  ok(n <= 2 && _issues.issues.isEmpty, 'r12: 20 quick resumes -> $n refreshes, no errors');
+
+  // 3. clock skew: phone 1 day ahead, panel answers -> 到期 still by panel time
+  NetSecurity.clockOffsetMs = 0;
+  mockSet({'date_offset': '-86400'});
+  await drive(t, _s.refreshAll(silent: true));
+  await settle(t, frames: 6);
+  ok(_issues.issues.isEmpty && _s.loggedIn, 'r12: phone clock 1 day off: still logged in, no errors');
+  mockSet({'date_offset': '0'});
 }

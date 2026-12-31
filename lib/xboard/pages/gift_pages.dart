@@ -709,6 +709,9 @@ class GiftCardPageFor extends StatefulWidget {
 
 class _GiftCardPageForState extends State<GiftCardPageFor> {
   late GiftOrder o = widget.order;
+
+  /// Round 12: the account this page was opened for (see redeemSelf owner).
+  final String? _owner = XboardSession.instance.email?.toLowerCase();
   bool redeeming = false;
   GiftRedeemOutcome? outcome;
   Timer? _poll;
@@ -759,7 +762,7 @@ class _GiftCardPageForState extends State<GiftCardPageFor> {
       return;
     }
     setState(() => redeeming = true);
-    final r = await GiftShop.instance.redeemSelf(o);
+    final r = await GiftShop.instance.redeemSelf(o, owner: _owner);
     if (!mounted) return;
     setState(() {
       redeeming = false;
@@ -1101,22 +1104,39 @@ class _MyGiftCardsPageState extends State<MyGiftCardsPage> {
     super.dispose();
   }
 
+  bool _autoMoreFailed = false;
+
+  /// Round 12: a reload (pull to refresh, back from a card, a redeem
+  /// elsewhere) keeps the pages already loaded instead of jumping back to
+  /// the first 20 cards, and a failed reload keeps the list on screen.
   Future<void> _load() async {
     try {
-      final r = await _api.giftOrders();
+      final pages = page < 1 ? 1 : page;
+      final r = <GiftOrder>[];
+      var last = <GiftOrder>[];
+      for (var p = 1; p <= pages; p++) {
+        last = await _api.giftOrders(page: p);
+        r.addAll(last.where((o) => !r.any((e) => e.tradeNo == o.tradeNo)));
+        if (last.length < 20) break;
+      }
       if (!mounted) return;
       setState(() {
         items = r;
         error = null;
-        page = 1;
-        more = r.length >= 20;
+        more = last.length >= 20;
+        _autoMoreFailed = false;
       });
     } catch (e) {
-      if (mounted) setState(() => error = '$e');
+      if (!mounted) return;
+      if (items == null) {
+        setState(() => error = '$e');
+      } else {
+        toast(context, '$e');
+      }
     }
   }
 
-  Future<void> _more() async {
+  Future<void> _more({bool auto = false}) async {
     if (loadingMore) return;
     setState(() => loadingMore = true);
     try {
@@ -1128,7 +1148,10 @@ class _MyGiftCardsPageState extends State<MyGiftCardsPage> {
         more = r.length >= 20;
       });
     } catch (e) {
-      if (mounted) toast(context, '$e');
+      if (!mounted) return;
+      // automatic loading stops after an error: the button stays to retry
+      _autoMoreFailed = true;
+      if (!auto) toast(context, '$e');
     } finally {
       if (mounted) setState(() => loadingMore = false);
     }
@@ -1170,9 +1193,27 @@ class _MyGiftCardsPageState extends State<MyGiftCardsPage> {
                         separatorBuilder: (_, _) => const SizedBox(height: 10),
                         itemBuilder: (context, i) {
                           if (i == list.length) {
-                            return TextButton(
-                              onPressed: loadingMore ? null : _more,
-                              child: Text(tr('加载更多')),
+                            // Round 12: the next 20 load by themselves when
+                            // the end of the list comes into view.
+                            if (!loadingMore && !_autoMoreFailed) {
+                              WidgetsBinding.instance.addPostFrameCallback((_) {
+                                if (mounted && more && !loadingMore) unawaited(_more(auto: true));
+                              });
+                            }
+                            return Center(
+                              child: loadingMore
+                                  ? const Padding(
+                                      padding: EdgeInsets.all(12),
+                                      child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2)),
+                                    )
+                                  : TextButton(
+                                      key: const ValueKey('gift-more'),
+                                      onPressed: () {
+                                        _autoMoreFailed = false;
+                                        _more();
+                                      },
+                                      child: Text(tr('加载更多')),
+                                    ),
                             );
                           }
                           final o = list[i];

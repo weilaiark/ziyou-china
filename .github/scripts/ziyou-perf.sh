@@ -104,24 +104,32 @@ for d in concord android/core/jni; do
   [ -d "$d" ] && (cd "$d" && rustup target add x86_64-linux-android > /dev/null 2>&1)
 done
 
-# B = this commit, A = before the smoothness work (tools/perf_baseline).
+# B = this commit, A = the same app with the files in tools/perf_baseline_r12/
+# swapped back in (round 12: the 7fb2dac versions of every file this round
+# changed; name = path under lib/xboard with "/" written as "__").
+# The older tools/perf_baseline/ (pre-smoothness) no longer compiles with the
+# current code and is not used any more.
 build_apk perf-test-B android-x64 -t integration_test/xboard_perf_test.dart || exit 0
 cp "$work/perf-test-B.apk" "$work/perf-test.apk"
 build_apk app-B android-x64 || note "cold start (after) skipped"
+basedir=tools/perf_baseline_r12
 swap_baseline() { # in | out
-  local f
-  for f in pages/home_page pages/pay_page xboard; do
-    local base="tools/perf_baseline/$(basename "$f").dart.txt" dst="lib/xboard/$f.dart"
+  local base rel dst
+  for base in "$basedir"/*.dart.txt; do
     [ -f "$base" ] || continue
+    rel="$(basename "$base" .dart.txt)"
+    dst="lib/xboard/${rel//__//}.dart"
+    [ -f "$dst" ] || continue
     if [ "$1" = in ]; then
-      cp "$dst" "$work/keep-$(basename "$f").dart"
+      cp "$dst" "$work/keep-$rel.dart"
       cp "$base" "$dst"
     else
-      cp "$work/keep-$(basename "$f").dart" "$dst"
+      cp "$work/keep-$rel.dart" "$dst"
     fi
   done
 }
-if [ -d tools/perf_baseline ]; then
+if ls "$basedir"/*.dart.txt > /dev/null 2>&1; then
+  note "baseline A: $(ls "$basedir" | grep -c '.dart.txt') files from $basedir"
   swap_baseline in
   build_apk perf-test-A android-x64 -t integration_test/xboard_perf_test.dart || note "before build failed"
   build_apk app-A android-x64 || note "cold start (before) skipped"
@@ -189,7 +197,7 @@ for _ in $(seq 1 40); do
   curl -fs "http://127.0.0.1:$port/" > /dev/null && break
   sleep 0.5
 done
-curl -fs "http://127.0.0.1:$port/__mock/set?perf_nodes=100&perf_sites=40" > /dev/null || note "mock flags failed"
+curl -fs "http://127.0.0.1:$port/__mock/set?perf_nodes=100&perf_sites=40&perf_gift=60" > /dev/null || note "mock flags failed"
 curl -fs "http://127.0.0.1:$port/__mock/perf_seed?orders=40&tickets=30&knowledge=40" >> "$work/mock.log" || note "mock seed failed"
 adb reverse tcp:$port tcp:$port
 

@@ -401,6 +401,14 @@ void main() {
       await waitFor(() => has(find.text(tr('提交订单'))));
       await wait(600);
       await tapText(tr('提交订单'));
+      // Round 12: passes 2 and 3 still have pass 1's unpaid order on the
+      // mock: the app asks 继续支付 / 取消旧订单并重新下单 (round-10 fix).
+      await waitFor(
+        () => has(find.text('支付宝')) || has(find.text(tr('取消旧订单并重新下单'))),
+      );
+      if (has(find.text(tr('取消旧订单并重新下单')))) {
+        await tapText(tr('取消旧订单并重新下单'), last: true);
+      }
       await waitFor(() => has(find.text('支付宝')));
       await wait(600);
       await tapText('支付宝');
@@ -426,6 +434,8 @@ void main() {
       await fling(_vScroll(find.byType(MeTab)), times: 2);
     });
     for (final (title, name) in [
+      // Round 12: 60 purchased gift cards (mock perf_gift=60, 3 pages)
+      (tr('我的礼品卡'), 'my_gift_cards_list'),
       (tr('我的订单'), 'orders_list'),
       (tr('工单'), 'tickets_list'),
       (tr('使用教程 / 帮助'), 'knowledge_list'),

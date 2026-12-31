@@ -29,9 +29,9 @@ const USDT = 'https://usdt.test';
 const ADMIN_TOKEN = 'admintok-' + 'x'.repeat(20);
 const fake = {
   users: new Map([
-    ['Bearer tokA', { email: 'alice@example.com', banned: 0, balance: 0 }],
-    ['Bearer tokB', { email: 'bob@example.com', banned: 0, balance: 0 }],
-    ['Bearer tokBan', { email: 'banned@example.com', banned: 1, balance: 0 }],
+    ['Bearer tokA', { id: 1, email: 'alice@example.com', banned: 0, balance: 0 }],
+    ['Bearer tokB', { id: 2, email: 'bob@example.com', banned: 0, balance: 0 }],
+    ['Bearer tokBan', { id: 3, email: 'banned@example.com', banned: 1, balance: 0 }],
   ]),
   templates: [],
   codes: [],
@@ -68,6 +68,13 @@ async function fakeFetch(input, init = {}) {
     const u = fake.users.get(h.get('authorization'));
     if (!u) return xjson({ status: 'fail', message: '未登录或登陆已过期' }, 403);
     return xjson({ status: 'success', data: { email: u.email, banned: u.banned, balance: u.balance } });
+  }
+  if (url.pathname === '/api/v2/secretpath/user/getUserInfoById') {
+    // 同 Xboard：管理员按 id 查用户（完整邮箱）
+    if (h.get('authorization') !== 'Bearer ' + ADMIN_TOKEN) return xjson({ message: 'Unauthorized' }, 403);
+    fake.userByIdCalls = (fake.userByIdCalls || 0) + 1;
+    const u = [...fake.users.values()].find((x) => x.id === Number(url.searchParams.get('id')));
+    return u ? xjson({ status: 'success', data: { id: u.id, email: u.email } }) : xjson({ status: 'fail', message: 'no user' }, 400);
   }
   const m = url.pathname.match(/^\/api\/v2\/secretpath\/gift-card\/([a-z-]+)$/);
   if (!m) return xjson({ message: 'not found' }, 404);
@@ -106,7 +113,9 @@ async function fakeFetch(input, init = {}) {
     let list = fake.codes.slice().reverse();
     if (body.batch_id) list = list.filter((c) => c.batch_id === body.batch_id);
     if (body.template_id) list = list.filter((c) => c.template_id === Number(body.template_id));
-    return xjson({ total: list.length, data: list.slice(0, Number(body.per_page || 15)) });
+    // 同 Xboard GiftCardController::codes：只有 user_id + 打码的 user_email，没有完整邮箱
+    const shape = (c) => { const { user, ...rest } = c; return { ...rest, user_email: user ? user.email.slice(0, 3) + '***@***' : null }; };
+    return xjson({ total: list.length, data: list.slice(0, Number(body.per_page || 15)).map(shape) });
   }
   if (act === 'toggle-code') {
     const c = fake.codes.find((x) => x.id === body.id);
@@ -124,6 +133,7 @@ function redeem(email, code) {
   c.status = 1;
   c.usage_count = 1;
   c.user = { email };
+  c.user_id = [...fake.users.values()].find((x) => x.email === email)?.id ?? null;
   c.used_at = Math.floor(Date.now() / 1000);
   return 'ok';
 }
@@ -380,6 +390,35 @@ r = await app('GET', '/orders');
 }
 r = await app('GET', '/orders', { token: 'Bearer tokB' });
 check(r.j.data.length === 0, 'my cards: other user sees none');
+
+// 第 12 轮：Xboard 的码列表不给完整邮箱（只有 user_id + 打码邮箱）。
+// 买家自己兑换、但 App 没来得及发 /redeemed（兑换的回复丢了）：Worker 要按 user_id 问面板，认出是本人。
+{
+  r = await app('POST', '/order', { form: { tier_id: 't500', method: 'wxpay', purpose: 'gift', client_ref: ref() } });
+  const o3 = r.j.data;
+  await notify('epay', epayParams(o3));
+  const code3 = row(o3.trade_no).code;
+  redeem('alice@example.com', code3);
+  const calls0 = fake.userByIdCalls || 0;
+  r = await app('GET', '/order', { query: '?trade_no=' + o3.trade_no + '&refresh=1' });
+  check(r.j.data.code_state === 'used' && r.j.data.used_self === true && r.j.data.used_by === 'ali***@***',
+    'r12: self-redeemed without hint -> used_self via user_id lookup', r.j.data);
+  check((fake.userByIdCalls || 0) === calls0 + 1, 'r12: one admin user lookup');
+  r = await app('GET', '/order', { query: '?trade_no=' + o3.trade_no + '&refresh=1' });
+  check((fake.userByIdCalls || 0) === calls0 + 1 && r.j.data.used_self === true, 'r12: result cached, no second lookup');
+  // 码列表里给的打码邮箱，不是 Worker 自己拼的
+  const it = (await app('GET', '/orders')).j.data.find((x) => x.trade_no === o2.trade_no);
+  check(it && it.used_by === 'bob***@***' && it.used_self === false, 'r12: other redeemer still masked + not self');
+}
+// 第 12 轮：意外异常 -> JSON 503，不是 Cloudflare 1101 错误页
+{
+  const realPrepare = env.DB.prepare;
+  let n = 0;
+  env.DB.prepare = function (sql) { if (/FROM orders WHERE email = \? AND client_ref/.test(sql) && n++ === 0) throw new Error('D1 hiccup'); return realPrepare.call(this, sql); };
+  const rr = await app('POST', '/order', { form: { tier_id: 't1', method: 'alipay', purpose: 'self', client_ref: ref() } });
+  env.DB.prepare = realPrepare;
+  check(rr.status === 503 && rr.j && rr.j.status === 'fail' && /稍后再试/.test(rr.j.message), 'r12: unexpected error -> JSON 503', { s: rr.status, t: rr.t && rr.t.slice(0, 80) });
+}
 
 // USDT（BEpusdt：GET 回调、无 sign_type、整数金额）
 r = await app('POST', '/order', { form: { tier_id: 't1', method: 'usdt', purpose: 'self', client_ref: ref() } });

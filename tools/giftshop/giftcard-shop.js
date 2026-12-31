@@ -705,15 +705,35 @@ async function refreshCodeState(env, o, fetchImpl = fetch, force = false) {
     }
     const st = toInt(row.status);
     const state = st === 1 || toInt(row.usage_count) >= toInt(row.max_usage, 1) ? 'used' : st === 2 ? 'expired' : st === 3 ? 'disabled' : 'unused';
-    const email = String((row.user && row.user.email) || '').toLowerCase();
-    const usedSelf = state === 'used' ? (email ? (email === o.email ? 1 : 0) : o.used_self) : null;
-    const usedBy = state === 'used' ? (email ? maskEmail(email) : o.used_by || null) : null;
+    // 第 12 轮：Xboard 的 /gift-card/codes 只给 user_id 和打好码的 user_email（前 3 位 + ***@***），
+    // 不给完整邮箱 —— 「是不是买家自己兑换的」要按 user_id 再问一次面板（只问一次，结果存下来）。
+    let usedSelf = null;
+    let usedBy = null;
+    if (state === 'used') {
+      const full = String((row.user && row.user.email) || '').toLowerCase();
+      usedBy = str(row.user_email, 64) || (full ? maskEmail(full) : '') || o.used_by || null;
+      if (full) usedSelf = full === o.email ? 1 : 0;
+      else if (o.used_self != null) usedSelf = o.used_self;
+      else if (toInt(row.user_id) > 0) usedSelf = await userIsBuyer(env, toInt(row.user_id), o.email, fetchImpl);
+    }
     const usedAt = state === 'used' ? toInt(row.used_at) || o.used_at || t : null;
     await run(env, 'UPDATE orders SET state_checked_at = ?, code_state = ?, used_self = ?, used_by = ?, used_at = ? WHERE trade_no = ?',
       t, state, usedSelf, usedBy, usedAt, o.trade_no);
     return { ...o, state_checked_at: t, code_state: state, used_self: usedSelf, used_by: usedBy, used_at: usedAt };
   } catch {
     return o;
+  }
+}
+
+/** 兑换人 user_id 是不是买家本人（管理员接口 /user/getUserInfoById）。查不到返回 null（下次再查）。 */
+async function userIsBuyer(env, userId, buyerEmail, fetchImpl = fetch) {
+  try {
+    const j = await xbAdmin(env, 'GET', '/user/getUserInfoById', { id: userId }, fetchImpl);
+    const email = String((j && j.data && j.data.email) || '').toLowerCase();
+    if (!email) return null;
+    return email === buyerEmail ? 1 : 0;
+  } catch {
+    return null;
   }
 }
 
@@ -1301,10 +1321,24 @@ export default {
     } catch (e) {
       return text('D1 初始化失败：' + String(e && e.message), 500);
     }
-    if (path === API_PREFIX || path.startsWith(API_PREFIX + '/')) return handleApp(request, env, ctx, url);
+    // 第 12 轮：意外异常（D1 抖动等）不能变成 Cloudflare 的 1101 HTML 错误页：
+    // App 收到 JSON「稍后再试」，支付网关收到 fail（它会按自己的规则重发通知）。
+    if (path === API_PREFIX || path.startsWith(API_PREFIX + '/')) {
+      try {
+        return await handleApp(request, env, ctx, url);
+      } catch (e) {
+        await event(env, null, 'app_error', `${path} ${String(e && e.message)}`);
+        return fail('礼品卡服务暂时出错，请稍后再试', 503);
+      }
+    }
     const nm = path.match(/^\/pay\/(notify|return)\/(epay|usdt)$/);
     if (nm && (request.method === 'GET' || request.method === 'POST')) {
-      return nm[1] === 'notify' ? handleNotify(request, env, ctx, nm[2], url) : handleReturn(request, env, ctx, nm[2], url);
+      try {
+        return await (nm[1] === 'notify' ? handleNotify(request, env, ctx, nm[2], url) : handleReturn(request, env, ctx, nm[2], url));
+      } catch (e) {
+        await event(env, null, 'notify_error', `${nm[2]} ${String(e && e.message)}`);
+        return text('fail', 500);
+      }
     }
     if (path === ADMIN_PATH && request.method === 'GET') {
       return new Response(ADMIN_HTML, {
