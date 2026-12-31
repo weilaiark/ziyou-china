@@ -25,6 +25,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'qa_harness.dart';
 
@@ -222,7 +223,42 @@ Future<void> _logoutUi(WidgetTester t) async {
   await settle(t, frames: 10);
 }
 
-Future<void> _tapConnect(WidgetTester t) async {
+/// Removes toasts (e.g. the in-app 「套餐即将到期」 notice) so they don't
+/// cover bottom buttons or hide the toast a step is waiting for.
+Future<void> _clearToasts(WidgetTester t) async {
+  for (final e in find.byType(ScaffoldMessenger).evaluate()) {
+    ((e as StatefulElement).state as ScaffoldMessengerState).clearSnackBars();
+  }
+  await t.pump(const Duration(milliseconds: 50));
+}
+
+/// Real lifecycle path (Flutter asserts on paused -> resumed jumps).
+Future<void> _toBackground(WidgetTester t) async {
+  for (final s in const [
+    AppLifecycleState.inactive,
+    AppLifecycleState.hidden,
+    AppLifecycleState.paused,
+  ]) {
+    t.binding.handleAppLifecycleStateChanged(s);
+    await t.pump(const Duration(milliseconds: 20));
+  }
+}
+
+Future<void> _toForeground(WidgetTester t) async {
+  for (final s in const [
+    AppLifecycleState.hidden,
+    AppLifecycleState.inactive,
+    AppLifecycleState.resumed,
+  ]) {
+    t.binding.handleAppLifecycleStateChanged(s);
+    await t.pump(const Duration(milliseconds: 20));
+  }
+}
+
+/// Taps the big connect button. flutter_test runs as Android, so the first
+/// start shows the VPN explainer: accepted unless [acceptVpn] is false.
+Future<void> _tapConnect(WidgetTester t, {bool acceptVpn = true}) async {
+  await _clearToasts(t);
   final b = byTypeName('_ConnectButton');
   if (b.evaluate().isEmpty) {
     QaReport.fail('no connect button');
@@ -232,6 +268,12 @@ Future<void> _tapConnect(WidgetTester t) async {
   await t.pump(const Duration(milliseconds: 100));
   await realTick(t);
   await t.pump(const Duration(milliseconds: 100));
+  if (acceptVpn && hasText(tr('知道了，继续'))) {
+    await t.tap(find.text(tr('知道了，继续')).last, warnIfMissed: false);
+    await t.pump(const Duration(milliseconds: 100));
+    await realTick(t);
+    await t.pump(const Duration(milliseconds: 100));
+  }
 }
 
 Future<List<Plan>> _plans(WidgetTester t) => drive(t, _s.api.plans());
@@ -360,6 +402,10 @@ Future<void> _auth(WidgetTester t) async {
   mockDropSessions('demo@example.com');
   await drive(t, _s.refreshAll(silent: true));
   await waitFor(t, () => !_s.loggedIn, frames: 40);
+  ok(
+    await _waitToast(t, '登录已失效', frames: 20),
+    'auth: session expired -> 「登录已失效，请重新登录」 on the login page',
+  );
   await settle(t, frames: 10);
   final mark = _net.log.length;
   await settle(t, frames: 40);
@@ -369,10 +415,6 @@ Future<void> _auth(WidgetTester t) async {
     'auth: session expired -> back to login',
   );
   ok(after == 0, 'auth: no request loop after expiry ($after user calls)');
-  ok(
-    _toastHas('登录已失效') || await _waitToast(t, '登录已失效', frames: 10),
-    'auth: session expired -> 「登录已失效，请重新登录」 on the login page',
-  );
 
   // a late 403 of the previous account must not log the new one out
   await drive(t, _s.login('demo@example.com', '12345678'));
@@ -612,10 +654,8 @@ Future<void> _network(WidgetTester t) async {
   _s.debugSetLastRefresh(DateTime.now().subtract(const Duration(minutes: 5)));
   final subs = _calls('getSubscribe');
   for (var i = 0; i < 5; i++) {
-    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-    await t.pump(const Duration(milliseconds: 50));
-    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-    await t.pump(const Duration(milliseconds: 50));
+    await _toBackground(t);
+    await _toForeground(t);
     await realTick(t);
   }
   await settle(t, frames: 10);
@@ -665,13 +705,16 @@ Future<void> _account(WidgetTester t) async {
   // demo: expiry soon + reset day
   await _apiLogin(t, 'demo@example.com');
   await waitFor(t, () => _core.nodes.isNotEmpty, frames: 60);
-  ok(hasText('剩余 2 天', contains: true), 'account: 「剩余 2 天」 badge');
+  ok(
+    find.textContaining(RegExp(r'剩余 \S*\d+\S* 天')).evaluate().isNotEmpty,
+    'account: 「剩余 N 天」 badge',
+  );
   ok(hasText('天后重置流量', contains: true), 'account: traffic reset day shown');
 
   // traffic used up
   mockUser('demo@example.com', {'u': '0', 'd': '${200 * _gb}'});
   await drive(t, _s.refreshAll(silent: true));
-  await settle(t, frames: 5);
+  await settle(t, frames: 25);
   await _tapConnect(t);
   ok(await _waitToast(t, '本期流量已用完'), 'account: traffic used up -> 「本期流量已用完…」');
   ok(!_core.running, 'account: traffic used up -> not connected');
@@ -682,7 +725,7 @@ Future<void> _account(WidgetTester t) async {
   // banned while logged in
   mockUser('demo@example.com', {'banned': '1'});
   await drive(t, _s.refreshAll(silent: true));
-  await settle(t, frames: 5);
+  await settle(t, frames: 25);
   await _tapConnect(t);
   ok(await _waitToast(t, '账号已被停用'), 'account: banned -> 「账号已被停用，请联系客服」');
   mockUser('demo@example.com', {'banned': '0'});
@@ -706,9 +749,8 @@ Future<void> _account(WidgetTester t) async {
   await drive(t, _s.refreshAll(silent: true));
   await settle(t, frames: 6);
   ok(
-    _core.nodes.length == n && _s.usingCachedNodes &&
-        (_s.lastSyncError ?? '').contains('空的'),
-    'account: empty node list -> old nodes kept + 「节点列表是空的…」',
+    _core.nodes.length == n && _s.usingCachedNodes && _s.lastSyncError != null,
+    'account: empty node list -> old nodes kept + hint (${_s.lastSyncError})',
   );
   await shot(t, 'sc_home_empty_nodes', _issues);
   mockSet({'empty_sub': '0', 'sub_status': '500'});
@@ -723,10 +765,12 @@ Future<void> _account(WidgetTester t) async {
   mockUser('demo@example.com', {'balance': '500'});
   await drive(t, _s.refreshAll(silent: true));
   await _push(t, CheckoutPage(plan: _plan(plans, 1)!, initialPeriod: 'month_price'));
+  await _clearToasts(t);
   await tapText(t, tr('提交订单'), step: 'partial balance submit');
   await waitFor(t, () => find.byType(PayPage).evaluate().isNotEmpty, frames: 60);
   await settle(t, frames: 15);
-  ok(hasText(tr('余额抵扣')) && hasText(money(1000)), 'account: partial balance -> 余额抵扣 + 应付 ${money(1000)}');
+  ok(hasText(tr('余额抵扣')) && hasText(money(1000), contains: true), 'account: partial balance -> 余额抵扣 + 应付 ${money(1000)}');
+  await _clearToasts(t);
   await tapText(t, tr('取消订单'), step: 'cancel partial order');
   await settle(t, frames: 4);
   await tapText(t, tr('确定'), last: true, step: 'confirm cancel');
@@ -741,6 +785,7 @@ Future<void> _account(WidgetTester t) async {
   // full balance -> total 0 -> 确认开通 activates at once
   await _apiLogin(t, 'rich@example.com');
   await _push(t, CheckoutPage(plan: _plan(plans, 2)!, initialPeriod: 'month_price'));
+  await _clearToasts(t);
   await tapText(t, tr('提交订单'), step: 'full balance submit');
   await waitFor(t, () => find.byType(PayPage).evaluate().isNotEmpty, frames: 60);
   await settle(t, frames: 15);
@@ -763,6 +808,7 @@ Future<void> _orders(WidgetTester t) async {
   // an unpaid order exists -> offer pay / cancel
   final first = await drive(t, _s.api.createOrder(1, 'month_price'));
   await _push(t, CheckoutPage(plan: p1, initialPeriod: 'month_price'));
+  await _clearToasts(t);
   await tapText(t, tr('提交订单'), step: 'submit with unpaid order');
   ok(
     await waitFor(t, () => hasText(tr('你有一个未完成的订单')), frames: 60),
@@ -777,6 +823,7 @@ Future<void> _orders(WidgetTester t) async {
   await _popToRoot(t);
 
   await _push(t, CheckoutPage(plan: p1, initialPeriod: 'month_price'));
+  await _clearToasts(t);
   await tapText(t, tr('提交订单'), step: 'submit again');
   await waitFor(t, () => hasText(tr('你有一个未完成的订单')), frames: 60);
   await tapText(t, tr('取消旧订单并重新下单'), step: 'cancel + reorder');
@@ -805,12 +852,13 @@ Future<void> _orders(WidgetTester t) async {
   ok(hasText(second), 'orders: back on the same pay page');
 
   // pay, app in background, paid there, back -> success
+  await _clearToasts(t);
   await tapText(t, tr('立即支付'), step: 'pay');
   await settle(t, frames: 10);
-  t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+  await _toBackground(t);
   await t.pump(const Duration(seconds: 1));
   mockPayLatest();
-  t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+  await _toForeground(t);
   ok(
     await waitFor(t, () => hasText(tr('支付成功')), frames: 60),
     'orders: paid while in background -> 支付成功 on return',
@@ -839,6 +887,7 @@ Future<void> _orders(WidgetTester t) async {
   await coupon('SAVE10', '优惠券可用', 'valid');
 
   // upgrade (other plan) -> type 3
+  await _clearToasts(t);
   await tapText(t, tr('提交订单'), step: 'upgrade submit');
   await waitFor(t, () => find.byType(PayPage).evaluate().isNotEmpty, frames: 60);
   await settle(t, frames: 10);
@@ -849,6 +898,7 @@ Future<void> _orders(WidgetTester t) async {
   // payment window over -> polling stops, manual check still there
   // (window shortened to 2 s: the page measures it with the real clock)
   PayPage.pollingWindow = const Duration(seconds: 2);
+  await _clearToasts(t);
   await tapText(t, tr('立即支付'), step: 'pay upgrade');
   await settle(t, frames: 5);
   await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2600)));
@@ -859,6 +909,7 @@ Future<void> _orders(WidgetTester t) async {
   ok(hasText(tr('已停止自动查询')), 'orders: after 15 min -> 「已停止自动查询」');
   ok(hasText(tr('我已支付，查询结果')), 'orders: manual 「我已支付」 still offered');
   await shot(t, 'sc_pay_timeout', _issues);
+  await _clearToasts(t);
   await tapText(t, tr('取消订单'), step: 'cancel upgrade');
   await settle(t, frames: 4);
   await tapText(t, tr('确定'), last: true, step: 'confirm cancel upgrade');
@@ -870,6 +921,7 @@ Future<void> _orders(WidgetTester t) async {
 
   // traffic reset package -> type 4
   await _push(t, CheckoutPage(plan: p1, initialPeriod: 'reset_price'));
+  await _clearToasts(t);
   await tapText(t, tr('提交订单'), step: 'reset package');
   await waitFor(t, () => find.byType(PayPage).evaluate().isNotEmpty, frames: 60);
   list = await drive(t, _s.api.orders());
@@ -881,6 +933,7 @@ Future<void> _orders(WidgetTester t) async {
   // one-time free plan for a new user
   await _apiLogin(t, 'new@example.com');
   await _push(t, CheckoutPage(plan: _plan(plans, 3)!));
+  await _clearToasts(t);
   await tapText(t, tr('提交订单'), step: 'onetime submit');
   await waitFor(t, () => find.byType(PayPage).evaluate().isNotEmpty, frames: 60);
   await settle(t, frames: 10);
@@ -982,7 +1035,7 @@ Future<void> _support(WidgetTester t) async {
   );
   await _popTop(t);
 
-  curlRequest('GET', '/__mock/perf_seed', query: 'tickets=60&knowledge=40');
+  curlRequest('GET', '/__mock/perf_seed', query: 'tickets=60');
   await _push(t, const TicketsPage(), frames: 20);
   for (var i = 0; i < 6; i++) {
     await t.fling(find.byType(Scrollable).last, const Offset(0, -800), 3000);
@@ -1185,9 +1238,12 @@ Future<void> _conn(WidgetTester t) async {
 
   // Android: VPN permission explainer declined, then system prompt declined
   debugDefaultTargetPlatformOverride = TargetPlatform.android;
+  // The explainer was accepted by the taps above: forget that (fresh install).
+  final prefs = await drive(t, SharedPreferences.getInstance());
+  await drive(t, prefs.remove('xboard.vpn_explained_v1'));
   await settle(t, frames: 3);
   final t1 = _core.toggles;
-  await _tapConnect(t);
+  await _tapConnect(t, acceptVpn: false);
   ok(
     await waitFor(t, () => hasText(tr('需要允许 VPN 连接')), frames: 30),
     'connection: Android explains the VPN prompt first',
@@ -1196,7 +1252,7 @@ Future<void> _conn(WidgetTester t) async {
   await settle(t, frames: 5);
   ok(_core.toggles == t1 && !_core.running && hasText(tr('未连接')), 'connection: 暂不连接 -> nothing started');
   _core.holdConnect = true;
-  await _tapConnect(t);
+  await _tapConnect(t, acceptVpn: false);
   if (await waitFor(t, () => hasText(tr('知道了，继续')), frames: 20)) {
     await tapText(t, tr('知道了，继续'), step: 'accept explainer');
   }

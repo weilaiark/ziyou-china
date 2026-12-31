@@ -394,6 +394,13 @@ class _ShellState extends State<_Shell> {
               ),
               child: SafeArea(
                 right: false,
+                // Scenario round: a phone in landscape (~390 high) overflowed
+                // the rail by a few pixels; scroll it when it doesn't fit.
+                child: LayoutBuilder(
+                  builder: (context, box) => SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: box.maxHeight),
+                      child: IntrinsicHeight(
                 child: NavigationRail(
                   extended: extended,
                   minExtendedWidth: 220,
@@ -462,6 +469,10 @@ class _ShellState extends State<_Shell> {
                         padding: const EdgeInsets.symmetric(vertical: 2),
                       ),
                   ],
+                ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),

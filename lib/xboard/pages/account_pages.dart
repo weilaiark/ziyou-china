@@ -61,7 +61,11 @@ class _SessionsPageState extends State<SessionsPage> {
     return list;
   }
 
-  void _reload() => setState(() => _future = _load());
+  // Block body: an arrow would return the Future from the setState
+  // callback (debug assertion -> 重试 / 下拉刷新 threw).
+  void _reload() => setState(() {
+    _future = _load();
+  });
 
   Future<void> _kick(ActiveSession s) async {
     if (!await confirm(

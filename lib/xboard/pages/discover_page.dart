@@ -27,6 +27,13 @@ import 'onboarding_page.dart' show showVpnPermissionExplainer;
 
 const double _cardExtent = 148;
 
+/// Card height grows with the system font size (large-font users at 1.3×
+/// / 2× overflowed the fixed 148).
+double _cardExtentFor(BuildContext context) {
+  final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+  return _cardExtent + (scale - 1).clamp(0.0, 2.0) * 80;
+}
+
 // ======================================================================
 //  发现 tab
 // ======================================================================
@@ -166,7 +173,7 @@ class _DiscoverTabState extends ConsumerState<DiscoverTab> {
                                 crossAxisCount: cols,
                                 mainAxisSpacing: XbSpace.md,
                                 crossAxisSpacing: XbSpace.md,
-                                mainAxisExtent: _cardExtent,
+                                mainAxisExtent: _cardExtentFor(context),
                               ),
                           delegate: SliverChildBuilderDelegate(
                             (c, i) => _SiteCard(
@@ -639,9 +646,22 @@ class _BannerCard extends StatelessWidget {
                       child: _SiteIcon(site: banner.site, size: 120),
                     ),
                   ),
-                Padding(
+                // Scenario round: the banner height is fixed by its aspect
+                // ratio, so on a 320-wide phone / large system font the text
+                // overflowed. Font growth is capped here and lower-priority
+                // lines drop out when there is no room.
+                MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.15,
+                  child: Padding(
                   padding: const EdgeInsets.all(XbSpace.lg),
-                  child: Column(
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                    final h = box.maxHeight;
+                    final f = MediaQuery.textScalerOf(context).scale(10) / 10;
+                    final showPill = h >= 90 * f;
+                    final subLines = h >= (showPill ? 108 : 70) * f ? 2 : 1;
+                    final showSub = b.subtitle.isNotEmpty && h >= 52 * f;
+                    return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -655,11 +675,11 @@ class _BannerCard extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      if (b.subtitle.isNotEmpty) ...[
+                      if (showSub) ...[
                         const SizedBox(height: 4),
                         Text(
                           b.subtitle,
-                          maxLines: 2,
+                          maxLines: subLines,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             color: Color(0xE6FFFFFF),
@@ -667,6 +687,7 @@ class _BannerCard extends StatelessWidget {
                           ),
                         ),
                       ],
+                      if (showPill) ...[
                       const SizedBox(height: XbSpace.md),
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -686,7 +707,11 @@ class _BannerCard extends StatelessWidget {
                           ),
                         ),
                       ),
+                      ],
                     ],
+                    );
+                    },
+                  ),
                   ),
                 ),
               ],

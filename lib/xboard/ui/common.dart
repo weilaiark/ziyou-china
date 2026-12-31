@@ -296,7 +296,11 @@ class AsyncPage<T> extends StatefulWidget {
 class _AsyncPageState<T> extends State<AsyncPage<T>> {
   late Future<T> _future = widget.load();
 
-  void _reload() => setState(() => _future = widget.load());
+  // Block body: an arrow would return the Future from the setState
+  // callback (debug assertion -> 重试 / 下拉刷新 threw).
+  void _reload() => setState(() {
+    _future = widget.load();
+  });
 
   @override
   Widget build(BuildContext context) {
