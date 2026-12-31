@@ -34,3 +34,4 @@
 2026-12-31T02:20:30Z abcd000 check success run=52884384736
 2026-12-31T02:33:18Z abcd000 macos-arm64 success run=52884384736
 2026-12-31T02:39:46Z abcd000 android-arm64 success run=52884384736
+2026-12-31T02:50:51Z abcd000 windows-amd64 success run=52884384736
