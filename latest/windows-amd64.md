@@ -1,8 +1,8 @@
 # windows-amd64: success
 
-- commit: 6d143f3a02fd2047e6293430eef2edbfa3020024
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/53016011532 (attempt 1)
-- time: 2026-12-31T18:58:50Z
+- commit: 5fa4f3f8d02be652da7a6ee69f76f1b00d61023a
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/53043739622 (attempt 1)
+- time: 2026-12-31T22:24:41Z
 
 ## steps
 ```
@@ -51,21 +51,21 @@ Warning: A message named "VerificationKeyNotFound" has not been defined for the 
 Warning: A message named "VerificationSignatureDoesntExist" has not been defined for the "chineseSimplified" language. Will use the English message from Default.isl.
 Warning: A message named "VerificationSignatureInvalid" has not been defined for the "chineseSimplified" language. Will use the English message from Default.isl.
 
-Successful compile (34.328 sec). Resulting Setup program filename is:
-D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261231.6d143f3-windows-amd64-setup.exe
-# remove D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261231.6d143f3-windows-amd64-setup_exe and D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261231.6d143f3-windows-amd64-setup.iss
-# zip the contents of D:\a\ziyou-china\ziyou-china\build/windows/x64/runner/Release into D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261231.6d143f3-windows-amd64-portable.zip
-6c2fd9bab2a10e702687a5579da2c33904d9830e76132ef1d853b1582939ba36  FlClash-0.9.7-nightly.20261231.6d143f3-windows-amd64-setup.exe
-5256315998d2303b2130fa10081293d491c299dab6fed1af59abcc9c17743f8b  FlClash-0.9.7-nightly.20261231.6d143f3-windows-amd64-portable.zip
+Successful compile (36.844 sec). Resulting Setup program filename is:
+D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261231.5fa4f3f-windows-amd64-setup.exe
+# remove D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261231.5fa4f3f-windows-amd64-setup_exe and D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261231.5fa4f3f-windows-amd64-setup.iss
+# zip the contents of D:\a\ziyou-china\ziyou-china\build/windows/x64/runner/Release into D:\a\ziyou-china\ziyou-china\dist\FlClash-0.9.7-nightly.20261231.5fa4f3f-windows-amd64-portable.zip
+51b8434abcd3b84d62d73d875984cf06d840e0277a8a498c13fde3d428e5f08e  FlClash-0.9.7-nightly.20261231.5fa4f3f-windows-amd64-setup.exe
+d84bb615e25afc9835c13d1a168464103fe42e7c604ea8eeb5db088278328476  FlClash-0.9.7-nightly.20261231.5fa4f3f-windows-amd64-portable.zip
 ```
 
 ## dist
 ```
 total 96965
-drwxr-xr-x 1 runneradmin 197121        0 Dec 31 18:58 .
-drwxr-xr-x 1 runneradmin 197121        0 Dec 31 18:57 ..
--rw-r--r-- 1 runneradmin 197121      261 Dec 31 18:58 FlClash-0.9.7-nightly.20261231.6d143f3-SHA256SUMS
--rw-r--r-- 1 runneradmin 197121 59984343 Dec 31 18:58 FlClash-0.9.7-nightly.20261231.6d143f3-windows-amd64-portable.zip
--rwxr-xr-x 1 runneradmin 197121 39285886 Dec 31 18:58 FlClash-0.9.7-nightly.20261231.6d143f3-windows-amd64-setup.exe
--rw-r--r-- 1 runneradmin 197121      912 Dec 31 18:58 manifest.json
+drwxr-xr-x 1 runneradmin 197121        0 Dec 31 22:24 .
+drwxr-xr-x 1 runneradmin 197121        0 Dec 31 22:22 ..
+-rw-r--r-- 1 runneradmin 197121      261 Dec 31 22:24 FlClash-0.9.7-nightly.20261231.5fa4f3f-SHA256SUMS
+-rw-r--r-- 1 runneradmin 197121 59985841 Dec 31 22:24 FlClash-0.9.7-nightly.20261231.5fa4f3f-windows-amd64-portable.zip
+-rwxr-xr-x 1 runneradmin 197121 39288784 Dec 31 22:24 FlClash-0.9.7-nightly.20261231.5fa4f3f-windows-amd64-setup.exe
+-rw-r--r-- 1 runneradmin 197121      912 Dec 31 22:24 manifest.json
 ```
