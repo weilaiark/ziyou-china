@@ -30,6 +30,10 @@ class BrandConfig {
   /// 客服 / Telegram 群链接（「我的」页面「联系客服」按钮）。留空则隐藏。
   static const String supportUrl = 'https://t.me/your_group';
 
+  /// 礼品卡购买地址（你的发卡网）。填了以后「我的 → 兑换礼品卡」页面会多一个
+  /// 「去购买礼品卡」按钮，用户买到卡密后回 App 兑换成余额 / 套餐。留空则不显示。
+  static const String giftCardShopUrl = '';
+
   /// 更多客服渠道（国内用户常用）。留空的不显示。
   /// QQ 群：填 QQ 群号（App 里点一下复制群号），或填加群链接（https://qm.qq.com/...）
   static const String supportQQ = '';

@@ -39,6 +39,13 @@ class _AuthPageState extends State<AuthPage> {
     super.initState();
     email.text = session.email ?? '';
     _loadConfig();
+    if (session.sessionExpired) {
+      // Logged out by the panel (not by the user): say why, once.
+      session.sessionExpired = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) toast(context, tr('登录已失效，请重新登录'));
+      });
+    }
   }
 
   Future<void> _loadConfig() async {
@@ -97,6 +104,7 @@ class _AuthPageState extends State<AuthPage> {
       (mode == _AuthMode.register && (config?.isEmailVerify ?? false));
 
   Future<void> _sendCode() async {
+    if (busy || countdown > 0) return; // double tap / keyboard submit
     if (email.text.trim().isEmpty) {
       toast(context, tr('请先填写邮箱'));
       return;
@@ -160,6 +168,7 @@ class _AuthPageState extends State<AuthPage> {
   }
 
   Future<void> _submit() async {
+    if (busy) return; // double tap / keyboard 「完成」 while a request runs
     final err = _validate();
     if (err != null) {
       toast(context, err);

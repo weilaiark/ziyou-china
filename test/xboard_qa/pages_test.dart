@@ -375,7 +375,7 @@ Future<void> _screens(
     await open(const GiftCardPage(), frames: 10);
     final g = find.byType(TextField);
     if (g.evaluate().isNotEmpty) {
-      await t.enterText(g.first, 'GIFT10');
+      await t.enterText(g.first, 'GCBAL10ABCDEF');
       await t.pump();
     }
     await snap('gift_card');

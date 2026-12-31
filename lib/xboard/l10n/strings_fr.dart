@@ -621,4 +621,17 @@ const kStringsFr = <String, String>{
   'QQ 群': 'Groupe QQ',
   '微信客服': 'Support WeChat',
   '复制': 'Copier',
+  // 常见场景测试轮
+  '已停止等待，结果稍后会自动更新': 'Attente arrêtée. Le résultat se mettra à jour automatiquement',
+  '你有一个未完成的订单': 'Vous avez une commande non terminée',
+  '{0}，应付 {1}。可以继续支付，或取消它后重新下单。': '{0}, montant dû {1}. Vous pouvez la payer, ou l’annuler et commander à nouveau.',
+  '取消旧订单并重新下单': 'Annuler l’ancienne commande et recommander',
+  '继续支付': 'Continuer le paiement',
+  '去购买礼品卡': 'Acheter des cartes cadeaux',
+  '操作太频繁，请稍后再试': 'Trop de requêtes, réessayez plus tard',
+  '服务器暂时出错（HTTP {0}），请稍后再试': 'Erreur serveur (HTTP {0}), réessayez plus tard',
+  '账号已被停用，请联系客服': 'Ce compte a été suspendu, contactez le support',
+  '本期流量已用完，可以购买流量重置包或升级套餐': 'Le trafic de cette période est épuisé. Achetez une remise à zéro du trafic ou passez à une offre supérieure',
+  '再按一次退出': 'Appuyez encore sur retour pour quitter',
+  '没有连上。如果系统弹出了 VPN 连接请求，请点「确定」；也可以换个节点再试': 'Non connecté. Si le système a demandé d’autoriser une connexion VPN, appuyez sur « OK » ; vous pouvez aussi essayer un autre nœud',
 };

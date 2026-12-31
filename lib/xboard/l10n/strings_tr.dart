@@ -626,4 +626,17 @@ const kStringsTr = <String, String>{
   'QQ 群': 'QQ grubu',
   '微信客服': 'WeChat desteği',
   '复制': 'Kopyala',
+  // 常见场景测试轮
+  '已停止等待，结果稍后会自动更新': 'Beklemeyi bıraktınız. Sonuç daha sonra otomatik güncellenecek',
+  '你有一个未完成的订单': 'Tamamlanmamış bir siparişiniz var',
+  '{0}，应付 {1}。可以继续支付，或取消它后重新下单。': '{0}, ödenecek tutar {1}. Ödemeye devam edebilir ya da iptal edip yeniden sipariş verebilirsiniz.',
+  '取消旧订单并重新下单': 'Eski siparişi iptal et ve yeniden sipariş ver',
+  '继续支付': 'Ödemeye devam et',
+  '去购买礼品卡': 'Hediye kartı satın al',
+  '操作太频繁，请稍后再试': 'Çok fazla istek, lütfen daha sonra tekrar deneyin',
+  '服务器暂时出错（HTTP {0}），请稍后再试': 'Sunucu hatası (HTTP {0}), lütfen daha sonra tekrar deneyin',
+  '账号已被停用，请联系客服': 'Bu hesap askıya alındı, lütfen destekle iletişime geçin',
+  '本期流量已用完，可以购买流量重置包或升级套餐': 'Bu dönemin trafiği bitti. Trafik sıfırlama satın alın veya planınızı yükseltin',
+  '再按一次退出': 'Çıkmak için tekrar geri basın',
+  '没有连上。如果系统弹出了 VPN 连接请求，请点「确定」；也可以换个节点再试': 'Bağlanılamadı. Sistem VPN bağlantı izni istediyse "Tamam"a dokunun; başka bir sunucu da deneyebilirsiniz',
 };

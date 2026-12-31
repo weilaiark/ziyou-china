@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -147,23 +149,57 @@ Future<void> copyText(
 }
 
 /// Run [task] with a blocking spinner; shows the error as a toast.
-Future<T?> runBusy<T>(BuildContext context, Future<T> Function() task) async {
-  showDialog<void>(
-    useRootNavigator: false,
+///
+/// Scenario round: the spinner is its own route and only that route is
+/// closed afterwards (before, Android back could dismiss the spinner and the
+/// final pop() then closed the page underneath). Back is blocked while the
+/// task runs; after [cancelAfter] a 「取消」 button lets the user stop waiting
+/// (slow panel) — the request finishes in the background, its result is
+/// ignored and the page refreshes on the next sync.
+Future<T?> runBusy<T>(
+  BuildContext context,
+  Future<T> Function() task, {
+  Duration cancelAfter = const Duration(seconds: 8),
+}) async {
+  final nav = Navigator.of(context);
+  var abandoned = false;
+  late final DialogRoute<void> route;
+  route = DialogRoute<void>(
     context: context,
     barrierDismissible: false,
-    builder: (_) => const XbBusyCard(),
+    themes: InheritedTheme.capture(from: context, to: nav.context),
+    builder: (_) => PopScope(
+      canPop: false,
+      child: XbBusyCard(
+        cancelAfter: cancelAfter,
+        onCancel: () {
+          abandoned = true;
+          _closeRoute(nav, route);
+          if (context.mounted) toast(context, tr('已停止等待，结果稍后会自动更新'));
+        },
+      ),
+    ),
   );
+  unawaited(nav.push(route));
   try {
     final r = await task();
-    if (context.mounted) Navigator.of(context).pop();
+    if (abandoned) return null;
+    _closeRoute(nav, route);
     return r;
   } catch (e) {
-    if (context.mounted) {
-      Navigator.of(context).pop();
-      toast(context, '$e');
-    }
+    if (abandoned) return null;
+    _closeRoute(nav, route);
+    if (context.mounted) toast(context, '$e');
     return null;
+  }
+}
+
+void _closeRoute(NavigatorState nav, Route<dynamic> route) {
+  if (!nav.mounted || !route.isActive) return;
+  if (route.isCurrent) {
+    nav.pop();
+  } else {
+    nav.removeRoute(route);
   }
 }
 

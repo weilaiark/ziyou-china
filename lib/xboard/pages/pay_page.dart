@@ -176,6 +176,10 @@ class PayPage extends StatefulWidget {
   const PayPage({super.key, required this.tradeNo});
   final String tradeNo;
 
+  /// How long the page keeps checking automatically (tests shorten it).
+  @visibleForTesting
+  static Duration pollingWindow = BrandConfig.payPollingWindow;
+
   @override
   State<PayPage> createState() => _PayPageState();
 }
@@ -321,7 +325,7 @@ class _PayPageState extends State<PayPage> with WidgetsBindingObserver {
     _tick?.cancel();
     setState(() {
       waiting = true;
-      _pollUntil = DateTime.now().add(BrandConfig.payPollingWindow);
+      _pollUntil = DateTime.now().add(PayPage.pollingWindow);
     });
     _poll = Timer.periodic(const Duration(seconds: 3), (_) {
       if (_left == Duration.zero) {
@@ -446,11 +450,17 @@ class _PayPageState extends State<PayPage> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final x = context.xb;
     final o = order;
-    final windowSecs = BrandConfig.payPollingWindow.inSeconds;
+    final windowSecs = PayPage.pollingWindow.inSeconds;
     return Scaffold(
       appBar: AppBar(title: Text(tr('支付订单'))),
       body: error != null
-          ? XbError(message: error!)
+          ? XbError(
+              message: error!,
+              onRetry: () {
+                setState(() => error = null);
+                _load();
+              },
+            )
           : o == null
           ? const XbListSkeleton(rows: 4)
           : XbContent(

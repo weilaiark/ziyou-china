@@ -64,6 +64,12 @@ FLAGS = {
     "quiet": False,
     "perf_nodes": 0,        # 流畅度测试：订阅里额外加 N 个假节点（节点列表滑动）
     "perf_sites": 0,        # 流畅度测试：「发现」页额外加 N 个站点
+    # 常见场景测试轮
+    "down": False,          # /api/ 请求直接断开连接（模拟所有面板域名都连不上）
+    "api_status": 0,        # /api/ 请求统一返回这个状态码 + HTML 错误页（502 / 503 / 500），0 = 关
+    "garbage": False,       # /api/ 请求返回 200 + HTML（运营商劫持 / 认证页）
+    "date_offset": 0,       # 响应 Date 头偏移（秒），模拟手机时间不准（相对来说）
+    "rate_limit_paths": "", # 这些路径子串返回 429（Worker 限流），逗号分隔
 }
 
 EMAIL_CODE = "123456"  # 所有邮箱验证码都是它
@@ -333,15 +339,24 @@ def initial_state():
         ]},
         "next_order": 1,
         # 礼品卡：type 1 通用 / 2 套餐 / 3 盲盒；rewards 字段同 Xboard GiftCardTemplate
+        # 第 8 轮：兑换码和真实 Xboard 一样至少 8 位（GC + 12 位）；status 0 未使用 / 1 已使用 / 2 已过期 / 3 已禁用
         "gift_cards": {
-            "GIFT10": {"name": "新人礼包", "description": "余额 10 元 + 50 GB 流量 + 7 天", "type": 1,
-                       "type_name": "通用礼品卡",
-                       "rewards": {"balance": 1000, "transfer_enable": 50 * GB, "expire_days": 7}},
-            "PLAN30": {"name": "高级版月卡", "description": "开通高级版 30 天", "type": 2,
-                       "type_name": "套餐礼品卡",
-                       "rewards": {"plan_id": 2, "plan_validity_days": 30}},
-            "RESET": {"name": "流量重置卡", "description": "清空已用流量", "type": 1,
-                      "type_name": "通用礼品卡", "rewards": {"reset_package": True}},
+            "GCBAL10ABCDEF": {"name": "新人礼包", "description": "余额 10 元 + 50 GB 流量 + 7 天", "type": 1,
+                              "type_name": "通用礼品卡",
+                              "rewards": {"balance": 1000, "transfer_enable": 50 * GB, "expire_days": 7}},
+            "GCBAL600ABCDE": {"name": "余额卡 600 元", "description": "到账 600 元余额（发卡网 500 元购买）", "type": 1,
+                              "type_name": "通用礼品卡", "rewards": {"balance": 60000}},
+            "GCPLAN30ABCDE": {"name": "高级版月卡", "description": "开通高级版 30 天", "type": 2,
+                              "type_name": "套餐礼品卡",
+                              "rewards": {"plan_id": 2, "plan_validity_days": 30}},
+            "GCRESETABCDEF": {"name": "流量重置卡", "description": "清空已用流量", "type": 1,
+                              "type_name": "通用礼品卡", "rewards": {"reset_package": True}},
+            "GCUSEDABCDEF0": {"name": "余额卡 10 元", "description": "已被别人用掉的卡", "type": 1,
+                              "type_name": "通用礼品卡", "rewards": {"balance": 1000}, "status": 1},
+            "GCEXPIREDABCD": {"name": "余额卡 10 元", "description": "过期的卡", "type": 1,
+                              "type_name": "通用礼品卡", "rewards": {"balance": 1000}, "status": 2},
+            "GCOFFABCDEF00": {"name": "停用的卡", "description": "模板已停用", "type": 1,
+                              "type_name": "通用礼品卡", "rewards": {"balance": 1000}, "template_off": True},
         },
         "gift_used": set(),  # (email, code)
         "gift_history": [],
@@ -1052,10 +1067,21 @@ def ticket_withdraw(req, p, u):
 
 
 # ---------- gift card
+GIFT_STATUS = {0: "未使用", 1: "已使用", 2: "已过期", 3: "已禁用"}
+
+
 def gift_card(code):
-    g = STATE["gift_cards"].get((code or "").strip().upper())
+    code = (code or "").strip()
+    if len(code) < 8:
+        raise Fail("兑换码长度不能少于8位", 422, {"code": ["兑换码长度不能少于8位"]})
+    g = STATE["gift_cards"].get(code.upper())
     if not g:
-        raise Fail("礼品卡不存在")
+        raise Fail("兑换码不存在")
+    # 同 Xboard GiftCardService::validateIsActive
+    if g.get("template_off"):
+        raise Fail("该礼品卡类型已停用")
+    if g.get("status", 0) != 0:
+        raise Fail("兑换码不可用：" + GIFT_STATUS[g["status"]])
     return g
 
 
@@ -1076,7 +1102,7 @@ def gift_check(req, p, u):
     g = gift_card(code)
     used = (u["email"], code.upper()) in STATE["gift_used"]
     return ok({"code_info": gift_info(code, g), "reward_preview": dict(g["rewards"]),
-               "can_redeem": not used, "reason": "您已经使用过该礼品卡" if used else None})
+               "can_redeem": not used, "reason": "您已达到此礼品卡的使用限制" if used else None})
 
 
 @route("POST", "/user/gift-card/redeem")
@@ -1084,7 +1110,7 @@ def gift_redeem(req, p, u):
     code = p.get("code", "").strip().upper()
     g = gift_card(code)
     if (u["email"], code) in STATE["gift_used"]:
-        raise Fail("您已经使用过该礼品卡")
+        raise Fail("您已达到此礼品卡的使用限制")
     r = g["rewards"]
     u["balance"] += r.get("balance", 0)
     u["transfer_enable"] += r.get("transfer_enable", 0)
@@ -1171,6 +1197,11 @@ a.c{{background:#999}}</style></head><body>
 class Handler(BaseHTTPRequestHandler):
     server_version = "MockXboard/1.0"
     protocol_version = "HTTP/1.1"
+
+    def date_time_string(self, timestamp=None):
+        if timestamp is None:
+            timestamp = time.time()
+        return super().date_time_string(timestamp + float(FLAGS.get("date_offset") or 0))
 
     def log_message(self, fmt, *args):
         if not FLAGS["quiet"]:
@@ -1267,6 +1298,18 @@ class Handler(BaseHTTPRequestHandler):
             if not path.startswith("/api/v1/"):
                 return self.send(404, {"status": "fail", "message": "Not Found", "data": None, "error": None})
             api = path[len("/api/v1"):]
+            if FLAGS["down"]:
+                self.close_connection = True
+                return
+            if FLAGS["api_status"]:
+                return self.send(int(FLAGS["api_status"]),
+                                 "<html><head><title>%d Bad Gateway</title></head><body>cloudflare</body></html>" % FLAGS["api_status"],
+                                 "text/html; charset=utf-8")
+            if FLAGS["garbage"]:
+                return self.send(200, "<html><body>请先登录校园网认证页面</body></html>", "text/html; charset=utf-8")
+            rl = [x for x in str(FLAGS["rate_limit_paths"]).split(",") if x]
+            if rl and any(x in api for x in rl):
+                return self.send(429, {"status": "fail", "message": "操作太频繁，请稍后再试"}, extra={"Retry-After": "60"})
             entry = ROUTES.get((method, api))
             if not entry:
                 other = "POST" if method == "GET" else "GET"
@@ -1378,6 +1421,27 @@ class Handler(BaseHTTPRequestHandler):
                     "orders": [{k: o[k] for k in ("trade_no", "status", "total_amount", "period")} for o in STATE["orders"]],
                     "email_code": EMAIL_CODE,
                 })
+            if path == "/__mock/user":
+                # 改用户状态：/__mock/user?email=demo@example.com&banned=1&expired_in=-60&u=0&d=..&balance=..
+                u = STATE["users"].get(p.get("email", ""))
+                if not u:
+                    return self.send(404, {"ok": False})
+                for k, v in p.items():
+                    if k == "email":
+                        continue
+                    if k == "expired_in":
+                        u["expired_at"] = now() + int(v)
+                    elif k == "reset_in":
+                        u["next_reset_at"] = now() + int(v)
+                    elif k in u:
+                        u[k] = None if v in ("", "null") else int(v)
+                return self.send(200, {"ok": True})
+            if path == "/__mock/drop_sessions":
+                # 让某个用户的登录失效（管理员踢下线 / 改密码 / 会话过期）
+                e = p.get("email", "")
+                for k in [k for k, x in STATE["sessions"].items() if x["email"] == e]:
+                    del STATE["sessions"][k]
+                return self.send(200, {"ok": True})
             if path == "/__mock/perf_seed":
                 return self.send(200, perf_seed(p))
             if path.startswith("/__mock/pay/"):

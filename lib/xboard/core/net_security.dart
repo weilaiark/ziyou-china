@@ -12,6 +12,7 @@ import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 
+import '../api/models.dart' show ServerClock;
 import '../brand_config.dart';
 import 'anti_block.dart';
 import 'integrity.dart';
@@ -65,6 +66,20 @@ class NetSecurity {
     return headers;
   }
 
+  /// Passive clock check on every panel answer: when the `Date` header is
+  /// more than 2 minutes away from the device clock, remember the offset
+  /// (also keeps request signatures inside the Worker's window).
+  static void observeServerDate(Headers headers) {
+    final date = headers.value('date');
+    if (date == null) return;
+    try {
+      final server = HttpDate.parse(date).millisecondsSinceEpoch;
+      final diff = server - DateTime.now().millisecondsSinceEpoch;
+      clockOffsetMs = diff.abs() > 120000 ? diff : 0;
+      ServerClock.offsetMs = clockOffsetMs;
+    } catch (_) {}
+  }
+
   /// The Worker answers a request whose timestamp is outside the window with
   /// 404 + header `x-ts-skew: 1` and a normal `Date` header. Learn the offset
   /// so the caller can retry once. Returns true when the clock was adjusted.
@@ -75,6 +90,7 @@ class NetSecurity {
     try {
       final server = HttpDate.parse(date).millisecondsSinceEpoch;
       clockOffsetMs = server - DateTime.now().millisecondsSinceEpoch;
+      ServerClock.offsetMs = clockOffsetMs;
       return true;
     } catch (_) {
       return false;

@@ -10,6 +10,16 @@ import '../core/net_security.dart';
 import '../l10n/strings.dart';
 import 'models.dart';
 
+/// `Content-Language` for Xboard: it ships zh-CN / zh-TW / ru-RU / en-US
+/// message tables (anything else falls back to Chinese, so other languages
+/// get English).
+String panelLocale(String lang) => switch (lang) {
+  'zh_CN' => 'zh-CN',
+  'zh_TW' => 'zh-TW',
+  'ru' => 'ru-RU',
+  _ => 'en-US',
+};
+
 /// Thrown for every failed Xboard call. [message] is already user-readable.
 class XboardException implements Exception {
   XboardException(this.message, {this.statusCode});
@@ -153,6 +163,8 @@ class XboardApi {
     if (PanelDomains.all.isEmpty) {
       throw XboardException(tr('面板地址必须是 https:// 开头，请检查 brand_config.dart'));
     }
+    // Token of the session this call belongs to (taken before any await).
+    final sentAuth = authData;
     Object? lastNetworkError;
     // At most: current best, then one fresh race (direct); then, if the core
     // is running, one race through the local tunnel.
@@ -177,8 +189,10 @@ class XboardApi {
           contentType: Headers.formUrlEncodedContentType,
           headers: {
             ...NetSecurity.signedHeaders(method, apiPath),
-            if (authData != null && authData!.isNotEmpty)
-              'Authorization': authData,
+            // Xboard translates its messages (zh-CN / zh-TW / ru-RU / en-US).
+            'Content-Language': panelLocale(XLocale.instance.lang),
+            if (sentAuth != null && sentAuth.isNotEmpty)
+              'Authorization': sentAuth,
           },
         ),
       );
@@ -190,7 +204,8 @@ class XboardApi {
             NetSecurity.learnClock(response.headers)) {
           response = await send();
         }
-        return _unwrap(response, raw: raw);
+        NetSecurity.observeServerDate(response.headers);
+        return _unwrap(response, raw: raw, sentAuth: sentAuth);
       } on DioException catch (e) {
         if (_isNetworkError(e)) {
           lastNetworkError = e;
@@ -221,15 +236,38 @@ class XboardApi {
     _ => false,
   };
 
-  dynamic _unwrap(Response<dynamic> response, {required bool raw}) {
+  dynamic _unwrap(
+    Response<dynamic> response, {
+    required bool raw,
+    String? sentAuth,
+  }) {
     final code = response.statusCode ?? 0;
     final data = response.data;
     final map = data is Map ? Map<String, dynamic>.from(data) : null;
 
     if (code == 401 || code == 403) {
-      onUnauthorized?.call();
+      // Only end the session the request was made with: a late 403 of the
+      // previous account (logout -> login as someone else) or of a guest
+      // request must not log the new account out.
+      if (sentAuth != null && sentAuth.isNotEmpty && sentAuth == authData) {
+        onUnauthorized?.call();
+      }
       throw XboardException(
         _message(map) ?? tr('登录已失效，请重新登录'),
+        statusCode: code,
+      );
+    }
+    if (code == 429) {
+      throw XboardException(tr('操作太频繁，请稍后再试'), statusCode: code);
+    }
+    if (code >= 500) {
+      // Xboard's own 500s carry a readable message (「查询失败，请稍后重试」);
+      // proxies / Laravel crashes answer an HTML page or "Server Error".
+      final m = _message(map);
+      throw XboardException(
+        m != null && !_genericServerError.hasMatch(m)
+            ? m
+            : tr('服务器暂时出错（HTTP {0}），请稍后再试', [code]),
         statusCode: code,
       );
     }
@@ -244,6 +282,11 @@ class XboardApi {
     }
     return raw ? map : map['data'];
   }
+
+  static final _genericServerError = RegExp(
+    r'^(server error|internal server error|bad gateway|service unavailable|gateway time-?out)\.?$',
+    caseSensitive: false,
+  );
 
   String? _message(Map<String, dynamic>? map) {
     if (map == null) return null;

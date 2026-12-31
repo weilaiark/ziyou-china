@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../api/models.dart';
+import '../api/xboard_api.dart' show XboardException;
 import '../core/node_catalog.dart';
 import '../core/session.dart';
 import '../ui/common.dart';
@@ -602,19 +603,90 @@ class _CheckoutPageState extends State<CheckoutPage> {
     }
   }
 
+  bool _submitting = false;
+
   Future<void> _submit() async {
-    final tradeNo = await runBusy(
-      context,
-      () => _api.createOrder(
-        widget.plan.id,
-        period,
-        couponCode: coupon == null ? null : couponCtrl.text.trim(),
-      ),
-    );
-    if (tradeNo == null || !mounted) return;
+    if (_submitting) return; // double tap
+    _submitting = true;
+    try {
+      await _submitOnce();
+    } finally {
+      _submitting = false;
+    }
+  }
+
+  Future<void> _submitOnce() async {
+    // Scenario round: Xboard refuses a new order while an unpaid one exists
+    // (「您有未付款或开通中的订单…」). Instead of a dead-end toast, find that
+    // order and offer to pay it or cancel it and order again. Detected from
+    // the order list (language independent), not from the message text.
+    Order? pending;
+    final tradeNo = await runBusy<String?>(context, () async {
+      try {
+        return await _api.createOrder(
+          widget.plan.id,
+          period,
+          couponCode: coupon == null ? null : couponCtrl.text.trim(),
+        );
+      } on XboardException catch (e) {
+        if (e.isUnauthorized) rethrow;
+        List<Order> orders = const [];
+        try {
+          orders = await _api.orders();
+        } catch (_) {}
+        pending = orders.where((o) => o.isPending).firstOrNull;
+        if (pending == null) rethrow;
+        return null;
+      }
+    });
+    if (!mounted) return;
+    if (pending case final p?) {
+      await _offerPending(p);
+      return;
+    }
+    if (tradeNo == null) return;
     await Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(builder: (_) => PayPage(tradeNo: tradeNo)),
     );
+  }
+
+  Future<void> _offerPending(Order p) async {
+    final choice = await showDialog<int>(
+      useRootNavigator: false,
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tr('你有一个未完成的订单')),
+        content: Text(
+          tr('{0}，应付 {1}。可以继续支付，或取消它后重新下单。', [
+            '${p.planName} · ${p.periodText}',
+            money(p.totalAmount),
+          ]),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, 2),
+            child: Text(tr('取消旧订单并重新下单')),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(minimumSize: const Size(80, 40)),
+            onPressed: () => Navigator.pop(c, 1),
+            child: Text(tr('继续支付')),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || choice == null) return;
+    if (choice == 1) {
+      await Navigator.of(context).pushReplacement(
+        MaterialPageRoute<void>(builder: (_) => PayPage(tradeNo: p.tradeNo)),
+      );
+      return;
+    }
+    final ok = await runBusy(context, () async {
+      await _api.cancelOrder(p.tradeNo);
+      return true;
+    });
+    if (ok == true && mounted) await _submitOnce();
   }
 
   @override

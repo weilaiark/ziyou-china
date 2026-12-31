@@ -3,6 +3,15 @@
 
 import '../l10n/strings.dart';
 
+/// Device time corrected by the panel's clock (set by NetSecurity from the
+/// `Date` header of panel answers). Used for 「已到期 / 剩余 N 天」 so a phone
+/// whose clock is days off doesn't call a valid plan expired.
+class ServerClock {
+  static int offsetMs = 0;
+
+  static DateTime now() => DateTime.now().add(Duration(milliseconds: offsetMs));
+}
+
 Map<String, dynamic> asMap(dynamic v) =>
     v is Map ? Map<String, dynamic>.from(v) : <String, dynamic>{};
 
@@ -70,6 +79,7 @@ class UserInfo {
     this.remindTraffic = false,
     this.telegramId,
     this.lastLoginAt,
+    this.banned = false,
   });
 
   factory UserInfo.fromJson(Map<String, dynamic> j) => UserInfo(
@@ -85,9 +95,13 @@ class UserInfo {
     remindTraffic: asBool(j['remind_traffic']),
     telegramId: asIntOrNull(j['telegram_id']),
     lastLoginAt: fromUnix(j['last_login_at']),
+    banned: asBool(j['banned']),
   );
 
   final String email;
+
+  /// Account suspended by the admin (Xboard `banned`).
+  final bool banned;
 
   /// cents
   final int balance;
@@ -155,7 +169,10 @@ class SubscribeInfo {
   int get remaining => (total - used).clamp(0, total);
   bool get hasPlan => planId != null && planId != 0;
   bool get isExpired =>
-      expiredAt != null && expiredAt!.isBefore(DateTime.now());
+      expiredAt != null && expiredAt!.isBefore(ServerClock.now());
+
+  /// Plan has a traffic quota and it is used up.
+  bool get trafficExhausted => total > 0 && used >= total;
 
   /// Subscribe url that makes Xboard answer with a mihomo (Clash Meta) YAML.
   String get metaUrl {

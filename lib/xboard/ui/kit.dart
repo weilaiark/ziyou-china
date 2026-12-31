@@ -10,10 +10,12 @@
 //   XbStatusPill            coloured dot + text
 //   nodeFlag(name)          flag emoji derived from a node name (or null)
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../l10n/strings.dart';
 import 'widgets.dart';
 
 // ------------------------------------------------------------ menu groups
@@ -432,32 +434,77 @@ class XbStatTile extends StatelessWidget {
 }
 
 /// Centered small spinner card used by blocking dialogs.
-class XbBusyCard extends StatelessWidget {
-  const XbBusyCard({super.key});
+class XbBusyCard extends StatefulWidget {
+  const XbBusyCard({super.key, this.onCancel, this.cancelAfter});
+
+  /// Shown as a 「取消」 button once [cancelAfter] passed (slow requests).
+  final VoidCallback? onCancel;
+  final Duration? cancelAfter;
+
+  @override
+  State<XbBusyCard> createState() => _XbBusyCardState();
+}
+
+class _XbBusyCardState extends State<XbBusyCard> {
+  Timer? _timer;
+  bool _showCancel = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final after = widget.cancelAfter;
+    if (widget.onCancel != null && after != null) {
+      _timer = Timer(after, () {
+        if (mounted) setState(() => _showCancel = true);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final x = context.xb;
+    final card = Container(
+      width: 88,
+      height: 88,
+      decoration: BoxDecoration(
+        color: x.surface,
+        borderRadius: BorderRadius.circular(XbRadius.lg),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.18),
+            blurRadius: 24,
+          ),
+        ],
+      ),
+      alignment: Alignment.center,
+      child: SizedBox(
+        width: 30,
+        height: 30,
+        child: CircularProgressIndicator(strokeWidth: 3, color: x.primary),
+      ),
+    );
+    if (!_showCancel) return Center(child: card);
     return Center(
-      child: Container(
-        width: 88,
-        height: 88,
-        decoration: BoxDecoration(
-          color: x.surface,
-          borderRadius: BorderRadius.circular(XbRadius.lg),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.18),
-              blurRadius: 24,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          card,
+          const SizedBox(height: 12),
+          Material(
+            color: x.surface,
+            borderRadius: BorderRadius.circular(XbRadius.lg),
+            child: TextButton(
+              onPressed: widget.onCancel,
+              child: Text(tr('取消')),
             ),
-          ],
-        ),
-        alignment: Alignment.center,
-        child: SizedBox(
-          width: 30,
-          height: 30,
-          child: CircularProgressIndicator(strokeWidth: 3, color: x.primary),
-        ),
+          ),
+        ],
       ),
     );
   }

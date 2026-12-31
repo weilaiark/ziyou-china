@@ -89,7 +89,10 @@ class XboardSession extends ChangeNotifier {
         .map(int.tryParse)
         .whereType<int>()
         .toSet();
-    api.onUnauthorized = () => unawaited(logout());
+    api.onUnauthorized = () {
+      if (loggedIn) sessionExpired = true;
+      unawaited(logout());
+    };
     // Anti-blocking: private tunnel port, signed boot config (cached copy is
     // available at once, channels refresh in the background), domain lists.
     await Tunnel.init();
@@ -100,7 +103,8 @@ class XboardSession extends ChangeNotifier {
     ready = true;
     notifyListeners();
     if (loggedIn) {
-      unawaited(refreshAll());
+      // Offline start: errors only flag usingCachedNodes (no unhandled error).
+      unawaited(refreshAll(silent: true));
       _startTimer();
     }
   }
@@ -143,7 +147,27 @@ class XboardSession extends ChangeNotifier {
     _startTimer();
   }
 
+  bool _loggingOut = false;
+
+  /// Set when the panel ended the session (expired / kicked / password
+  /// changed elsewhere); the login page explains it once.
+  bool sessionExpired = false;
+
   Future<void> logout() async {
+    // Several requests can come back 403 at once (expired session): log out
+    // once, not once per request.
+    if (_loggingOut) return;
+    _loggingOut = true;
+    try {
+      await _logout();
+    } finally {
+      _loggingOut = false;
+    }
+  }
+
+  Future<void> _logout() async {
+    _gen++; // results of a refresh still in flight are dropped
+    _inflight = null;
     _timer?.cancel();
     _retryTimer?.cancel();
     _failures = 0;
@@ -178,12 +202,45 @@ class XboardSession extends ChangeNotifier {
   /// only replaces it after the new one downloaded, is non-empty and passed
   /// the core's validation), flags [usingCachedNodes] for a gentle banner and
   /// schedules a retry with exponential backoff.
-  Future<void> refreshAll({bool silent = false}) async {
+  Future<void>? _inflight;
+  DateTime? _lastRefreshAt;
+
+  /// Bumped on logout: a refresh started for the previous account must not
+  /// write its user / subscription into the next one.
+  int _gen = 0;
+
+  /// Back in the foreground: refresh once if the last refresh is older than
+  /// a minute (switching apps quickly doesn't hammer the panel).
+  void onResumed() {
     if (!loggedIn) return;
+    final last = _lastRefreshAt;
+    if (last != null &&
+        DateTime.now().difference(last) < const Duration(minutes: 1)) {
+      return;
+    }
+    unawaited(refreshAll(silent: true));
+  }
+
+  /// Tests only: pretend the last refresh happened at [t].
+  void debugSetLastRefresh(DateTime? t) => _lastRefreshAt = t;
+
+  /// Callers arriving while a refresh runs share it (pull-to-refresh + timer
+  /// + payment success + resume never send the same requests twice).
+  Future<void> refreshAll({bool silent = false}) {
+    if (!loggedIn) return Future<void>.value();
+    final f = _inflight ??= _refreshAll().whenComplete(() => _inflight = null);
+    return silent ? f.catchError((Object _) {}) : f;
+  }
+
+  Future<void> _refreshAll() async {
+    if (!loggedIn) return;
+    final gen = _gen;
+    _lastRefreshAt = DateTime.now();
     unawaited(BootLoader.refresh());
     var ok = false;
     try {
       final results = await Future.wait([api.subscribe(), api.userInfo()]);
+      if (gen != _gen) return; // logged out meanwhile
       final newSub = results[0] as SubscribeInfo;
       final oldUrl = subscribe?.subscribeUrl;
       subscribe = newSub;
@@ -214,10 +271,10 @@ class XboardSession extends ChangeNotifier {
         ok = true;
       }
     } on XboardException catch (e) {
+      if (gen != _gen) return;
       lastSyncError = e.message;
       _afterRefresh(false);
-      if (!silent) rethrow;
-      return;
+      rethrow; // refreshAll(silent: true) swallows it
     }
     _afterRefresh(ok);
     unawaited(
@@ -274,6 +331,10 @@ class XboardSession extends ChangeNotifier {
     _timer = null;
     _retryTimer = null;
     _failures = 0;
+    _inflight = null;
+    _lastRefreshAt = null;
+    _loggingOut = false;
+    sessionExpired = false;
     ready = false;
     email = null;
     subscribe = null;

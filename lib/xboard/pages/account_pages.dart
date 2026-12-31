@@ -333,7 +333,9 @@ class _GiftCardPageState extends State<GiftCardPage> {
     super.dispose();
   }
 
-  String get _input => _code.text.trim();
+  // Codes are pasted from the card shop: drop spaces / line breaks that come
+  // along (Xboard codes never contain whitespace).
+  String get _input => _code.text.replaceAll(RegExp(r'\s'), '');
 
   Future<void> _doCheck() async {
     if (_input.length < 8) return toast(context, tr('兑换码至少 8 位'));
@@ -384,7 +386,10 @@ class _GiftCardPageState extends State<GiftCardPage> {
         children: [
           TextField(
             controller: _code,
-            maxLength: 32,
+            maxLength: 40,
+            textCapitalization: TextCapitalization.characters,
+            autocorrect: false,
+            enableSuggestions: false,
             decoration: InputDecoration(
               labelText: tr('兑换码'),
               counterText: '',
@@ -396,8 +401,16 @@ class _GiftCardPageState extends State<GiftCardPage> {
             onSubmitted: (_) => _doCheck(),
           ),
           const SizedBox(height: 12),
-          if (c == null)
-            FilledButton(onPressed: _doCheck, child: Text(tr('查询')))
+          if (c == null) ...[
+            FilledButton(onPressed: _doCheck, child: Text(tr('查询'))),
+            // Optional: where users buy balance / plan cards (发卡网).
+            if (BrandConfig.giftCardShopUrl.isNotEmpty)
+              TextButton.icon(
+                onPressed: () => openUrl(context, BrandConfig.giftCardShopUrl),
+                icon: const Icon(Icons.shopping_bag_outlined, size: 18),
+                label: Text(tr('去购买礼品卡')),
+              ),
+          ]
           else ...[
             Card(
               child: Padding(

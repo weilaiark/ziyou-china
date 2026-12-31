@@ -125,7 +125,13 @@ class _HomeTabState extends ConsumerState<HomeTab> {
     setState(() => _connectingSince = DateTime.now());
     _connectingTimer?.cancel();
     _connectingTimer = Timer(_connectTimeout, () {
-      if (mounted) setState(() => _connectingSince = null);
+      if (!mounted) return;
+      // VPN request declined / core never came up: say so instead of
+      // silently falling back to 「未连接」.
+      if (_connectingSince != null && !FlClashBridge.isRunning(ref)) {
+        toast(context, tr('没有连上。如果系统弹出了 VPN 连接请求，请点「确定」；也可以换个节点再试'));
+      }
+      setState(() => _connectingSince = null);
     });
   }
 
@@ -164,6 +170,15 @@ class _HomeTabState extends ConsumerState<HomeTab> {
       }
       if (sub.isExpired) {
         toast(context, tr('套餐已到期，请续费'));
+        widget.goStore();
+        return;
+      }
+      if (session.user?.banned ?? false) {
+        toast(context, tr('账号已被停用，请联系客服'));
+        return;
+      }
+      if (sub.trafficExhausted) {
+        toast(context, tr('本期流量已用完，可以购买流量重置包或升级套餐'));
         widget.goStore();
         return;
       }
@@ -1258,7 +1273,7 @@ class _PlanCard extends StatelessWidget {
     }
     final left = s.total == 0 ? 0.0 : (s.remaining / s.total).clamp(0.0, 1.0);
     final low = left < 0.1;
-    final days = s.expiredAt?.difference(DateTime.now()).inDays;
+    final days = s.expiredAt?.difference(ServerClock.now()).inDays;
     final ringColors = low
         ? [x.danger, x.warning, x.danger]
         : [x.primary, x.accent, x.primary];

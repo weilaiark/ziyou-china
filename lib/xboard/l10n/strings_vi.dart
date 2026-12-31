@@ -628,4 +628,17 @@ const kStringsVi = <String, String>{
   'QQ 群': 'Nhóm QQ',
   '微信客服': 'Hỗ trợ WeChat',
   '复制': 'Sao chép',
+  // 常见场景测试轮
+  '已停止等待，结果稍后会自动更新': 'Đã ngừng chờ. Kết quả sẽ tự cập nhật sau',
+  '你有一个未完成的订单': 'Bạn có một đơn hàng chưa hoàn tất',
+  '{0}，应付 {1}。可以继续支付，或取消它后重新下单。': '{0}, cần thanh toán {1}. Bạn có thể thanh toán hoặc hủy rồi đặt lại.',
+  '取消旧订单并重新下单': 'Hủy đơn cũ và đặt lại',
+  '继续支付': 'Tiếp tục thanh toán',
+  '去购买礼品卡': 'Mua thẻ quà tặng',
+  '操作太频繁，请稍后再试': 'Quá nhiều yêu cầu, vui lòng thử lại sau',
+  '服务器暂时出错（HTTP {0}），请稍后再试': 'Lỗi máy chủ (HTTP {0}), vui lòng thử lại sau',
+  '账号已被停用，请联系客服': 'Tài khoản đã bị khóa, vui lòng liên hệ hỗ trợ',
+  '本期流量已用完，可以购买流量重置包或升级套餐': 'Đã dùng hết lưu lượng kỳ này. Hãy mua gói đặt lại lưu lượng hoặc nâng cấp gói',
+  '再按一次退出': 'Nhấn quay lại lần nữa để thoát',
+  '没有连上。如果系统弹出了 VPN 连接请求，请点「确定」；也可以换个节点再试': 'Chưa kết nối được. Nếu hệ thống hỏi cho phép kết nối VPN, hãy nhấn "OK"; bạn cũng có thể thử máy chủ khác',
 };

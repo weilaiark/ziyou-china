@@ -149,6 +149,9 @@ class _XboardGateState extends ConsumerState<XboardGate>
     if (state == AppLifecycleState.paused) {
       unawaited(Telemetry.flush(force: true));
     }
+    // Back from another app (paid in Alipay, changed network...): refresh
+    // once, at most once a minute.
+    if (state == AppLifecycleState.resumed) session.onResumed();
   }
 
   @override
@@ -299,6 +302,7 @@ class _ShellState extends State<_Shell> {
 
   @override
   void dispose() {
+    _exitTimer?.cancel();
     session.removeListener(_rebuild);
     super.dispose();
   }
@@ -306,6 +310,33 @@ class _ShellState extends State<_Shell> {
   void _rebuild() {
     if (mounted) setState(() {});
   }
+
+  /// Android back on the main screen: other tab -> 首页; on 首页 the first
+  /// press shows 「再按一次退出」 and only a second press within 2 s leaves
+  /// (pages opened on top are closed by the navigator before this runs).
+  bool _exitArmed = false;
+  Timer? _exitTimer;
+
+  void _onBack() {
+    if (index != 0) {
+      _go(0);
+      return;
+    }
+    toast(context, tr('再按一次退出'));
+    setState(() => _exitArmed = true);
+    _exitTimer?.cancel();
+    _exitTimer = Timer(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _exitArmed = false);
+    });
+  }
+
+  Widget _backGuard(Widget child) => PopScope(
+    canPop: index == 0 && _exitArmed,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) _onBack();
+    },
+    child: child,
+  );
 
   void _go(int i) {
     if (i == index) return;
@@ -352,7 +383,8 @@ class _ShellState extends State<_Shell> {
 
     if (wide) {
       final extended = width >= 1100;
-      return Scaffold(
+      return _backGuard(
+        Scaffold(
         body: Row(
           children: [
             DecoratedBox(
@@ -436,9 +468,11 @@ class _ShellState extends State<_Shell> {
             Expanded(child: XbContent(child: body)),
           ],
         ),
+        ),
       );
     }
-    return Scaffold(
+    return _backGuard(
+      Scaffold(
       body: body,
       bottomNavigationBar: DecoratedBox(
         decoration: BoxDecoration(
@@ -457,6 +491,7 @@ class _ShellState extends State<_Shell> {
               ),
           ],
         ),
+      ),
       ),
     );
   }
