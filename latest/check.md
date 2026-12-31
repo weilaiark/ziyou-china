@@ -1,8 +1,8 @@
 # check: success
 
-- commit: d88a45d49c6862e786c19b9d25601c93d25a2075
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52900871805 (attempt 1)
-- time: 2026-12-31T04:32:04Z
+- commit: 11f708f8ba3ef1cd198212dfe20356f4458c0281
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52906884141 (attempt 1)
+- time: 2026-12-31T05:22:22Z
 
 ## steps
 ```
@@ -30,7 +30,7 @@ tests: success
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-97 issues found. (ran in 49.1s)
+97 issues found. (ran in 53.7s)
 ```
 
 ## core (exit 0, 60 lines)
@@ -73,21 +73,21 @@ Try `flutter pub outdated` for more information.
 
 ## qa (exit 0, 242 lines)
 ```
-[QA] tab 商店 (first): rebuilds=644 requests=0  top: AnimatedBuilder×46, Focus×33, _FocusInheritedScope×33, Text×30, Builder×26
-[QA] tab 发现 (first): rebuilds=656 requests=0  top: AnimatedBuilder×46, Focus×33, _FocusInheritedScope×33, Text×30, Builder×28
-[QA] tab 我的 (first): rebuilds=687 requests=0  top: AnimatedBuilder×47, Focus×41, _FocusInheritedScope×41, Text×30, Builder×28
-[QA] tab 首页 (first): rebuilds=659 requests=0  top: AnimatedBuilder×46, Focus×41, _FocusInheritedScope×41, Text×30, Builder×26
-[QA] tab 商店 (again): rebuilds=643 requests=0  top: AnimatedBuilder×46, Focus×33, _FocusInheritedScope×33, Text×30, Builder×26
-[QA] tab 发现 (again): rebuilds=827 requests=0  top: AnimatedBuilder×48, Container×45, Text×42, Focus×36, _FocusInheritedScope×36
-[QA] tab 我的 (again): rebuilds=683 requests=0  top: AnimatedBuilder×47, Focus×41, _FocusInheritedScope×41, Text×30, Builder×28
-[QA] tab 首页 (again): rebuilds=657 requests=0  top: AnimatedBuilder×46, Focus×41, _FocusInheritedScope×41, Text×30, Builder×26
+[QA] tab 商店 (first): rebuilds=310 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×17, _StatusTransitionWidgetBuilder×12
+[QA] tab 发现 (first): rebuilds=322 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×19, _StatusTransitionWidgetBuilder×12
+[QA] tab 我的 (first): rebuilds=353 requests=0  top: AnimatedBuilder×45, _FocusInheritedScope×33, Focus×33, Builder×19, _StatusTransitionWidgetBuilder×12
+[QA] tab 首页 (first): rebuilds=325 requests=0  top: AnimatedBuilder×44, Focus×33, _FocusInheritedScope×33, Builder×17, _StatusTransitionWidgetBuilder×12
+[QA] tab 商店 (again): rebuilds=309 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×17, _StatusTransitionWidgetBuilder×12
+[QA] tab 发现 (again): rebuilds=493 requests=0  top: AnimatedBuilder×46, Container×32, Focus×28, _FocusInheritedScope×28, Builder×25
+[QA] tab 我的 (again): rebuilds=349 requests=0  top: AnimatedBuilder×45, _FocusInheritedScope×33, Focus×33, Builder×19, _StatusTransitionWidgetBuilder×12
+[QA] tab 首页 (again): rebuilds=323 requests=0  top: AnimatedBuilder×44, Focus×33, _FocusInheritedScope×33, Builder×17, _StatusTransitionWidgetBuilder×12
 [QA] connected: true
-[QA] connect animation, 10 frames: rebuilds=80 (8.0/frame) paints=820 (82.0/frame)  top: Container×40, AnimatedContainer×20, AnimatedBuilder×10, Icon×10
-[QA] live ticker, 5 ticks: rebuilds=230 (46.0/tick) paints=530 (106.0/tick)  HomeTab rebuilt: false  top: Container×35, Text×30, Icon×20, Expanded×15, Flexible×15, AnimatedContainer×10
+[QA] connect animation, 10 frames: rebuilds=80 (8.0/frame) paints=190 (19.0/frame)  top: Container×40, AnimatedContainer×20, AnimatedBuilder×10, Icon×10
+[QA] live ticker, 5 ticks: rebuilds=230 (46.0/tick) paints=540 (108.0/tick)  HomeTab rebuilt: false  top: Container×35, Text×30, Icon×20, Expanded×15, Flexible×15, AnimatedContainer×10
 [QA] node sheet open (110 nodes): node rows built=13 rebuilds=753
-[QA] pay page, 3 countdown seconds: rebuilds=1062 (354.0/s) paints=312 QR rebuilt: true PayPage rebuilt: true  top: Text×81, Container×66, KeyedSubtree×42, Expanded×39, AutomaticKeepAlive×39, KeepAlive×39
-01:13 +7: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/perf_counts_test.dart: (tearDownAll)
-01:14 +7: All tests passed!
+[QA] pay page, 3 countdown seconds: rebuilds=75 (25.0/s) paints=186 QR rebuilt: false PayPage rebuilt: false  top: Text×9, ValueListenableBuilder<int>×3, XbCard×3, Container×3, Material×3, _ShapeBorderPaint×3
+01:16 +7: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/perf_counts_test.dart: (tearDownAll)
+01:17 +7: All tests passed!
 ```
 
 ## tests (exit 0, 330 lines)
@@ -113,19 +113,19 @@ ALL PASSED
 ```
 ## core connection test
 
-core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 30 s
+core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 31 s
 
 | protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
 |---|---|---|---|---|---|---|---|
-| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 900.3 | PASS | **PASS** |
-| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 886.6 | PASS | **PASS** |
-| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 843.4 | PASS | **PASS** |
-| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 944.6 | PASS | **PASS** |
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 925.1 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 925.5 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 892.0 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 2 | PASS | PASS | 808.4 | PASS | **PASS** |
 | VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
-| Trojan (TLS) | PASS | 1 | PASS | PASS | 915.0 | PASS | **PASS** |
-| Hysteria2 | PASS | 1 | PASS | PASS | 441.4 | PASS | **PASS** |
-| TUIC v5 | PASS | 1 | PASS | PASS | 451.3 | PASS | **PASS** |
-| AnyTLS | PASS | 1 | PASS | PASS | 840.5 | PASS | **PASS** |
+| Trojan (TLS) | PASS | 1 | PASS | PASS | 869.3 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 430.1 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 448.8 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 756.3 | PASS | **PASS** |
 
 - KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
 - VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
@@ -153,7 +153,7 @@ PASS first launch shows onboarding
 shot flow_01_onboarding
 PASS auth page after onboarding
 shot flow_02_register_filled
-PASS registered and logged in (flow21830@example.com)
+PASS registered and logged in (flow50529@example.com)
 shot flow_03_home_no_plan
 PASS no plan: connect opens the store
 PASS store shows the order button
@@ -352,17 +352,17 @@ shot ru_light__update
 ```
 ## smoothness counts (debug, per frame / per tick)
 nodes in config: 110
-tab 商店 (first): rebuilds=644 requests=0  top: AnimatedBuilder×46, Focus×33, _FocusInheritedScope×33, Text×30, Builder×26
-tab 发现 (first): rebuilds=656 requests=0  top: AnimatedBuilder×46, Focus×33, _FocusInheritedScope×33, Text×30, Builder×28
-tab 我的 (first): rebuilds=687 requests=0  top: AnimatedBuilder×47, Focus×41, _FocusInheritedScope×41, Text×30, Builder×28
-tab 首页 (first): rebuilds=659 requests=0  top: AnimatedBuilder×46, Focus×41, _FocusInheritedScope×41, Text×30, Builder×26
-tab 商店 (again): rebuilds=643 requests=0  top: AnimatedBuilder×46, Focus×33, _FocusInheritedScope×33, Text×30, Builder×26
-tab 发现 (again): rebuilds=827 requests=0  top: AnimatedBuilder×48, Container×45, Text×42, Focus×36, _FocusInheritedScope×36
-tab 我的 (again): rebuilds=683 requests=0  top: AnimatedBuilder×47, Focus×41, _FocusInheritedScope×41, Text×30, Builder×28
-tab 首页 (again): rebuilds=657 requests=0  top: AnimatedBuilder×46, Focus×41, _FocusInheritedScope×41, Text×30, Builder×26
+tab 商店 (first): rebuilds=310 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×17, _StatusTransitionWidgetBuilder×12
+tab 发现 (first): rebuilds=322 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×19, _StatusTransitionWidgetBuilder×12
+tab 我的 (first): rebuilds=353 requests=0  top: AnimatedBuilder×45, _FocusInheritedScope×33, Focus×33, Builder×19, _StatusTransitionWidgetBuilder×12
+tab 首页 (first): rebuilds=325 requests=0  top: AnimatedBuilder×44, Focus×33, _FocusInheritedScope×33, Builder×17, _StatusTransitionWidgetBuilder×12
+tab 商店 (again): rebuilds=309 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×17, _StatusTransitionWidgetBuilder×12
+tab 发现 (again): rebuilds=493 requests=0  top: AnimatedBuilder×46, Container×32, Focus×28, _FocusInheritedScope×28, Builder×25
+tab 我的 (again): rebuilds=349 requests=0  top: AnimatedBuilder×45, _FocusInheritedScope×33, Focus×33, Builder×19, _StatusTransitionWidgetBuilder×12
+tab 首页 (again): rebuilds=323 requests=0  top: AnimatedBuilder×44, Focus×33, _FocusInheritedScope×33, Builder×17, _StatusTransitionWidgetBuilder×12
 connected: true
-connect animation, 10 frames: rebuilds=80 (8.0/frame) paints=820 (82.0/frame)  top: Container×40, AnimatedContainer×20, AnimatedBuilder×10, Icon×10
-live ticker, 5 ticks: rebuilds=230 (46.0/tick) paints=530 (106.0/tick)  HomeTab rebuilt: false  top: Container×35, Text×30, Icon×20, Expanded×15, Flexible×15, AnimatedContainer×10
+connect animation, 10 frames: rebuilds=80 (8.0/frame) paints=190 (19.0/frame)  top: Container×40, AnimatedContainer×20, AnimatedBuilder×10, Icon×10
+live ticker, 5 ticks: rebuilds=230 (46.0/tick) paints=540 (108.0/tick)  HomeTab rebuilt: false  top: Container×35, Text×30, Icon×20, Expanded×15, Flexible×15, AnimatedContainer×10
 node sheet open (110 nodes): node rows built=13 rebuilds=753
-pay page, 3 countdown seconds: rebuilds=1062 (354.0/s) paints=312 QR rebuilt: true PayPage rebuilt: true  top: Text×81, Container×66, KeyedSubtree×42, Expanded×39, AutomaticKeepAlive×39, KeepAlive×39
+pay page, 3 countdown seconds: rebuilds=75 (25.0/s) paints=186 QR rebuilt: false PayPage rebuilt: false  top: Text×9, ValueListenableBuilder<int>×3, XbCard×3, Container×3, Material×3, _ShapeBorderPaint×3
 ```
