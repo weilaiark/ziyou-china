@@ -828,11 +828,15 @@ Future<void> _scenariosR12(WidgetTester t, IssueCollector issues) async {
     await tapKey(t, 'gift-pay');
     await waitFor(t, () => find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty, frames: 200);
     check(_shopCount('demo@example.com') == before + 1, 'reply lost on create + tap again: exactly one order');
-    await _scrollPage(t, find.text(tr('取消订单')));
-    await tapText(t, tr('取消订单'), step: 'cancel');
-    await settle(t, frames: 3);
-    await tapText(t, tr('确定'), last: true, step: 'confirm cancel');
-    await settle(t, frames: 8);
+    final canCancel = await _scrollPage(t, find.text(tr('取消订单')));
+    await snap('reply_lost_recovered');
+    check(canCancel, 'reply lost on create: the recovered order can be cancelled (「取消订单」 shown)');
+    if (canCancel) {
+      await tapText(t, tr('取消订单'), step: 'cancel');
+      await settle(t, frames: 3);
+      await tapText(t, tr('确定'), last: true, step: 'confirm cancel');
+      await settle(t, frames: 8);
+    }
   }
 
   // 7. selling switched off while the user is on the pay page
