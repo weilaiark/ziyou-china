@@ -1,8 +1,8 @@
 # check: success
 
-- commit: 4c6bc8275f50086b144e27e26e55dbddcc39beb4
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52932854226 (attempt 1)
-- time: 2026-12-31T08:49:06Z
+- commit: 8d4946680b3a1d52d3fb76c3e693081ad9f2b6e8
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52937806535 (attempt 1)
+- time: 2026-12-31T09:23:20Z
 
 ## steps
 ```
@@ -16,8 +16,8 @@ tests: success
 
 ## analyze (exit 0, 170 lines)
 ```
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • test/xboard_qa/scenarios_test.dart:101:18 • prefer_const_constructors
-   info • Local variables should be final. Try making the variable final • test/xboard_qa/scenarios_test.dart:1024:3 • prefer_final_locals
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • test/xboard_qa/scenarios_test.dart:109:18 • prefer_const_constructors
+   info • Local variables should be final. Try making the variable final • test/xboard_qa/scenarios_test.dart:1034:3 • prefer_final_locals
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:20:18 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:21:17 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:23:5 • prefer_single_quotes
@@ -30,7 +30,7 @@ tests: success
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-101 issues found. (ran in 51.3s)
+101 issues found. (ran in 47.5s)
 ```
 
 ## core (exit 0, 60 lines)
@@ -71,276 +71,23 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## qa (exit 1, 683 lines)
-
-### error lines
+## qa (exit 0, 452 lines)
 ```
-10:[QA] shot zh_CN_light__auth_error_email
-11:[QA] shot zh_CN_light__auth_error_password
-264:[QA] PASS network: 重试 after the network is back clears the error
-267:[QA] PASS network: error page has 重试, no spinner
-268:[QA] shot sc_orders_network_error
-270:  'package:flutter_test/src/binding.dart': Failed assertion: line 1926 pos 9: '_pendingExceptionDetails != null': A test overrode FlutterError.onError but either failed to return it to its original state, or had unexpected additional errors that it could not handle. Typically, this is caused by using expect() before restoring FlutterError.onError.
-349:  'package:flutter_test/src/binding.dart': Failed assertion: line 1926 pos 9: '_pendingExceptionDetails != null': A test overrode FlutterError.onError but either failed to return it to its original state, or had unexpected additional errors that it could not handle. Typically, this is caused by using expect() before restoring FlutterError.onError.
-428:  'package:flutter_test/src/binding.dart': Failed assertion: line 1926 pos 9: '_pendingExceptionDetails != null': A test overrode FlutterError.onError but either failed to return it to its original state, or had unexpected additional errors that it could not handle. Typically, this is caused by using expect() before restoring FlutterError.onError.
-594:[QA] shot sc_gift_error
-629:[QA] PASS ui: 24 rapid tab taps end on 首页 without errors
-639:[QA] shot sc_fa_dark_login_error
-641:[QA] shot sc_fa_dark_gift_error
-```
-
-### last 250 lines
-```
-  package:fl_clash/xboard/api/xboard_api.dart 447:14       XboardApi.orders
-  package:fl_clash/xboard/ui/common.dart 302:26            _AsyncPageState._reload.<fn>
-  package:flutter/src/widgets/framework.dart 1203:30       State.setState
-  package:fl_clash/xboard/ui/common.dart 301:21            _AsyncPageState._reload
-  package:flutter/src/material/ink_well.dart 1223:21       _InkResponseState.handleTap
-  package:flutter/src/gestures/recognizer.dart 362:24      GestureRecognizer.invokeCallback
-  package:flutter/src/gestures/tap.dart 758:11             TapGestureRecognizer.handleTapUp
-  package:flutter/src/gestures/tap.dart 383:5              BaseTapGestureRecognizer._checkUp
-  package:flutter/src/gestures/tap.dart 314:7              BaseTapGestureRecognizer.handlePrimaryPointer
-  package:flutter/src/gestures/recognizer.dart 738:9       PrimaryPointerGestureRecognizer.handleEvent
-  package:flutter/src/gestures/pointer_router.dart 97:12   PointerRouter._dispatch
-  package:flutter/src/gestures/pointer_router.dart 140:9   PointerRouter._dispatchEventToRoutes.<fn>
-  dart:_compact_hash                                       _LinkedHashMapMixin.forEach
-  package:flutter/src/gestures/pointer_router.dart 138:18  PointerRouter._dispatchEventToRoutes
-  package:flutter/src/gestures/pointer_router.dart 128:7   PointerRouter.route
-  package:flutter/src/gestures/binding.dart 538:19         GestureBinding.handleEvent
-  package:flutter/src/gestures/binding.dart 508:22         GestureBinding.dispatchEvent
-  package:flutter/src/rendering/binding.dart 473:11        RendererBinding.dispatchEvent
-  package:flutter/src/gestures/binding.dart 447:7          GestureBinding._handlePointerEventImmediately
-  package:flutter/src/gestures/binding.dart 404:5          GestureBinding.handlePointerEvent
-  package:flutter_test/src/binding.dart 1579:42            TestWidgetsFlutterBinding.handlePointerEventForSource.<fn>
-  package:flutter_test/src/binding.dart 1589:11            TestWidgetsFlutterBinding.withPointerEventSource
-  package:flutter_test/src/binding.dart 1579:5             TestWidgetsFlutterBinding.handlePointerEventForSource
-  package:flutter_test/src/widget_tester.dart 870:15       WidgetTester.sendEventToBinding.<fn>
-  dart:async                                               Zone.run
-  package:flutter_test/src/test_async_utils.dart 74:41     TestAsyncUtils.guard
-  package:flutter_test/src/widget_tester.dart 869:27       WidgetTester.sendEventToBinding
-  package:flutter_test/src/test_pointer.dart 586:26        TestGesture.up.<fn>
-  dart:async                                               Zone.run
-  package:flutter_test/src/test_async_utils.dart 74:41     TestAsyncUtils.guard
-  package:flutter_test/src/test_pointer.dart 579:27        TestGesture.up
-  package:flutter_test/src/controller.dart 1154:21         WidgetController.tapAt.<fn>
-  ===== asynchronous gap ===========================
-  dart:async                                               Zone.registerUnaryCallback
-  package:flutter_test/src/controller.dart 1147:35         WidgetController.tapAt.<fn>
-  dart:async                                               Zone.run
-  package:flutter_test/src/test_async_utils.dart 74:41     TestAsyncUtils.guard
-  package:flutter_test/src/controller.dart 1146:27         WidgetController.tapAt
-  package:flutter_test/src/controller.dart 1078:12         WidgetController.tap
-  test/xboard_qa/qa_harness.dart 497:11                    tapText
-  ===== asynchronous gap ===========================
-  dart:async                                               Zone.registerUnaryCallback
-  test/xboard_qa/qa_harness.dart 495:3                     tapText
-  test/xboard_qa/scenarios_test.dart 591:9                 _network
-  ===== asynchronous gap ===========================
-  dart:async                                               Zone.registerUnaryCallback
-  test/xboard_qa/scenarios_test.dart 557:3                 _network
-  test/xboard_qa/scenarios_test.dart 339:15                _run
-  ===== asynchronous gap ===========================
-  dart:async                                               Zone.registerUnaryCallback
-  test/xboard_qa/scenarios_test.dart 333:3                 _run
-  test/xboard_qa/scenarios_test.dart 300:44                main.<fn>
-  package:flutter_test/src/widget_tester.dart 192:29       testWidgets.<fn>.<fn>
-  ===== asynchronous gap ===========================
-  dart:async                                               Zone.registerUnaryCallback
-  package:flutter_test/src/widget_tester.dart 189:25       testWidgets.<fn>.<fn>
-  package:flutter_test/src/binding.dart 1968:19            TestWidgetsFlutterBinding._runTestBody
-  ===== asynchronous gap ===========================
-  dart:async                                               Zone.registerUnaryCallback
-  package:flutter_test/src/binding.dart 1962:5             TestWidgetsFlutterBinding._runTestBody
-  dart:async                                               Zone.runBinary
-  package:flutter_test/src/binding.dart 1942:10            TestWidgetsFlutterBinding._runTest
-  package:flutter_test/src/binding.dart 2598:24            AutomatedTestWidgetsFlutterBinding.runTest.<fn>
-  package:fake_async/fake_async.dart 182:47                FakeAsync.run.<fn>.<fn>
-  dart:async                                               runZoned
-  package:clock/src/default.dart 52:10                     withClock
-  package:fake_async/fake_async.dart 182:15                FakeAsync.run.<fn>
-  dart:async                                               runZoned
-  package:fake_async/fake_async.dart 181:52                FakeAsync.run
-  package:flutter_test/src/binding.dart 2595:15            AutomatedTestWidgetsFlutterBinding.runTest
-  package:flutter_test/src/widget_tester.dart 184:24       testWidgets.<fn>
-  
-[QA] PASS network: Xboard 500 message passed through
-[QA] PASS network: list loads after recovery
-[QA] PASS network: 429 -> 「操作太频繁，请稍后再试」
-[QA] PASS network: busy spinner shown
-[QA] PASS network: back does not close the spinner
-[QA] PASS network: slow request -> 「取消」 after 8 s
-[QA] shot sc_busy_cancel  ISSUES: 无法连接服务器，请检查网络后重试 (running a test) | 无法连接服务器，请检查网络后重试 (running a test) | 服务器内部错误（Mock 注入） (running a test)
-[QA] PASS network: 取消 closes the spinner with a hint
-[QA] PASS network: abandoned result ignored
-[QA] PASS network: spinner closes, the page underneath stays
-dns patch: [inject-dns]
-[QA] PASS network: 到期 judged by panel time (clock skew)
-dns patch: [inject-dns]
-[QA] PASS network: 5× background/foreground -> 1 refresh
-nodes plans XboardException
-[QA] PASS network: offline start -> home (still logged in)
-[QA] PASS network: offline start keeps 10 cached nodes
-[QA] shot sc_home_offline_cached
-[QA] PASS network: offline start -> connect with cached nodes
-01:48 +7 -1: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/scenarios_test.dart: scenarios: account
-[QA] ## scenarios: account
-[QA] PASS account: no plan -> 「你还没有套餐，先去商店购买吧」
-[QA] PASS account: no plan -> jumps to 商店
-[QA] PASS account: expired -> 「套餐已到期，请续费」
-[QA] PASS account: expired -> not connected
-[QA] PASS account: expired badge on home
-dns patch: [inject-dns]
-[QA] PASS account: 「剩余 N 天」 badge
-[QA] PASS account: traffic reset day shown
-dns patch: [inject-dns]
-[QA] PASS account: traffic used up -> 「本期流量已用完…」
-[QA] PASS account: traffic used up -> not connected
-[QA] shot sc_traffic_exhausted
-dns patch: [inject-dns]
-[QA] PASS account: banned -> 「账号已被停用，请联系客服」
-dns patch: [inject-dns]
-dns patch: [inject-dns]
-[QA] PASS account: subscription reset -> new url imported
-[QA] PASS account: empty node list -> old nodes kept + hint (节点获取失败（HTTP 200），已保留原来的节点，稍后自动重试)
-[QA] shot sc_home_empty_nodes
-[QA] PASS account: sub HTTP 500 -> old nodes kept
-dns patch: [inject-dns]
-[QA] PASS account: recovered -> banner gone
-dns patch: [inject-dns]
-[QA] PASS account: partial balance -> 余额抵扣 + 应付 ¥10.00
-[QA] PASS account: cancelled order returns the balance
-dns patch: [inject-dns]
-[QA] PASS account: full balance -> 「确认开通」 (no payment method needed)
-dns patch: [inject-dns]
-[QA] PASS account: total 0 -> checkout -1 -> 支付成功
-02:02 +8 -1: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/scenarios_test.dart: scenarios: orders
-[QA] ## scenarios: orders
-dns patch: [inject-dns]
-[QA] PASS orders: unpaid order -> 「你有一个未完成的订单」 dialog
-[QA] PASS orders: no spinner behind the dialog
-[QA] shot sc_pending_order_dialog
-[QA] PASS orders: 继续支付 opens the existing order
-[QA] PASS orders: 取消旧订单并重新下单 -> old cancelled, new order opened
-[QA] PASS orders: pending order listed as 待支付
-[QA] PASS orders: back on the same pay page
-dns patch: [inject-dns]
-[QA] PASS orders: paid while in background -> 支付成功 on return
-[QA] PASS orders: coupon expired -> 「优惠券已过期」
-[QA] PASS orders: coupon unknown -> 「优惠券无效」
-[QA] PASS orders: coupon for another plan -> 「该订阅无法使用此优惠码」
-[QA] PASS orders: coupon valid -> 「优惠券可用」
-[QA] PASS orders: upgrade order (type 3) with coupon
-[QA] FAIL orders: after 15 min -> 「已停止自动查询」
-[QA] FAIL orders: manual 「我已支付」 still offered
-[QA] shot sc_pay_timeout
-[QA] FAIL cancel upgrade: no widget with text "取消订单"
-[QA] FAIL confirm cancel upgrade: no widget with text "确定"
-[QA] FAIL orders: 取消订单 closes the pay page
-[QA] FAIL orders: traffic reset package (type 4)
-dns patch: [inject-dns]
-[QA] PASS orders: one-time free plan activates
-[QA] PASS orders: plan 3 active after the free order
-02:16 +9 -1: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/scenarios_test.dart: scenarios: giftcard
-[QA] ## scenarios: giftcard
-[QA] PASS gift: short code caught locally
-[QA] PASS gift: NOPENOPE1234 -> 「兑换码不存在」
-[QA] PASS gift: no spinner left after NOPENOPE1234
-[QA] PASS gift: GCUSEDABCDEF0 -> 「兑换码不可用：已使用」
-[QA] PASS gift: no spinner left after GCUSEDABCDEF0
-[QA] PASS gift: GCEXPIREDABCD -> 「兑换码不可用：已过期」
-[QA] PASS gift: no spinner left after GCEXPIREDABCD
-[QA] PASS gift: GCOFFABCDEF00 -> 「该礼品卡类型已停用」
-[QA] PASS gift: no spinner left after GCOFFABCDEF00
-[QA] shot sc_gift_error
-[QA] PASS gift: rate limited -> 「操作太频繁，请稍后再试」
-[QA] PASS gift: pasted code with spaces / line break found
-[QA] PASS gift: redeem -> 兑换成功
-[QA] shot sc_gift_ok
-[QA] PASS gift: balance is ¥600.00 right away
-[QA] PASS gift: 我的 shows the new balance
-[QA] PASS gift: used again -> reason shown, 立即兑换 disabled
-[QA] PASS gift: plan card shows its plan
-dns patch: [inject-dns]
-[QA] PASS gift: plan card -> plan 2 + nodes synced
-02:21 +10 -1: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/scenarios_test.dart: scenarios: support
-[QA] ## scenarios: support
-dns patch: [inject-dns]
-[QA] PASS support: empty ticket list hint
-[QA] PASS support: open ticket has a reply box
-[QA] shot sc_ticket_long
-[QA] PASS support: closed ticket -> 「工单已关闭」, no reply box
-[QA] PASS support: 61 tickets scroll
-[QA] PASS support: knowledge list loads
-[QA] PASS support: invite link copy button
-[QA] PASS support: invite link copied (https://panel.example.com/#/register?code=MOCK8888)
-02:27 +11 -1: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/scenarios_test.dart: scenarios: ui
-[QA] ## scenarios: ui
-[QA] shot sc_320_font2_login
-[QA] shot sc_320_font2_register_keyboard
-[QA] PASS ui: submit reachable above the keyboard (320×568, font 2.0)
-dns patch: [inject-dns]
-[QA] shot sc_320_font2_home
-[QA] shot sc_320_font2_tab_0
-[QA] shot sc_320_font2_tab_1
-[QA] shot sc_320_font2_tab_2
-[QA] shot sc_320_font13_home
-[QA] shot sc_landscape_home
-[QA] shot sc_tablet_home
-[QA] PASS ui: 24 rapid tab taps end on 首页 without errors
-[QA] PASS ui: back on a sub-page closes it, app stays
-[QA] PASS ui: back twice through two sub-pages, app stays
-[QA] PASS ui: back on another tab -> 首页
-[QA] PASS ui: back on 首页 -> 「再按一次退出」
-[QA] shot sc_back_exit_hint
-[QA] PASS ui: second back within 2 s exits
-[QA] PASS ui: after 2 s the hint starts over
-[QA] PASS ui: back closes a dialog only
-[QA] PASS ui: fa -> right-to-left
-[QA] shot sc_fa_dark_login_error
-dns patch: [inject-dns]
-[QA] shot sc_fa_dark_gift_error
-02:35 +12 -1: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/scenarios_test.dart: scenarios: connection
-[QA] ## scenarios: connection
-dns patch: [inject-dns]
-[QA] PASS connection: 9 rapid taps -> state matches (9 toggles, running=true)
-[QA] PASS connection: no stuck 「正在连接…」
-[QA] PASS connection: switch node while connected keeps the connection
-[QA] PASS connection: 自动选择 skips timed-out nodes (🇭🇰 香港 01 | SS)
-dns patch: [inject-dns]
-[QA] PASS connection: relaunch while connected shows 已连接
-[QA] shot sc_relaunch_connected
-[QA] PASS connection: disconnect after relaunch
-[QA] PASS connection: Android explains the VPN prompt first
-[QA] PASS connection: 暂不连接 -> nothing started
-[QA] PASS connection: system prompt pending -> 正在连接…
-[QA] PASS connection: VPN denied -> hint + back to 未连接 (no endless spinner)
-[QA] shot sc_vpn_denied
-02:39 +13 -1: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/scenarios_test.dart: (tearDownAll)
-02:39 +13 -1: loading /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/perf_counts_test.dart
-QA fonts loaded: [QaSans, Noto Sans CJK SC, Noto Sans Arabic, Noto Color Emoji, MaterialIcons]
-02:41 +13 -1: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/perf_counts_test.dart: (setUpAll)
-02:41 +13 -1: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/perf_counts_test.dart: smoothness counts
-[QA] ## smoothness counts (debug, per frame / per tick)
-dns patch: [inject-dns]
-[QA] nodes in config: 110
-[QA] tab 商店 (first): rebuilds=311 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×17, _StatusTransitionWidgetBuilder×12
-[QA] tab 发现 (first): rebuilds=323 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×19, _StatusTransitionWidgetBuilder×12
-[QA] tab 我的 (first): rebuilds=354 requests=0  top: AnimatedBuilder×45, _FocusInheritedScope×33, Focus×33, Builder×19, _StatusTransitionWidgetBuilder×12
-[QA] tab 首页 (first): rebuilds=326 requests=0  top: AnimatedBuilder×44, Focus×33, _FocusInheritedScope×33, Builder×17, _StatusTransitionWidgetBuilder×12
-[QA] tab 商店 (again): rebuilds=310 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×17, _StatusTransitionWidgetBuilder×12
-[QA] tab 发现 (again): rebuilds=500 requests=0  top: AnimatedBuilder×46, Container×32, Builder×28, Focus×28, _FocusInheritedScope×28
-[QA] tab 我的 (again): rebuilds=350 requests=0  top: AnimatedBuilder×45, Focus×33, _FocusInheritedScope×33, Builder×19, LayoutId×12
-[QA] tab 首页 (again): rebuilds=324 requests=0  top: AnimatedBuilder×44, Focus×33, _FocusInheritedScope×33, Builder×17, _StatusTransitionWidgetBuilder×12
-[QA] connected: true
-[QA] connect animation, 10 frames: rebuilds=80 (8.0/frame) paints=190 (19.0/frame)  top: Container×40, AnimatedContainer×20, AnimatedBuilder×10, Icon×10
-[QA] live ticker, 5 ticks: rebuilds=230 (46.0/tick) paints=540 (108.0/tick)  HomeTab rebuilt: false  top: Container×35, Text×30, Icon×20, Expanded×15, Flexible×15, AnimatedContainer×10
-[QA] node sheet open (110 nodes): node rows built=13 rebuilds=751
-[QA] pay page, 3 countdown seconds: rebuilds=75 (25.0/s) paints=186 QR rebuilt: false PayPage rebuilt: false  top: Text×9, ValueListenableBuilder<int>×3, XbCard×3, Container×3, Material×3, _ShapeBorderPaint×3
-02:49 +14 -1: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/perf_counts_test.dart: (tearDownAll)
-02:49 +14 -1: Some tests failed.
-
-Failing tests:
-  /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/scenarios_test.dart: scenarios: network
+[QA] PASS plan is now 高级版 (id 2)
+[QA] PASS premium nodes in the synced config after upgrade
+[QA] unlock event: (consumed or none)
+[QA] shot flow_12_after_upgrade
+[QA] PASS no locked nodes left after upgrade
+[QA] shot flow_13_nodes_unlocked
+[QA] shot flow_14_wide_home
+[QA] shot flow_15_wide_store
+[QA] shot flow_16_me
+[QA] PASS logged out
+[QA] PASS core stopped and nodes cleared on logout
+[QA] PASS back on the login page
+[QA] shot flow_17_logged_out
+02:37 +15: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/flow_test.dart: (tearDownAll)
+02:37 +15: All tests passed!
 ```
 
 ## tests (exit 0, 330 lines)
@@ -366,19 +113,19 @@ ALL PASSED
 ```
 ## core connection test
 
-core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 31 s
+core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 27 s
 
 | protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
 |---|---|---|---|---|---|---|---|
-| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 831.2 | PASS | **PASS** |
-| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 861.9 | PASS | **PASS** |
-| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 895.9 | PASS | **PASS** |
-| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 846.4 | PASS | **PASS** |
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 1300.7 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 1178.9 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 1259.4 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 951.5 | PASS | **PASS** |
 | VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
-| Trojan (TLS) | PASS | 1 | PASS | PASS | 781.5 | PASS | **PASS** |
-| Hysteria2 | PASS | 1 | PASS | PASS | 425.4 | PASS | **PASS** |
-| TUIC v5 | PASS | 1 | PASS | PASS | 432.5 | PASS | **PASS** |
-| AnyTLS | PASS | 1 | PASS | PASS | 724.9 | PASS | **PASS** |
+| Trojan (TLS) | PASS | 1 | PASS | PASS | 1022.2 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 612.4 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 652.6 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 844.6 | PASS | **PASS** |
 
 - KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
 - VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
@@ -406,7 +153,7 @@ PASS first launch shows onboarding
 shot flow_01_onboarding
 PASS auth page after onboarding
 shot flow_02_register_filled
-PASS registered and logged in (flow24530@example.com)
+PASS registered and logged in (flow669@example.com)
 shot flow_03_home_no_plan
 PASS no plan: connect opens the store
 PASS store shows the order button
@@ -632,11 +379,17 @@ PASS auth: bad email format caught locally
 PASS auth: banned account -> 「该账户已被停止使用」
 PASS auth: double-tap login sends 1 request (sent 1)
 FAIL auth: session expired -> 「登录已失效，请重新登录」 on the login page
+  on screen: 自 | 自由加速 | 稳定 · 高速 · 全平台 | 登录 | 注册 | 邮箱 | 密码 | 忘记密码 | 我已阅读并同意 | 《用户协议》 | 和 | 《隐私政策》 | 联系客服 | 套餐即将到期
+还剩约 2 天（1月2日 10:17 到期），记得及时续费，避免断开。
 PASS auth: session expired -> back to login
 PASS auth: no request loop after expiry (0 user calls)
 PASS auth: late 403 of the old account keeps the new login
 FAIL auth: register existing email -> 「邮箱已在系统中存在」
+  on screen: 自 | 自由加速 | 稳定 · 高速 · 全平台 | 登录 | 注册 | 邮箱 | 密码 | 确认密码 | 邀请码（选填） | 我已阅读并同意 | 《用户协议》 | 和 | 《隐私政策》 | 注册并登录 | 联系客服 | 套餐即将到期
+还剩约 2 天（1月2日 10:17 到期），记得及时续费，避免断开。
 FAIL auth: password mismatch caught locally
+  on screen: 自 | 自由加速 | 稳定 · 高速 · 全平台 | 登录 | 注册 | 邮箱 | 密码 | 确认密码 | 邀请码（选填） | 我已阅读并同意 | 《用户协议》 | 和 | 《隐私政策》 | 注册并登录 | 联系客服 | 流量即将用完
+本周期剩余 16 GB（不到 10%）。
 PASS auth: invite field marked 必填
 PASS auth: missing invite code caught locally
 PASS auth: wrong invite code -> 「邀请码有误」
@@ -661,14 +414,17 @@ PASS network: drop -> 「无法连接服务器，请检查网络后重试」
 PASS network: error page has 重试, no spinner
 shot sc_orders_network_error
 FAIL network: 502 HTML -> 「服务器暂时出错（HTTP 502）」
+  on screen: 无法连接服务器，请检查网络后重试 | 重试 | 我的订单 | 流量即将用完
+本周期剩余 16 GB（不到 10%）。
 FAIL network: HTML 200 (captive portal) -> 「服务器返回了无法识别的数据」
+  on screen: 无法连接服务器，请检查网络后重试 | 重试 | 我的订单
 PASS network: Xboard 500 message passed through
 PASS network: list loads after recovery
 PASS network: 429 -> 「操作太频繁，请稍后再试」
 PASS network: busy spinner shown
 PASS network: back does not close the spinner
 PASS network: slow request -> 「取消」 after 8 s
-shot sc_busy_cancel  ISSUES: 无法连接服务器，请检查网络后重试 (running a test) | 无法连接服务器，请检查网络后重试 (running a test) | 服务器内部错误（Mock 注入） (running a test)
+shot sc_busy_cancel
 PASS network: 取消 closes the spinner with a hint
 PASS network: abandoned result ignored
 PASS network: spinner closes, the page underneath stays
@@ -691,7 +447,7 @@ PASS account: traffic used up -> not connected
 shot sc_traffic_exhausted
 PASS account: banned -> 「账号已被停用，请联系客服」
 PASS account: subscription reset -> new url imported
-PASS account: empty node list -> old nodes kept + hint (节点获取失败（HTTP 200），已保留原来的节点，稍后自动重试)
+PASS account: empty node list -> old nodes kept + 「节点列表是空的…」 (这次获取到的节点列表是空的，已保留原来的节点。稍后会自动重试)
 shot sc_home_empty_nodes
 PASS account: sub HTTP 500 -> old nodes kept
 PASS account: recovered -> banner gone
@@ -713,13 +469,11 @@ PASS orders: coupon unknown -> 「优惠券无效」
 PASS orders: coupon for another plan -> 「该订阅无法使用此优惠码」
 PASS orders: coupon valid -> 「优惠券可用」
 PASS orders: upgrade order (type 3) with coupon
-FAIL orders: after 15 min -> 「已停止自动查询」
-FAIL orders: manual 「我已支付」 still offered
+PASS orders: after 15 min -> 「已停止自动查询」
+PASS orders: manual 「我已支付」 still offered
 shot sc_pay_timeout
-FAIL cancel upgrade: no widget with text "取消订单"
-FAIL confirm cancel upgrade: no widget with text "确定"
-FAIL orders: 取消订单 closes the pay page
-FAIL orders: traffic reset package (type 4)
+PASS orders: 取消订单 closes the pay page
+PASS orders: traffic reset package (type 4)
 PASS orders: one-time free plan activates
 PASS orders: plan 3 active after the free order
 ## scenarios: giftcard
