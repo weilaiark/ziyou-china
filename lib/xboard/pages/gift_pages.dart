@@ -1051,12 +1051,16 @@ class _CardVisual extends StatelessWidget {
                   code,
                   key: const ValueKey('gift-code'),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
-                    fontFamily: 'monospace',
+                  style: xbInheritFont(
+                    context,
+                    TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.2,
+                      // flutter test maps 'monospace' to the box font.
+                      fontFamily: debugXbFontFamily == null ? 'monospace' : null,
+                    ),
                   ),
                 ),
               ),
