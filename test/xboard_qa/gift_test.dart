@@ -829,7 +829,8 @@ Future<void> _scenariosR12(WidgetTester t, IssueCollector issues) async {
     // again until the page reacts (same client_ref -> still one order)
     for (var i = 0; i < 4 && find.byKey(const ValueKey('gift-check')).evaluate().isEmpty; i++) {
       await settle(t, frames: 20);
-      await _scrollPage(t, find.byKey(const ValueKey('gift-pay')));
+      if (find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty) break;
+      if (!await _scrollPage(t, find.byKey(const ValueKey('gift-pay')))) continue;
       await tapKey(t, 'gift-pay');
       await waitFor(t, () => find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty, frames: 100);
     }
