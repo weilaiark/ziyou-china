@@ -39,3 +39,4 @@
 2026-12-31T03:44:00Z b7bf0e8 check success run=52894717715
 2026-12-31T04:07:25Z b7bf0e8 windows-amd64 success run=52894717715
 2026-12-31T04:10:35Z b7bf0e8 android-arm64 success run=52894717715
+2026-12-31T04:13:58Z b7bf0e8 macos-arm64 success run=52894717715
