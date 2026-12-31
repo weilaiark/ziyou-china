@@ -1,8 +1,8 @@
 # check: success
 
-- commit: 16908e6f865d9548400bd34ccfc6229d50a74542
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52879985862 (attempt 1)
-- time: 2026-12-31T01:46:34Z
+- commit: 2228d4e34c14774603ffe0914451c5dd58d673c2
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52881506181 (attempt 1)
+- time: 2026-12-31T01:57:24Z
 
 ## steps
 ```
@@ -30,7 +30,7 @@ tests: success
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-94 issues found. (ran in 43.4s)
+94 issues found. (ran in 51.2s)
 ```
 
 ## core (exit 0, 60 lines)
@@ -71,7 +71,7 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## qa (exit 0, 266 lines)
+## qa (exit 0, 256 lines)
 ```
 [QA] shot ru_light__store_selected
 [QA] shot ru_light__checkout_coupon
@@ -86,8 +86,8 @@ dns patch: [inject-dns]
 [QA] shot ru_light__settings
 [QA] shot ru_light__keepalive
 [QA] shot ru_light__update
-00:41 +6: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/pages_test.dart: (tearDownAll)
-00:41 +6: All tests passed!
+00:43 +6: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/pages_test.dart: (tearDownAll)
+00:44 +6: All tests passed!
 ```
 
 ## tests (exit 0, 330 lines)
@@ -117,15 +117,15 @@ core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.1
 
 | protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
 |---|---|---|---|---|---|---|---|
-| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 1013.7 | PASS | **PASS** |
-| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 962.2 | PASS | **PASS** |
-| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 1046.3 | PASS | **PASS** |
-| VLESS + REALITY + Vision | PASS | 2 | PASS | PASS | 1062.9 | PASS | **PASS** |
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 1245.9 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 1146.4 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 1051.9 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 935.6 | PASS | **PASS** |
 | VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
-| Trojan (TLS) | PASS | 1 | PASS | PASS | 1004.2 | PASS | **PASS** |
-| Hysteria2 | PASS | 1 | PASS | PASS | 473.5 | PASS | **PASS** |
-| TUIC v5 | PASS | 1 | PASS | PASS | 471.3 | PASS | **PASS** |
-| AnyTLS | PASS | 1 | PASS | PASS | 988.6 | PASS | **PASS** |
+| Trojan (TLS) | PASS | 1 | PASS | PASS | 940.2 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 647.0 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 669.2 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 890.1 | PASS | **PASS** |
 
 - KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
 - VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
@@ -153,7 +153,7 @@ PASS first launch shows onboarding
 shot flow_01_onboarding
 PASS auth page after onboarding
 shot flow_02_register_filled
-PASS registered and logged in (flow21240@example.com)
+PASS registered and logged in (flow31014@example.com)
 shot flow_03_home_no_plan
 PASS no plan: connect opens the store
 PASS store shows the order button
@@ -178,16 +178,21 @@ shot flow_10_unlock_sheet
 PASS unlock -> checkout of the higher plan
 shot flow_11_upgrade_checkout
 PASS upgrade order paid
-PASS upgrade payment noticed
-PASS plan is now 高级版 (id 2)
-PASS premium nodes in the synced config after upgrade
+FAIL upgrade payment noticed
+FAIL plan is now 高级版 (id 2)
+FAIL premium nodes in the synced config after upgrade
 unlock event: (consumed or none)
 shot flow_12_after_upgrade
+FAIL home tab 2: no widget with text "首页"
 PASS no locked nodes left after upgrade
 shot flow_13_nodes_unlocked
 shot flow_14_wide_home
+FAIL wide store: no widget with text "商店"
 shot flow_15_wide_store
+FAIL me tab: no widget with text "我的"
 shot flow_16_me
+FAIL logout: no widget with text "退出登录"
+FAIL logout confirm dialog not shown
 PASS logged out
 PASS core stopped and nodes cleared on logout
 PASS back on the login page
@@ -224,32 +229,13 @@ shot zh_CN_light__pay_paid
 shot zh_CN_light__pay_wechat_wait
 shot zh_CN_light__pay_usdt_selected
 shot zh_CN_light__pay_usdt_wait
-shot zh_CN_light__orders
-shot zh_CN_light__me
-shot zh_CN_light__me_bottom
-shot zh_CN_light__devices_sessions
-shot zh_CN_light__devices_other
-shot zh_CN_light__devices_ios
-shot zh_CN_light__traffic_log
-shot zh_CN_light__change_password
-shot zh_CN_light__telegram
-shot zh_CN_light__email_remind
-shot zh_CN_light__gift_card
-shot zh_CN_light__invite
-shot zh_CN_light__tickets_empty
-shot zh_CN_light__ticket_new
-shot zh_CN_light__ticket_detail
-shot zh_CN_light__tickets_list
-shot zh_CN_light__knowledge
-shot zh_CN_light__article
-shot zh_CN_light__discover
-shot zh_CN_light__settings
-shot zh_CN_light__language_picker
-shot zh_CN_light__support_sheet
-shot zh_CN_light__keepalive
-shot zh_CN_light__vpn_explainer
-shot zh_CN_light__update
-shot zh_CN_light__update_force
+FAIL zh_CN light stopped: 只可以取消待支付订单
+#0      XboardApi._unwrap (package:fl_clash/xboard/api/xboard_api.dart:237:7)
+#1      XboardApi._request (package:fl_clash/xboard/api/xboard_api.dart:193:16)
+<asynchronous suspension>
+#2      drive.<anonymous closure> (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/qa_harness.dart:344:5)
+<asynchronous suspension>
+
 
 ## zh_CN dark
 shot zh_CN_dark__onboarding
