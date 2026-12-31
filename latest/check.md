@@ -1,8 +1,8 @@
 # check: success
 
-- commit: 4d6cabd23c58fdf989f310d05cacac48670da2ed
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52979048586 (attempt 1)
-- time: 2026-12-31T14:22:00Z
+- commit: 7fb2dac0ca31e0b997d0a06e67e4079ca8afa0c9
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52982859188 (attempt 1)
+- time: 2026-12-31T14:45:41Z
 
 ## steps
 ```
@@ -30,7 +30,7 @@ tests: success
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-108 issues found. (ran in 69.2s)
+108 issues found. (ran in 40.5s)
 ```
 
 ## core (exit 0, 60 lines)
@@ -73,21 +73,21 @@ Try `flutter pub outdated` for more information.
 
 ## qa (exit 0, 577 lines)
 ```
-[QA] PASS plan is now 高级版 (id 2)
-[QA] PASS premium nodes in the synced config after upgrade
-[QA] unlock event: (consumed or none)
-[QA] shot flow_12_after_upgrade
-[QA] PASS no locked nodes left after upgrade
-[QA] shot flow_13_nodes_unlocked
-[QA] shot flow_14_wide_home
-[QA] shot flow_15_wide_store
-[QA] shot flow_16_me
-[QA] PASS logged out
-[QA] PASS core stopped and nodes cleared on logout
-[QA] PASS back on the login page
-[QA] shot flow_17_logged_out
-04:36 +23: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/flow_test.dart: (tearDownAll)
-04:36 +23: All tests passed!
+[QA] PASS connection: 9 rapid taps -> state matches (9 toggles, running=true)
+[QA] PASS connection: no stuck 「正在连接…」
+[QA] PASS connection: switch node while connected keeps the connection
+[QA] PASS connection: 自动选择 skips timed-out nodes (🇭🇰 香港 01 | SS)
+dns patch: [inject-dns]
+[QA] PASS connection: relaunch while connected shows 已连接
+[QA] shot sc_relaunch_connected
+[QA] PASS connection: disconnect after relaunch
+[QA] PASS connection: Android explains the VPN prompt first
+[QA] PASS connection: 暂不连接 -> nothing started
+[QA] PASS connection: system prompt pending -> 正在连接…
+[QA] PASS connection: VPN denied -> hint + back to 未连接 (no endless spinner)
+[QA] shot sc_vpn_denied
+03:14 +23: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/scenarios_test.dart: (tearDownAll)
+03:14 +23: All tests passed!
 ```
 
 ## tests (exit 0, 330 lines)
@@ -113,19 +113,19 @@ ALL PASSED
 ```
 ## core connection test
 
-core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 38 s
+core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 28 s
 
 | protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
 |---|---|---|---|---|---|---|---|
-| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 569.0 | PASS | **PASS** |
-| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 711.0 | PASS | **PASS** |
-| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 600.3 | PASS | **PASS** |
-| VLESS + REALITY + Vision | PASS | 2 | PASS | PASS | 625.2 | PASS | **PASS** |
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 1287.5 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 1540.9 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 1254.4 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 1314.7 | PASS | **PASS** |
 | VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
-| Trojan (TLS) | PASS | 1 | PASS | PASS | 523.5 | PASS | **PASS** |
-| Hysteria2 | PASS | 1 | PASS | PASS | 269.3 | PASS | **PASS** |
-| TUIC v5 | PASS | 1 | PASS | PASS | 286.7 | PASS | **PASS** |
-| AnyTLS | PASS | 1 | PASS | PASS | 492.9 | PASS | **PASS** |
+| Trojan (TLS) | PASS | 1 | PASS | PASS | 1566.2 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 597.3 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 621.4 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 1315.5 | PASS | **PASS** |
 
 - KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
 - VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
@@ -153,7 +153,7 @@ PASS first launch shows onboarding
 shot flow_01_onboarding
 PASS auth page after onboarding
 shot flow_02_register_filled
-PASS registered and logged in (flow78001@example.com)
+PASS registered and logged in (flow86546@example.com)
 shot flow_03_home_no_plan
 PASS no plan: connect opens the store
 PASS store shows the order button
@@ -265,7 +265,7 @@ shot gift_flow_self_03_my_cards
 PASS reopening a redeemed self card does not redeem again
 
 ## flow gift
-PASS gateway notify accepted by the shop (GC20261231221721693332)
+PASS gateway notify accepted by the shop (GC20261231224032704061)
 PASS gift: card page shows the code
 PASS gift: buyer balance unchanged
 shot gift_flow_gift_01_card
