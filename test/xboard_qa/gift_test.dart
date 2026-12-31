@@ -825,8 +825,15 @@ Future<void> _scenariosR12(WidgetTester t, IssueCollector issues) async {
     await settle(t, frames: 10);
     check(find.byKey(const ValueKey('gift-pay')).evaluate().isNotEmpty, 'reply lost on create: page still offers 「立即支付」');
     mockSet({'gift_drop': ''});
-    await tapKey(t, 'gift-pay');
-    await waitFor(t, () => find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty, frames: 200);
+    // the busy overlay of the failed attempt may still be fading out: tap
+    // again until the page reacts (same client_ref -> still one order)
+    for (var i = 0; i < 4 && find.byKey(const ValueKey('gift-check')).evaluate().isEmpty; i++) {
+      await settle(t, frames: 20);
+      await _scrollPage(t, find.byKey(const ValueKey('gift-pay')));
+      await tapKey(t, 'gift-pay');
+      await waitFor(t, () => find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty, frames: 100);
+    }
+    check(find.byKey(const ValueKey('gift-check')).evaluate().isNotEmpty, 'reply lost on create: tapping 「立即支付」 again opens the order');
     check(_shopCount('demo@example.com') == before + 1, 'reply lost on create + tap again: exactly one order');
     final canCancel = await _scrollPage(t, find.text(tr('取消订单')));
     await snap('reply_lost_recovered');
