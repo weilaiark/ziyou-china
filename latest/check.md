@@ -1,8 +1,8 @@
 # check: success
 
-- commit: 7fb2dac0ca31e0b997d0a06e67e4079ca8afa0c9
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52982859188 (attempt 1)
-- time: 2026-12-31T14:45:41Z
+- commit: d257fae01637986c7a1c0a1b8c4b8e5719f1658a
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/53001478028 (attempt 1)
+- time: 2026-12-31T16:53:08Z
 
 ## steps
 ```
@@ -17,7 +17,7 @@ tests: success
 ## analyze (exit 0, 177 lines)
 ```
    info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • test/xboard_qa/scenarios_test.dart:109:18 • prefer_const_constructors
-   info • Local variables should be final. Try making the variable final • test/xboard_qa/scenarios_test.dart:1034:3 • prefer_final_locals
+   info • Local variables should be final. Try making the variable final • test/xboard_qa/scenarios_test.dart:1035:3 • prefer_final_locals
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:20:18 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:21:17 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:23:5 • prefer_single_quotes
@@ -30,7 +30,7 @@ tests: success
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-108 issues found. (ran in 40.5s)
+108 issues found. (ran in 67.8s)
 ```
 
 ## core (exit 0, 60 lines)
@@ -71,23 +71,23 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## qa (exit 0, 577 lines)
+## qa (exit 0, 832 lines)
 ```
-[QA] PASS connection: 9 rapid taps -> state matches (9 toggles, running=true)
-[QA] PASS connection: no stuck 「正在连接…」
-[QA] PASS connection: switch node while connected keeps the connection
-[QA] PASS connection: 自动选择 skips timed-out nodes (🇭🇰 香港 01 | SS)
-dns patch: [inject-dns]
-[QA] PASS connection: relaunch while connected shows 已连接
-[QA] shot sc_relaunch_connected
-[QA] PASS connection: disconnect after relaunch
-[QA] PASS connection: Android explains the VPN prompt first
-[QA] PASS connection: 暂不连接 -> nothing started
-[QA] PASS connection: system prompt pending -> 正在连接…
-[QA] PASS connection: VPN denied -> hint + back to 未连接 (no endless spinner)
-[QA] shot sc_vpn_denied
-03:14 +23: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/scenarios_test.dart: (tearDownAll)
-03:14 +23: All tests passed!
+[QA] tab 商店 (first): rebuilds=311 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×17, _StatusTransitionWidgetBuilder×12
+[QA] tab 发现 (first): rebuilds=323 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×19, _StatusTransitionWidgetBuilder×12
+[QA] tab 我的 (first): rebuilds=354 requests=0  top: AnimatedBuilder×45, _FocusInheritedScope×33, Focus×33, Builder×19, _StatusTransitionWidgetBuilder×12
+[QA] tab 首页 (first): rebuilds=326 requests=0  top: AnimatedBuilder×44, Focus×33, _FocusInheritedScope×33, Builder×17, _StatusTransitionWidgetBuilder×12
+[QA] tab 商店 (again): rebuilds=310 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×17, _StatusTransitionWidgetBuilder×12
+[QA] tab 发现 (again): rebuilds=500 requests=0  top: AnimatedBuilder×46, Container×32, Builder×28, Focus×28, _FocusInheritedScope×28
+[QA] tab 我的 (again): rebuilds=350 requests=0  top: AnimatedBuilder×45, Focus×33, _FocusInheritedScope×33, Builder×19, LayoutId×12
+[QA] tab 首页 (again): rebuilds=324 requests=0  top: AnimatedBuilder×44, Focus×33, _FocusInheritedScope×33, Builder×17, _StatusTransitionWidgetBuilder×12
+[QA] connected: true
+[QA] connect animation, 10 frames: rebuilds=80 (8.0/frame) paints=190 (19.0/frame)  top: Container×40, AnimatedContainer×20, AnimatedBuilder×10, Icon×10
+[QA] live ticker, 5 ticks: rebuilds=230 (46.0/tick) paints=540 (108.0/tick)  HomeTab rebuilt: false  top: Container×35, Text×30, Icon×20, Expanded×15, Flexible×15, AnimatedContainer×10
+[QA] node sheet open (110 nodes): node rows built=13 rebuilds=751
+[QA] pay page, 3 countdown seconds: rebuilds=75 (25.0/s) paints=186 QR rebuilt: false PayPage rebuilt: false  top: Text×9, ValueListenableBuilder<int>×3, XbCard×3, Container×3, Material×3, _ShapeBorderPaint×3
+06:53 +40: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/perf_counts_test.dart: (tearDownAll)
+06:53 +40: All tests passed!
 ```
 
 ## tests (exit 0, 330 lines)
@@ -113,19 +113,19 @@ ALL PASSED
 ```
 ## core connection test
 
-core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 28 s
+core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 35 s
 
 | protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
 |---|---|---|---|---|---|---|---|
-| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 1287.5 | PASS | **PASS** |
-| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 1540.9 | PASS | **PASS** |
-| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 1254.4 | PASS | **PASS** |
-| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 1314.7 | PASS | **PASS** |
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 611.1 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 583.2 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 675.9 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 2 | PASS | PASS | 681.4 | PASS | **PASS** |
 | VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
-| Trojan (TLS) | PASS | 1 | PASS | PASS | 1566.2 | PASS | **PASS** |
-| Hysteria2 | PASS | 1 | PASS | PASS | 597.3 | PASS | **PASS** |
-| TUIC v5 | PASS | 1 | PASS | PASS | 621.4 | PASS | **PASS** |
-| AnyTLS | PASS | 1 | PASS | PASS | 1315.5 | PASS | **PASS** |
+| Trojan (TLS) | PASS | 1 | PASS | PASS | 638.7 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 316.4 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 329.0 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 602.9 | PASS | **PASS** |
 
 - KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
 - VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
@@ -153,7 +153,7 @@ PASS first launch shows onboarding
 shot flow_01_onboarding
 PASS auth page after onboarding
 shot flow_02_register_filled
-PASS registered and logged in (flow86546@example.com)
+PASS registered and logged in (flow27821@example.com)
 shot flow_03_home_no_plan
 PASS no plan: connect opens the store
 PASS store shows the order button
@@ -250,6 +250,136 @@ PASS [ru] paid gift order opens the card page
 shot gift_ru_light__card_gift
 shot gift_ru_light__my_cards
 
+## pages zh_TW light
+PASS [zh_TW] store shows the gift card section
+shot gift_zh_TW_light__store
+PASS [zh_TW] shop config: 3 tiers
+shot gift_zh_TW_light__buy_self
+shot gift_zh_TW_light__buy_waiting
+PASS [zh_TW] paid gift order opens the card page
+shot gift_zh_TW_light__card_gift
+shot gift_zh_TW_light__my_cards
+
+## pages uk light
+PASS [uk] store shows the gift card section
+shot gift_uk_light__store
+PASS [uk] shop config: 3 tiers
+shot gift_uk_light__buy_self
+shot gift_uk_light__buy_waiting
+PASS [uk] paid gift order opens the card page
+shot gift_uk_light__card_gift
+shot gift_uk_light__my_cards
+
+## pages ar dark
+PASS [ar] store shows the gift card section
+shot gift_ar_dark__store
+PASS [ar] shop config: 3 tiers
+shot gift_ar_dark__buy_self
+shot gift_ar_dark__buy_waiting
+PASS [ar] paid gift order opens the card page
+shot gift_ar_dark__card_gift
+shot gift_ar_dark__my_cards
+
+## pages tr light
+PASS [tr] store shows the gift card section
+shot gift_tr_light__store
+PASS [tr] shop config: 3 tiers
+shot gift_tr_light__buy_self
+shot gift_tr_light__buy_waiting
+PASS [tr] paid gift order opens the card page
+shot gift_tr_light__card_gift
+shot gift_tr_light__my_cards
+
+## pages es light
+PASS [es] store shows the gift card section
+shot gift_es_light__store
+PASS [es] shop config: 3 tiers
+shot gift_es_light__buy_self
+shot gift_es_light__buy_waiting
+PASS [es] paid gift order opens the card page
+shot gift_es_light__card_gift
+shot gift_es_light__my_cards
+
+## pages pt_BR light
+PASS [pt_BR] store shows the gift card section
+shot gift_pt_BR_light__store
+PASS [pt_BR] shop config: 3 tiers
+shot gift_pt_BR_light__buy_self
+shot gift_pt_BR_light__buy_waiting
+PASS [pt_BR] paid gift order opens the card page
+shot gift_pt_BR_light__card_gift
+shot gift_pt_BR_light__my_cards
+
+## pages fr light
+PASS [fr] store shows the gift card section
+shot gift_fr_light__store
+PASS [fr] shop config: 3 tiers
+shot gift_fr_light__buy_self
+shot gift_fr_light__buy_waiting
+PASS [fr] paid gift order opens the card page
+shot gift_fr_light__card_gift
+shot gift_fr_light__my_cards
+
+## pages de dark
+PASS [de] store shows the gift card section
+shot gift_de_dark__store
+PASS [de] shop config: 3 tiers
+shot gift_de_dark__buy_self
+shot gift_de_dark__buy_waiting
+PASS [de] paid gift order opens the card page
+shot gift_de_dark__card_gift
+shot gift_de_dark__my_cards
+
+## pages vi light
+PASS [vi] store shows the gift card section
+shot gift_vi_light__store
+PASS [vi] shop config: 3 tiers
+shot gift_vi_light__buy_self
+shot gift_vi_light__buy_waiting
+PASS [vi] paid gift order opens the card page
+shot gift_vi_light__card_gift
+shot gift_vi_light__my_cards
+
+## pages th light
+PASS [th] store shows the gift card section
+shot gift_th_light__store
+PASS [th] shop config: 3 tiers
+shot gift_th_light__buy_self
+shot gift_th_light__buy_waiting
+PASS [th] paid gift order opens the card page
+shot gift_th_light__card_gift
+shot gift_th_light__my_cards
+
+## pages id light
+PASS [id] store shows the gift card section
+shot gift_id_light__store
+PASS [id] shop config: 3 tiers
+shot gift_id_light__buy_self
+shot gift_id_light__buy_waiting
+PASS [id] paid gift order opens the card page
+shot gift_id_light__card_gift
+shot gift_id_light__my_cards
+
+## pages ja dark
+PASS [ja] store shows the gift card section
+shot gift_ja_dark__store
+PASS [ja] shop config: 3 tiers
+shot gift_ja_dark__buy_self
+shot gift_ja_dark__buy_waiting
+PASS [ja] paid gift order opens the card page
+shot gift_ja_dark__card_gift
+shot gift_ja_dark__my_cards
+
+## pages ko light
+PASS [ko] store shows the gift card section
+shot gift_ko_light__store
+PASS [ko] shop config: 3 tiers
+shot gift_ko_light__buy_self
+shot gift_ko_light__buy_waiting
+PASS [ko] paid gift order opens the card page
+shot gift_ko_light__card_gift
+shot gift_ko_light__my_cards
+
 ## flow self
 PASS tap tier opens the buy page
 shot gift_flow_self_01_waiting
@@ -265,7 +395,7 @@ shot gift_flow_self_03_my_cards
 PASS reopening a redeemed self card does not redeem again
 
 ## flow gift
-PASS gateway notify accepted by the shop (GC20261231224032704061)
+PASS gateway notify accepted by the shop (GC20270101004734911276)
 PASS gift: card page shows the code
 PASS gift: buyer balance unchanged
 shot gift_flow_gift_01_card
@@ -305,6 +435,80 @@ PASS selling off: redeem page keeps 「我的礼品卡」, hides 「去购买礼
 PASS shop down: store renders plans, no gift section, no errors
 shot gift_sc_05_shop_down
 PASS session expired on 「我的礼品卡」: no crash
+
+## r12 sizes
+PASS [320_font2] store: gift tiers reachable
+shot gift_r12_320_font2__store  ISSUES: A RenderFlex overflowed by 118 pixels on the right. (during layout) | A RenderFlex overflowed by 59 pixels on the right. (during layout)
+shot gift_r12_320_font2__buy
+FAIL [320_font2] buy page: 「立即支付」 reachable
+  last requests: GET /api/v1/user/plan/fetch -> 200 | GET /api/v1/user/getSubscribe -> 200 | GET /api/v1/user/info -> 200 | GET /s/7d68b20383d23bc9ad9051d03b80b010 -> 200 | GET /api/v1/user/plan/fetch -> 200 | GET /api/v1/x/gift/config -> 200 | GET /api/v1/user/notice/fetch -> 200 | GET /api/v1/user/order/fetch -> 200 | GET /api/v1/x/gift/config -> 200 | POST /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/user/plan/fetch -> 200
+  screen: 给对方的话（可不填） / 0/40 / 支付方式 / 支 / 支付宝 / 微 / 微信支付 / ₮ / USDT (TRC20) / 按实时汇率换算，TRC20（波场 Tron） / 会跳转到支付宝完成付款。付完回到这里，礼品卡会自动出现。 / 购买礼品卡
+PASS [320_font2] card page shows the code
+shot gift_r12_320_font2__card
+shot gift_r12_320_font2__my_cards
+shot gift_r12_320_font2__redeem
+PASS [landscape] store: gift tiers reachable
+shot gift_r12_landscape__store
+shot gift_r12_landscape__buy
+PASS [landscape] buy page: 「立即支付」 reachable
+PASS [landscape] card page shows the code
+shot gift_r12_landscape__card
+shot gift_r12_landscape__my_cards
+shot gift_r12_landscape__redeem
+PASS [font13_dark] store: gift tiers reachable
+shot gift_r12_font13_dark__store
+shot gift_r12_font13_dark__buy
+PASS [font13_dark] buy page: 「立即支付」 reachable
+PASS [font13_dark] card page shows the code
+shot gift_r12_font13_dark__card
+shot gift_r12_font13_dark__my_cards
+shot gift_r12_font13_dark__redeem
+
+## r12 long list
+PASS 60 cards: newest card first
+shot gift_r12_60cards_top
+PASS 60 cards: scrolling down loads all 3 pages by itself (no 「加载更多」 tap)
+PASS 60 cards: no 「加载更多」 left at the end
+shot gift_r12_60cards_end
+PASS 60 cards: refresh keeps the loaded pages (no jump back to the first 20)
+PASS 60 cards: failed refresh keeps the list (toast only)
+
+## r12 scenarios
+PASS reply lost: panel credited the card
+PASS reply lost: app reports 「已到账」, not an error
+PASS reply lost: credited exactly once
+PASS reply lost: order no longer pending
+PASS reply lost: shop knows it was redeemed by the buyer (Xboard masked email + user lookup)
+PASS account switched: A's card is not redeemed into B
+PASS account switched: B's start does not touch A's pending card
+PASS back to A: pending card topped up once
+PASS back to A: no second top-up, B untouched
+PASS paid in background: card page opens after coming back
+PASS paid in background + 9 resumes: topped up exactly once
+PASS repeated resume: no crash, status checks not multiplied (2 requests)
+shot gift_r12_sc_01_bg_paid
+PASS clock 1 h off: gift order still created (recalibrated, one order)
+PASS clock 1 h off: offset corrected
+PASS Worker 502: no raw HTML shown to the user
+shot gift_r12_sc_02_worker_502
+PASS Worker back: card page opens by itself
+PASS reply lost on create: page still offers 「立即支付」
+PASS reply lost on create + tap again: exactly one order
+FAIL cancel: no widget with text "取消订单"
+FAIL confirm cancel: no widget with text "确定"
+FAIL shop off while paying: pay page stays
+  last requests: GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200 | GET /api/v1/x/gift/order -> 200
+  screen: 应付 / ¥50.00 / 50 元卡 · 到账 ¥50.00 余额 / 3 / 提交订单 / 选择支付 / 等待到账 / 订单号 / GC20270101004835882574 / 用途 / 给自己充值 / 付款后自动充到当前账号：demo@example.com / 送给别人 / 付款后得到一个兑换码，可以复制或分享给朋友
+PASS shop off while paying: the paid order still gets its card
+PASS expired session: logged out, nothing redeemed blindly
+PASS after logging in again: pending card topped up once
+PASS after logging in again: pending cleared
+PASS expired session + pending card: no crash
+PASS money(666) exact
+PASS money(1) exact
+PASS money(123456) exact
+PASS money(1999) exact
+PASS panel amounts with float noise round to the nearest cent
 ```
 
 ## qa-giftshop
@@ -362,6 +566,11 @@ PASS gift order: note trimmed to 40
 PASS same tier+balance reuses template
 PASS my cards: gift redeemed by other (masked)
 PASS my cards: other user sees none
+PASS r12: self-redeemed without hint -> used_self via user_id lookup
+PASS r12: one admin user lookup
+PASS r12: result cached, no second lookup
+PASS r12: other redeemer still masked + not self
+PASS r12: unexpected error -> JSON 503
 PASS usdt: BEpusdt pay url, pid 1000
 PASS usdt: GET notify (no sign_type) -> issued
 PASS notify: wrong amount -> review, no code, TG alert
@@ -400,7 +609,7 @@ PASS selling off -> new orders refused
 PASS selling off -> my cards still listed
 PASS root -> 404
 
-85 passed, 0 failed
+90 passed, 0 failed
 ```
 ## 端到端冒烟（tools/mock_xboard/gift_smoke.py：Mock 面板 + Mock 易支付 / BEpusdt + 真实 Worker）
 ```
@@ -779,4 +988,13 @@ PASS connection: 暂不连接 -> nothing started
 PASS connection: system prompt pending -> 正在连接…
 PASS connection: VPN denied -> hint + back to 未连接 (no endless spinner)
 shot sc_vpn_denied
+## scenarios: round 12
+PASS r12: A on the pay page
+PASS r12: logout mid-payment closes the pay page, login page shown
+PASS r12: resume while logged out: no account requests, no errors (0)
+PASS r12: B is not asked about A's unpaid order
+PASS r12: B's pay page is B's own order
+PASS r12: A's unpaid order untouched, B has its own
+PASS r12: 20 quick resumes -> 0 refreshes, no errors
+PASS r12: phone clock 1 day off: still logged in, no errors
 ```
