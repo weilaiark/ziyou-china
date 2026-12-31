@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
+import 'dart:ui' show FramePhase;
 
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
