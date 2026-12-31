@@ -211,8 +211,10 @@ if [ -f "$work/app-x64.apk" ]; then
       adb shell am force-stop "$pkg"
       sleep 4
       adb logcat -c
-      adb logcat -v time flutter:V AndroidRuntime:E '*:S' > "$work/cold-$i.txt" 2>&1 &
+      adb logcat -v epoch flutter:V ActivityManager:I ActivityTaskManager:I AndroidRuntime:E '*:S' > "$work/cold-$i.txt" 2>&1 &
       lp=$!
+      sleep 1
+      t_launch="$(adb shell date +%s%3N | tr -d '\r')"
       adb shell am start -W -n "$act" > "$work/cold-start-$i.txt" 2>&1
       for _ in $(seq 1 60); do
         grep -q "XB_READY" "$work/cold-$i.txt" && break
@@ -221,9 +223,17 @@ if [ -f "$work/app-x64.apk" ]; then
       sleep 2
       kill "$lp" 2> /dev/null
       total="$(grep -m 1 TotalTime "$work/cold-start-$i.txt" | tr -dc '0-9')"
-      ff="$(grep -m 1 -o 'XB_FIRST_FRAME.*' "$work/cold-$i.txt" | tr -d '\r')"
-      ready="$(grep -m 1 -o 'XB_READY.*' "$work/cold-$i.txt" | tr -d '\r')"
-      echo "run=$i total=$total first=[$ff] ready=[$ready]" >> "$work/cold.txt"
+      # ms from the process start (ActivityManager "Start proc" line, else
+      # the launch command) to the app's markers, on the device clock.
+      start_s="$(grep -m 1 "Start proc.*$pkg" "$work/cold-$i.txt" | awk '{print $1}')"
+      ff_ms="$(grep -m 1 -o 'XB_FIRST_FRAME.*@[0-9]*' "$work/cold-$i.txt" | sed 's/.*@//')"
+      rd_ms="$(grep -m 1 -o 'XB_READY home.*@[0-9]*' "$work/cold-$i.txt" | sed 's/.*@//')"
+      base="$(awk -v s="$start_s" -v l="$t_launch" 'BEGIN { if (s != "") printf "%d", s * 1000; else if (l ~ /^[0-9]+$/) print l }')"
+      first=-1
+      ready=-1
+      [ -n "$base" ] && [ -n "$ff_ms" ] && first=$((ff_ms - base))
+      [ -n "$base" ] && [ -n "$rd_ms" ] && ready=$((rd_ms - base))
+      echo "run=$i total=$total first_ms=$first home_ready_ms=$ready from=$([ -n "$start_s" ] && echo proc-start || echo launch)" >> "$work/cold.txt"
     done
     sleep 3
     adb shell dumpsys meminfo "$pkg" > "$work/meminfo-app.txt" 2>&1

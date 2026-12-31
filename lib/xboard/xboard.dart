@@ -265,10 +265,35 @@ class _ShellState extends State<_Shell> {
   int index = 0;
   final session = XboardSession.instance;
 
+  // Same widget instances on every shell rebuild (tab switch, session
+  // change): Flutter then skips rebuilding the tabs that didn't change.
+  late final Widget _home = HomeTab(goStore: () => _go(_storeIndex));
+
+  /// Tabs built so far. The first frame after login builds only the visible
+  /// tab; the others follow one per frame right after it (same state and
+  /// data loading as before, without one long frame building all four).
+  final Set<int> _built = {};
+
   @override
   void initState() {
     super.initState();
     session.addListener(_rebuild);
+    _built.add(index);
+    _buildNextTab();
+  }
+
+  void _buildNextTab() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final count = session.advancedMode ? 5 : 4;
+      for (var i = 0; i < count; i++) {
+        if (_built.add(i)) {
+          setState(() {});
+          _buildNextTab();
+          return;
+        }
+      }
+    });
   }
 
   @override
@@ -284,14 +309,17 @@ class _ShellState extends State<_Shell> {
   void _go(int i) {
     if (i == index) return;
     xbHaptic();
-    setState(() => index = i);
+    setState(() {
+      index = i;
+      _built.add(i);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final x = context.xb;
     final pages = <Widget>[
-      HomeTab(goStore: () => _go(_storeIndex)),
+      _home,
       const StoreTab(),
       const DiscoverTab(),
       const MeTab(),
@@ -310,7 +338,12 @@ class _ShellState extends State<_Shell> {
       index: index,
       children: [
         for (var i = 0; i < pages.length; i++)
-          _TabFade(active: i == index, child: pages[i]),
+          _TabFade(
+            active: i == index,
+            child: _built.contains(i) || i == index
+                ? pages[i]
+                : const SizedBox.shrink(),
+          ),
       ],
     );
     final width = MediaQuery.sizeOf(context).width;
@@ -459,10 +492,19 @@ class _TabFadeState extends State<_TabFade>
     super.dispose();
   }
 
+  late final Animation<double> _opacity = CurvedAnimation(
+    parent: _c,
+    curve: XbMotion.curve,
+  );
+
   @override
   Widget build(BuildContext context) => FadeTransition(
-    opacity: CurvedAnimation(parent: _c, curve: XbMotion.curve),
-    // Inactive tabs keep their state but don't tick animations.
-    child: TickerMode(enabled: widget.active, child: widget.child),
+    opacity: _opacity,
+    // Inactive tabs keep their state but don't tick animations. The
+    // boundary keeps a tab's repaints (lists, timers) apart from the
+    // navigation bar and the other tabs.
+    child: RepaintBoundary(
+      child: TickerMode(enabled: widget.active, child: widget.child),
+    ),
   );
 }

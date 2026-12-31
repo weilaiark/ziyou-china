@@ -368,7 +368,14 @@ void main() {
     });
 
     await scenario('notice_dialog', () async {
-      final banner = find.textContaining('春节活动');
+      final home = find.byWidgetPredicate(
+        (w) => w is ScrollView && w.scrollDirection == Axis.vertical,
+      );
+      if (has(home)) {
+        await t.fling(home.first, const Offset(0, 900), 4000);
+        await wait(900);
+      }
+      final banner = _byTypeName('_Banner');
       if (!has(banner)) throw StateError('no notice banner');
       await tapF(banner);
       await wait(900);

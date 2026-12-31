@@ -27,6 +27,8 @@ class PerfMarks {
     }
   }
 
+  static int _now() => DateTime.now().millisecondsSinceEpoch;
+
   static void _log(String line) {
     // ignore: avoid_print
     print(line);
@@ -38,11 +40,11 @@ class PerfMarks {
     _firstFrame = true;
     final binding = WidgetsBinding.instance;
     if (binding.firstFrameRasterized) {
-      _log('XB_FIRST_FRAME already ${processAgeMs()}');
+      _log('XB_FIRST_FRAME already ${processAgeMs()} @${_now()}');
       return;
     }
     binding.waitUntilFirstFrameRasterized.then(
-      (_) => _log('XB_FIRST_FRAME ${processAgeMs()}'),
+      (_) => _log('XB_FIRST_FRAME ${processAgeMs()} @${_now()}'),
     );
   }
 
@@ -50,7 +52,7 @@ class PerfMarks {
   static void ready(String what) {
     if (!kProfileMode || !_done.add(what)) return;
     WidgetsBinding.instance.addPostFrameCallback(
-      (_) => _log('XB_READY $what ${processAgeMs()}'),
+      (_) => _log('XB_READY $what ${processAgeMs()} @${_now()}'),
     );
   }
 }

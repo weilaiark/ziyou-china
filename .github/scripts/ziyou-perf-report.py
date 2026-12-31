@@ -74,25 +74,27 @@ cold = read("cold.txt").strip()
 if cold:
     totals, firsts, readies = [], [], []
     for ln in cold.splitlines():
+        if ln.startswith("run=1 "):
+            continue  # first launch after install: not a normal cold start
         m = re.search(r"total=(\d+)", ln)
         if m:
             totals.append(int(m.group(1)))
-        m = re.search(r"XB_FIRST_FRAME (?:already )?(\d+)", ln)
+        m = re.search(r"first_ms=(\d+)", ln)
         if m:
             firsts.append(int(m.group(1)))
-        m = re.search(r"XB_READY (\w+) (\d+)", ln)
+        m = re.search(r"home_ready_ms=(\d+)", ln)
         if m:
-            readies.append((m.group(1), int(m.group(2))))
+            readies.append(("home", int(m.group(1))))
     add("")
     add("cold start, real app (profile x86_64), login saved; run 1 = first launch after install")
     add("")
     add("```")
     add(cold)
-    if len(totals) > 1:
-        add("median of runs 2+: am start TotalTime %d ms" % statistics.median(totals[1:]))
-    if len(firsts) > 1:
-        add("median first Flutter frame (since process start) %d ms" % statistics.median(firsts[1:]))
-    ready = [v for k, v in readies[1:] if k == "home"]
+    if totals:
+        add("median of runs 2+: am start TotalTime %d ms" % statistics.median(totals))
+    if firsts:
+        add("median first Flutter frame (since process start) %d ms" % statistics.median(firsts))
+    ready = [v for k, v in readies if k == "home"]
     if ready:
         add("median home ready (since process start) %d ms" % statistics.median(ready))
     add("```")

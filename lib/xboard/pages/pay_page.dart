@@ -196,6 +196,9 @@ class _PayPageState extends State<PayPage> with WidgetsBindingObserver {
   bool checking = false;
   Timer? _poll;
   Timer? _tick;
+  // Countdown second: only the countdown card listens, so the QR code and
+  // the rest of the page are not rebuilt every second.
+  final _second = ValueNotifier<int>(0);
   DateTime? _pollUntil;
   final _qrKey = GlobalKey();
 
@@ -217,6 +220,7 @@ class _PayPageState extends State<PayPage> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _poll?.cancel();
     _tick?.cancel();
+    _second.dispose();
     unawaited(ScreenGuard.apply());
     super.dispose();
   }
@@ -327,7 +331,7 @@ class _PayPageState extends State<PayPage> with WidgetsBindingObserver {
       unawaited(_check(silent: true));
     });
     _tick = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted) setState(() {});
+      if (mounted) _second.value++;
       if (_left == Duration.zero) _tick?.cancel();
     });
   }
@@ -443,8 +447,6 @@ class _PayPageState extends State<PayPage> with WidgetsBindingObserver {
     final x = context.xb;
     final o = order;
     final windowSecs = BrandConfig.payPollingWindow.inSeconds;
-    final leftText =
-        '${_left.inMinutes.toString().padLeft(2, '0')}:${(_left.inSeconds % 60).toString().padLeft(2, '0')}';
     return Scaffold(
       appBar: AppBar(title: Text(tr('支付订单'))),
       body: error != null
@@ -620,57 +622,65 @@ class _PayPageState extends State<PayPage> with WidgetsBindingObserver {
                   ],
                   const SizedBox(height: 20),
                   if (waiting) ...[
-                    XbCard(
-                      padding: const EdgeInsets.all(14),
-                      child: Row(
-                        children: [
-                          XbRing(
-                            progress: windowSecs == 0
-                                ? 0
-                                : _left.inSeconds / windowSecs,
-                            size: 54,
-                            stroke: 5,
-                            child: _left > Duration.zero
-                                ? Text(
-                                    leftText,
-                                    style: XbText.number(context, size: 11),
-                                  )
-                                : Icon(
-                                    Icons.schedule,
-                                    size: 20,
-                                    color: x.textMuted,
-                                  ),
-                          ),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                    ValueListenableBuilder<int>(
+                      valueListenable: _second,
+                      builder: (context, _, _) {
+                        final left = _left;
+                        final leftText =
+                            '${left.inMinutes.toString().padLeft(2, '0')}:${(left.inSeconds % 60).toString().padLeft(2, '0')}';
+                        return XbCard(
+                            padding: const EdgeInsets.all(14),
+                            child: Row(
                               children: [
-                                Text(
-                                  _left > Duration.zero
-                                      ? tr('等待支付结果… {0}:{1}', [
-                                          _left.inMinutes.toString().padLeft(
-                                            2,
-                                            '0',
-                                          ),
-                                          (_left.inSeconds % 60)
-                                              .toString()
-                                              .padLeft(2, '0'),
-                                        ])
-                                      : tr('已停止自动查询'),
-                                  style: XbText.body(context)
-                                      .copyWith(fontWeight: FontWeight.w600),
+                                XbRing(
+                                  progress: windowSecs == 0
+                                      ? 0
+                                      : left.inSeconds / windowSecs,
+                                  size: 54,
+                                  stroke: 5,
+                                  child: left > Duration.zero
+                                      ? Text(
+                                          leftText,
+                                          style: XbText.number(context, size: 11),
+                                        )
+                                      : Icon(
+                                          Icons.schedule,
+                                          size: 20,
+                                          color: x.textMuted,
+                                        ),
                                 ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  tr('付完款回到这里会自动开通；没反应就点「我已支付」'),
-                                  style: XbText.caption(context),
+                                const SizedBox(width: 14),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        left > Duration.zero
+                                            ? tr('等待支付结果… {0}:{1}', [
+                                                left.inMinutes.toString().padLeft(
+                                                  2,
+                                                  '0',
+                                                ),
+                                                (left.inSeconds % 60)
+                                                    .toString()
+                                                    .padLeft(2, '0'),
+                                              ])
+                                            : tr('已停止自动查询'),
+                                        style: XbText.body(context)
+                                            .copyWith(fontWeight: FontWeight.w600),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        tr('付完款回到这里会自动开通；没反应就点「我已支付」'),
+                                        style: XbText.caption(context),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),
-                          ),
-                        ],
-                      ),
+                          );
+                      },
                     ),
                     const SizedBox(height: 14),
                     FilledButton(

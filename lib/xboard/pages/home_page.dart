@@ -236,7 +236,8 @@ class _HomeTabState extends ConsumerState<HomeTab> {
           style: XbText.caption(context),
         ),
         const SizedBox(height: XbSpace.lg),
-        _LiveStats(running: running),
+        // Ticks once a second: repaint only the stats card.
+        RepaintBoundary(child: _LiveStats(running: running)),
       ],
     );
 
@@ -507,7 +508,10 @@ class _ConnectButtonState extends State<_ConnectButton>
         child: AnimatedScale(
           scale: _pressed ? 0.94 : 1,
           duration: XbMotion.fast,
-          child: SizedBox(
+          // The ripple / glow repaints every frame while connected: keep it
+          // from repainting the rest of the home page.
+          child: RepaintBoundary(
+            child: SizedBox(
             width: _size,
             height: _size,
             child: AnimatedBuilder(
@@ -600,6 +604,7 @@ class _ConnectButtonState extends State<_ConnectButton>
                 );
               },
             ),
+          ),
           ),
         ),
       ),
