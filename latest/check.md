@@ -1,8 +1,8 @@
 # check: success
 
-- commit: 11f708f8ba3ef1cd198212dfe20356f4458c0281
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52906884141 (attempt 1)
-- time: 2026-12-31T05:22:22Z
+- commit: 150b6557f9def327869fa87471e6f965a30b99e6
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52913299412 (attempt 1)
+- time: 2026-12-31T06:15:32Z
 
 ## steps
 ```
@@ -30,7 +30,7 @@ tests: success
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-97 issues found. (ran in 53.7s)
+97 issues found. (ran in 51.6s)
 ```
 
 ## core (exit 0, 60 lines)
@@ -87,7 +87,7 @@ Try `flutter pub outdated` for more information.
 [QA] node sheet open (110 nodes): node rows built=13 rebuilds=753
 [QA] pay page, 3 countdown seconds: rebuilds=75 (25.0/s) paints=186 QR rebuilt: false PayPage rebuilt: false  top: Text×9, ValueListenableBuilder<int>×3, XbCard×3, Container×3, Material×3, _ShapeBorderPaint×3
 01:16 +7: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/perf_counts_test.dart: (tearDownAll)
-01:17 +7: All tests passed!
+01:16 +7: All tests passed!
 ```
 
 ## tests (exit 0, 330 lines)
@@ -117,15 +117,15 @@ core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.1
 
 | protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
 |---|---|---|---|---|---|---|---|
-| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 925.1 | PASS | **PASS** |
-| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 925.5 | PASS | **PASS** |
-| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 892.0 | PASS | **PASS** |
-| VLESS + REALITY + Vision | PASS | 2 | PASS | PASS | 808.4 | PASS | **PASS** |
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 917.6 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 997.7 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 759.9 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 853.6 | PASS | **PASS** |
 | VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
-| Trojan (TLS) | PASS | 1 | PASS | PASS | 869.3 | PASS | **PASS** |
-| Hysteria2 | PASS | 1 | PASS | PASS | 430.1 | PASS | **PASS** |
-| TUIC v5 | PASS | 1 | PASS | PASS | 448.8 | PASS | **PASS** |
-| AnyTLS | PASS | 1 | PASS | PASS | 756.3 | PASS | **PASS** |
+| Trojan (TLS) | PASS | 1 | PASS | PASS | 868.5 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 443.5 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 420.3 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 821.5 | PASS | **PASS** |
 
 - KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
 - VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
@@ -153,7 +153,7 @@ PASS first launch shows onboarding
 shot flow_01_onboarding
 PASS auth page after onboarding
 shot flow_02_register_filled
-PASS registered and logged in (flow50529@example.com)
+PASS registered and logged in (flow27655@example.com)
 shot flow_03_home_no_plan
 PASS no plan: connect opens the store
 PASS store shows the order button
