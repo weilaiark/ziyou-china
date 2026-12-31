@@ -104,8 +104,30 @@ for d in concord android/core/jni; do
   [ -d "$d" ] && (cd "$d" && rustup target add x86_64-linux-android > /dev/null 2>&1)
 done
 
-build_apk perf-test android-x64 -t integration_test/xboard_perf_test.dart || exit 0
-build_apk app-x64 android-x64 || note "cold start skipped (no app build)"
+# B = this commit, A = before the smoothness work (tools/perf_baseline).
+build_apk perf-test-B android-x64 -t integration_test/xboard_perf_test.dart || exit 0
+cp "$work/perf-test-B.apk" "$work/perf-test.apk"
+build_apk app-B android-x64 || note "cold start (after) skipped"
+swap_baseline() { # in | out
+  local f
+  for f in pages/home_page pages/pay_page xboard; do
+    local base="tools/perf_baseline/$(basename "$f").dart.txt" dst="lib/xboard/$f.dart"
+    [ -f "$base" ] || continue
+    if [ "$1" = in ]; then
+      cp "$dst" "$work/keep-$(basename "$f").dart"
+      cp "$base" "$dst"
+    else
+      cp "$work/keep-$(basename "$f").dart" "$dst"
+    fi
+  done
+}
+if [ -d tools/perf_baseline ]; then
+  swap_baseline in
+  build_apk perf-test-A android-x64 -t integration_test/xboard_perf_test.dart || note "before build failed"
+  build_apk app-A android-x64 || note "cold start (before) skipped"
+  swap_baseline out
+  git diff --stat -- lib/xboard | tail -n 1
+fi
 
 wait "$sdk_pid"
 cmdline="$(newest_cmdline)"
@@ -174,74 +196,92 @@ adb reverse tcp:$port tcp:$port
 aapt="$(ls -d "$sdk"/build-tools/* | sort -V | tail -n 1)/aapt2"
 pkg="$("$aapt" dump packagename "$work/perf-test.apk" 2> /dev/null | tr -d '\r')"
 echo "$pkg" > "$work/package.txt"
-adb install -r -g "$work/perf-test.apk" > "$work/install.log" 2>&1 || { note "install failed"; cat "$work/install.log"; exit 0; }
-act="$(adb shell cmd package resolve-activity --brief "$pkg" | tail -n 1 | tr -d '\r')"
-note "package $pkg activity $act"
 
-adb logcat -c
-adb logcat -v time flutter:V AndroidRuntime:E DEBUG:V '*:S' > "$work/perf-logcat.txt" 2>&1 &
-lc_pid=$!
-adb shell am start -W -n "$act" > "$work/perf-start.txt" 2>&1
-s=$SECONDS
-dead=0
-while [ $((SECONDS - s)) -lt 1500 ]; do
-  grep -q XBPERF_DONE "$work/perf-logcat.txt" && break
-  if [ -z "$(adb shell pidof "$pkg" | tr -d '\r')" ]; then
-    dead=$((dead + 1))
-    [ "$dead" -ge 3 ] && break
-  else
-    dead=0
-  fi
-  sleep 5
-done
-sleep 3
-if grep -q XBPERF_DONE "$work/perf-logcat.txt"; then
-  note "perf test done in $((SECONDS - s))s"
-else
-  note "perf test did NOT finish (dead=$dead, $((SECONDS - s))s)"
-fi
-adb shell dumpsys meminfo "$pkg" > "$work/meminfo-perf.txt" 2>&1
-kill "$lc_pid" 2> /dev/null
+install_apk() { # <apk>
+  adb install -r -g "$1" > "$work/install.log" 2>&1 || {
+    note "install $(basename "$1") failed: $(tail -n 2 "$work/install.log" | tr '\n' ' ')"
+    return 1
+  }
+}
 
-# Cold start of the real app with the login the perf test saved.
-if [ -f "$work/app-x64.apk" ]; then
-  if adb install -r -g "$work/app-x64.apk" > "$work/install-app.log" 2>&1; then
-    : > "$work/cold.txt"
-    for i in 1 2 3 4 5 6; do
-      adb shell am force-stop "$pkg"
-      sleep 4
-      adb logcat -c
-      adb logcat -v epoch flutter:V ActivityManager:I ActivityTaskManager:I AndroidRuntime:E '*:S' > "$work/cold-$i.txt" 2>&1 &
-      lp=$!
+# One pass of the smoothness test: fresh app data (so login is measured),
+# log to perf-logcat-<variant><pass>.txt.
+run_perf() { # <variant A|B> <pass>
+  local v="$1" n="$2" log="$work/perf-logcat-$1$2.txt" s dead=0
+  install_apk "$work/perf-test-$v.apk" || return 1
+  adb shell pm clear "$pkg" > /dev/null 2>&1
+  adb shell pm grant "$pkg" android.permission.POST_NOTIFICATIONS > /dev/null 2>&1
+  [ -z "${act:-}" ] && act="$(adb shell cmd package resolve-activity --brief "$pkg" | tail -n 1 | tr -d '\r')"
+  adb logcat -c
+  adb logcat -v time flutter:V AndroidRuntime:E ActivityTaskManager:I '*:S' > "$log" 2>&1 &
+  local lc=$!
+  adb shell am start -W -n "$act" > /dev/null 2>&1
+  s=$SECONDS
+  while [ $((SECONDS - s)) -lt 900 ]; do
+    grep -q XBPERF_DONE "$log" && break
+    if [ -z "$(adb shell pidof "$pkg" | tr -d '\r')" ]; then
+      dead=$((dead + 1))
+      [ "$dead" -ge 3 ] && break
+    else
+      dead=0
+    fi
+    sleep 5
+  done
+  sleep 3
+  adb shell dumpsys meminfo "$pkg" > "$work/meminfo-perf-$v$n.txt" 2>&1
+  kill "$lc" 2> /dev/null
+  adb shell am force-stop "$pkg"
+  note "perf $v$n: $(grep -q XBPERF_DONE "$log" && echo done || echo NOT-finished) in $((SECONDS - s))s, starts=$(grep -c XBPERF_START "$log")"
+}
+
+# Cold starts of the real app with the saved login (data kept by install -r).
+cold_runs() { # <variant>
+  local v="$1" i
+  install_apk "$work/app-$v.apk" || return 1
+  for i in 1 2 3 4 5 6; do
+    adb shell am force-stop "$pkg"
+    sleep 4
+    adb logcat -c
+    adb logcat -v epoch flutter:V ActivityManager:I ActivityTaskManager:I AndroidRuntime:E '*:S' > "$work/cold-$v$i.txt" 2>&1 &
+    local lp=$!
+    sleep 1
+    local t_launch
+    t_launch="$(adb shell date +%s%3N | tr -d '\r')"
+    adb shell am start -W -n "$act" > "$work/cold-start-$v$i.txt" 2>&1
+    for _ in $(seq 1 60); do
+      grep -q "XB_READY" "$work/cold-$v$i.txt" && break
       sleep 1
-      t_launch="$(adb shell date +%s%3N | tr -d '\r')"
-      adb shell am start -W -n "$act" > "$work/cold-start-$i.txt" 2>&1
-      for _ in $(seq 1 60); do
-        grep -q "XB_READY" "$work/cold-$i.txt" && break
-        sleep 1
-      done
-      sleep 2
-      kill "$lp" 2> /dev/null
-      total="$(grep -m 1 TotalTime "$work/cold-start-$i.txt" | tr -dc '0-9')"
-      # ms from the process start (ActivityManager "Start proc" line, else
-      # the launch command) to the app's markers, on the device clock.
-      start_s="$(grep -m 1 "Start proc.*$pkg" "$work/cold-$i.txt" | awk '{print $1}')"
-      ff_ms="$(grep -m 1 -o 'XB_FIRST_FRAME.*@[0-9]*' "$work/cold-$i.txt" | sed 's/.*@//')"
-      rd_ms="$(grep -m 1 -o 'XB_READY home.*@[0-9]*' "$work/cold-$i.txt" | sed 's/.*@//')"
-      base="$(awk -v s="$start_s" -v l="$t_launch" 'BEGIN { if (s != "") printf "%d", s * 1000; else if (l ~ /^[0-9]+$/) print l }')"
-      first=-1
-      ready=-1
-      [ -n "$base" ] && [ -n "$ff_ms" ] && first=$((ff_ms - base))
-      [ -n "$base" ] && [ -n "$rd_ms" ] && ready=$((rd_ms - base))
-      echo "run=$i total=$total first_ms=$first home_ready_ms=$ready from=$([ -n "$start_s" ] && echo proc-start || echo launch)" >> "$work/cold.txt"
     done
-    sleep 3
-    adb shell dumpsys meminfo "$pkg" > "$work/meminfo-app.txt" 2>&1
-    note "cold start runs done"
-  else
-    note "app install failed: $(tail -n 2 "$work/install-app.log" | tr '\n' ' ')"
-  fi
-fi
+    sleep 2
+    kill "$lp" 2> /dev/null
+    local total start_s base steps="" name ms
+    total="$(grep -m 1 TotalTime "$work/cold-start-$v$i.txt" | tr -dc '0-9')"
+    # ms from the process start (ActivityManager "Start proc" line, else the
+    # launch command) to the app's markers, on the device clock.
+    start_s="$(grep -m 1 "Start proc.*$pkg" "$work/cold-$v$i.txt" | awk '{print $1}')"
+    base="$(awk -v s="$start_s" -v l="$t_launch" 'BEGIN { if (s != "") printf "%.0f", s * 1000; else if (l ~ /^[0-9]+$/) print l }')"
+    while read -r name ms; do
+      [ -n "$base" ] && [ -n "$ms" ] && steps="$steps $name=$((ms - base))"
+    done < <(grep -o -E 'XB_(STEP [a-z_]+|FIRST_FRAME|READY home)[^@]*@[0-9]+' "$work/cold-$v$i.txt" |
+      sed -E 's/XB_STEP ([a-z_]+).*@/\1 /; s/XB_FIRST_FRAME.*@/first_frame /; s/XB_READY home.*@/home_ready /')
+    echo "variant=$v run=$i total=$total$steps" >> "$work/cold.txt"
+  done
+  sleep 3
+  adb shell dumpsys meminfo "$pkg" > "$work/meminfo-app-$v.txt" 2>&1
+}
+
+act=""
+: > "$work/cold.txt"
+# Before (A) / after (B) interleaved on the same emulator.
+for n in 1 2 3; do
+  for v in A B; do
+    [ -f "$work/perf-test-$v.apk" ] && run_perf "$v" "$n"
+  done
+done
+for v in A B; do
+  [ -f "$work/app-$v.apk" ] && cold_runs "$v"
+done
+note "cold start runs done"
 
 adb emu kill > /dev/null 2>&1
 note "emulator part done at +$((SECONDS - t0))s"

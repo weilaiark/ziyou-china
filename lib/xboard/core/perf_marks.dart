@@ -48,6 +48,12 @@ class PerfMarks {
     );
   }
 
+  /// Logs a startup step with the wall clock (profile builds only).
+  static void step(String name) {
+    if (!kProfileMode) return;
+    _log('XB_STEP $name @${_now()}');
+  }
+
   /// Logs once per [what] after the frame that shows it.
   static void ready(String what) {
     if (!kProfileMode || !_done.add(what)) return;

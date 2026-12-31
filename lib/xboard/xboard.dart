@@ -56,6 +56,7 @@ class _XboardGateState extends ConsumerState<XboardGate>
   void initState() {
     super.initState();
     CrashReporter.install(); // crashReports=false 时什么都不做
+    PerfMarks.step('gate');
     PerfMarks.watchFirstFrame();
     session.onSubscribeChanged = (sub) =>
         FlClashBridge.syncSubscription(ref, sub);

@@ -162,6 +162,7 @@ void main() {
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
 
   testWidgets('xboard smoothness', (t) async {
+    _out('XBPERF_START');
     final timings = <FrameTiming>[];
     SchedulerBinding.instance.addTimingsCallback(timings.addAll);
     final windows = <_Window>[];

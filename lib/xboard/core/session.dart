@@ -12,6 +12,7 @@ import 'boot_loader.dart';
 import 'keep_alive.dart' show XboardNotifyPlatform;
 import 'secure_store.dart';
 import '../l10n/strings.dart';
+import 'perf_marks.dart';
 
 /// Login state + cached account data. One instance for the whole app.
 class XboardSession extends ChangeNotifier {
@@ -73,11 +74,14 @@ class XboardSession extends ChangeNotifier {
   bool get loggedIn => api.authData != null && api.authData!.isNotEmpty;
 
   Future<void> init() async {
+    PerfMarks.step('session_init');
     final prefs = await SharedPreferences.getInstance();
+    PerfMarks.step('prefs');
     // Login token lives in the system keychain / Keystore, not in plain prefs.
     api.authData =
         await SecureStore.read(_kAuth) ??
         await SecureStore.migrateFromPrefs(_kAuth);
+    PerfMarks.step('secure_read');
     email = prefs.getString(_kEmail);
     advancedMode =
         BrandConfig.allowAdvancedMode && (prefs.getBool(_kAdvanced) ?? false);
@@ -92,6 +96,7 @@ class XboardSession extends ChangeNotifier {
     await BootLoader.init();
     BootLoader.changes.addListener(notifyListeners);
     await PanelDomains.init();
+    PerfMarks.step('session_ready');
     ready = true;
     notifyListeners();
     if (loggedIn) {
