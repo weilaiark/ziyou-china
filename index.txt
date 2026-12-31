@@ -92,3 +92,4 @@
 2026-12-31T17:29:49Z f89a482 macos-amd64 cancelled run=53005800871
 2026-12-31T17:41:49Z 88db20e check success run=53008619713
 2026-12-31T18:02:07Z 88db20e windows-amd64 cancelled run=53008619713
+2026-12-31T18:02:27Z 88db20e android-arm64 cancelled run=53008619713
