@@ -1,8 +1,8 @@
-# check: failure
+# check: success
 
-- commit: 8e4abc3bb5d077a91aa574ba57711d634e8a2042
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52893615598 (attempt 1)
-- time: 2026-12-31T03:26:58Z
+- commit: b7bf0e8e48053f8a167117953058bc6297a45e1e
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52894717715 (attempt 1)
+- time: 2026-12-31T03:43:57Z
 
 ## steps
 ```
@@ -10,175 +10,13 @@ checkout: success
 flutter: success
 apt: success
 deps: success
-analyze: failure
-tests: skipped
+analyze: success
+tests: success
 ```
 
-## analyze (exit 1, 168 lines)
-
-### error lines
+## analyze (exit 0, 166 lines)
 ```
-69:  error • Undefined name 'FramePhase'. Try correcting the name to one that is defined, or defining the name • integration_test/xboard_perf_test.dart:105:37 • undefined_identifier
-70:  error • Undefined name 'FramePhase'. Try correcting the name to one that is defined, or defining the name • integration_test/xboard_perf_test.dart:106:37 • undefined_identifier
-71:  error • Undefined name 'FramePhase'. Try correcting the name to one that is defined, or defining the name • integration_test/xboard_perf_test.dart:485:49 • undefined_identifier
-```
-
-### last 250 lines
-```
-Resolving dependencies...
-Downloading packages...
-  _fe_analyzer_shared 103.0.0 (112.0.0 available)
-  analyzer 13.3.0 (14.8.0 available)
-  android_file_picker 2.3.0 (2.4.1 available)
-  archive 4.7.1 (4.8.3 available)
-  build 4.0.11 (5.0.0 available)
-  build_config 1.3.3 (1.4.0 available)
-  build_runner 2.16.1 (2.17.2 available)
-  built_collection 5.1.2 (6.0.0 available)
-  code_assets 1.2.1 (2.2.0 available)
-  cross_file 0.3.5+5 (0.4.1 available)
-  cupertino_ui 1.1.7 (1.1.8 available)
-  dio 5.11.1 (5.12.0 available)
-  dio_web_adapter 2.2.2 (2.2.3 available)
-  drift 2.35.4 (2.36.0 available)
-  drift_dev 2.35.3 (2.36.0 available)
-  file_picker 13.5.0 (13.6.3 available)
-  file_picker_darwin 2.6.0 (2.7.1 available)
-  file_picker_linux 2.0.6 (2.1.0 available)
-  file_picker_platform_interface 4.4.0 (4.5.0 available)
-  file_picker_web 4.2.3 (4.4.0 available)
-  flutter_cache_manager 3.5.0 (3.6.0 available)
-  flutter_svg 2.5.1 (2.6.0 available)
-  freezed 4.0.1 (4.0.3 available)
-  http 1.6.0 (1.7.0 available)
-  http_parser 4.1.2 (4.1.3 available)
-  image_picker_android 0.8.13+25 (0.8.13+26 available)
-  jni 1.2.1 (1.3.0 available)
-  jni_flutter 1.1.0 (1.1.1 available)
-  jni_util 1.0.0 (1.0.1 available)
-  material_color_utilities 0.13.0 (0.13.1 available)
-  material_ui 1.12.0 (1.14.0 available)
-  mobile_scanner 7.5.0 (7.5.1 available)
-  native_toolchain_c 0.19.3 (0.19.7 available)
-  native_toolchain_rust 1.0.6 (1.2.0 available)
-  objective_c 9.5.0 (9.6.4 available)
-  path_provider 2.1.6 (2.1.7 available)
-  path_provider_android 2.3.1 (2.3.2 available)
-  path_provider_foundation 2.6.0 (2.6.1 available)
-  path_provider_linux 2.2.2 (2.2.3 available)
-  path_provider_windows 2.3.0 (2.3.1 available)
-  petitparser 7.3.0 (7.4.0 available)
-  qr 3.0.3 (4.0.1 available)
-  shared_preferences_foundation 2.5.7 (2.6.2 available)
-  source_gen 4.2.4 (4.3.1 available)
-  source_helper 1.5.0 (1.6.0 available)
-  sqflite 2.4.6 (2.4.8 available)
-  sqflite_android 2.4.6 (2.4.8 available)
-  sqflite_common 2.5.17 (2.5.19 available)
-  sqflite_platform_interface 2.4.4 (2.4.4+1 available)
-  sqlite3 3.9.3 (3.9.5 available)
-  sqlparser 0.45.1 (0.46.0 available)
-  synchronized 3.6.1+1 (3.6.1+3 available)
-  test 1.32.0 (1.34.0 available)
-  test_api 0.7.14 (0.7.16 available)
-  test_core 0.6.20 (0.6.22 available)
-  url_launcher_android 6.3.35 (6.3.36 available)
-  uuid 4.6.0 (4.7.0 available)
-  vector_graphics_compiler 1.3.8 (1.3.10 available)
-  windows_file_picker 2.1.0 (2.2.0 available)
-  xml 7.0.1 (7.4.0 available)
-Got dependencies!
-60 packages have newer versions incompatible with dependency constraints.
-Try `flutter pub outdated` for more information.
-Analyzing ziyou-china...                                        
-
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • integration_test/xboard_perf_test.dart:25:1 • deprecated_member_use
-  error • Undefined name 'FramePhase'. Try correcting the name to one that is defined, or defining the name • integration_test/xboard_perf_test.dart:105:37 • undefined_identifier
-  error • Undefined name 'FramePhase'. Try correcting the name to one that is defined, or defining the name • integration_test/xboard_perf_test.dart:106:37 • undefined_identifier
-  error • Undefined name 'FramePhase'. Try correcting the name to one that is defined, or defining the name • integration_test/xboard_perf_test.dart:485:49 • undefined_identifier
-   info • Use interpolation to compose strings and values. Try using string interpolation to build the composite string • lib/xboard/api/xboard_api.dart:208:7 • prefer_interpolation_to_compose_strings
-   info • Unnecessary use of string interpolation. Try replacing the string literal with the variable name • lib/xboard/api/xboard_api.dart:210:11 • unnecessary_string_interpolations
-   info • Angle brackets will be interpreted as HTML. Try using backticks around the content with angle brackets, or try replacing `<` with `&lt;` and `>` with `&gt;` • lib/xboard/core/anti_block.dart:314:26 • unintended_html_in_doc_comment
-   info • Angle brackets will be interpreted as HTML. Try using backticks around the content with angle brackets, or try replacing `<` with `&lt;` and `>` with `&gt;` • lib/xboard/core/anti_block.dart:315:28 • unintended_html_in_doc_comment
-   info • Missing an 'await' for the 'Future' computed by this expression. Try adding an 'await' or wrapping the expression with 'unawaited' (if it is a 'Future') • lib/xboard/core/anti_block.dart:445:7 • unawaited_futures
-   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/xboard/core/boot_config.dart:107:11 • use_null_aware_elements
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/core/desktop_guide.dart:13:1 • deprecated_member_use
-   info • Use 'const' for final variables initialized to a constant value. Try replacing 'final' with 'const' • lib/xboard/core/desktop_guide.dart:30:3 • prefer_const_declarations
-   info • Use 'const' for final variables initialized to a constant value. Try replacing 'final' with 'const' • lib/xboard/core/flclash_bridge.dart:638:5 • prefer_const_declarations
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/core/keep_alive.dart:14:1 • deprecated_member_use
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/core/keep_alive.dart:351:14 • prefer_const_constructors
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/core/keep_alive.dart:572:24 • prefer_const_constructors
-   info • Angle brackets will be interpreted as HTML. Try using backticks around the content with angle brackets, or try replacing `<` with `&lt;` and `>` with `&gt;` • lib/xboard/core/net_security.dart:35:45 • unintended_html_in_doc_comment
-   info • Angle brackets will be interpreted as HTML. Try using backticks around the content with angle brackets, or try replacing `<` with `&lt;` and `>` with `&gt;` • lib/xboard/core/net_security.dart:35:51 • unintended_html_in_doc_comment
-   info • Angle brackets will be interpreted as HTML. Try using backticks around the content with angle brackets, or try replacing `<` with `&lt;` and `>` with `&gt;` • lib/xboard/core/net_security.dart:35:60 • unintended_html_in_doc_comment
-   info • Angle brackets will be interpreted as HTML. Try using backticks around the content with angle brackets, or try replacing `<` with `&lt;` and `>` with `&gt;` • lib/xboard/core/net_security.dart:35:70 • unintended_html_in_doc_comment
-   info • Use 'const' for final variables initialized to a constant value. Try replacing 'final' with 'const' • lib/xboard/core/node_catalog.dart:90:5 • prefer_const_declarations
-   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • lib/xboard/core/node_catalog.dart:318:7 • curly_braces_in_flow_control_structures
-   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/xboard/core/sites_core.dart:564:5 • use_null_aware_elements
-   info • The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/foundation.dart'. Try removing the import directive • lib/xboard/core/telemetry.dart:21:8 • unnecessary_import
-   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/xboard/core/telemetry.dart:103:9 • use_null_aware_elements
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/pages/account_pages.dart:7:1 • deprecated_member_use
-   info • Use 'const' for final variables initialized to a constant value. Try replacing 'final' with 'const' • lib/xboard/pages/account_pages.dart:604:5 • prefer_const_declarations
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/account_pages.dart:636:24 • prefer_const_constructors
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/pages/auth_page.dart:3:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/pages/devices_page.dart:9:1 • deprecated_member_use
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/devices_page.dart:88:17 • prefer_const_constructors
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/devices_page.dart:253:26 • prefer_const_constructors
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/pages/discover_page.dart:16:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/pages/home_page.dart:4:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/pages/locked_nodes.dart:7:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/pages/me_page.dart:3:1 • deprecated_member_use
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/me_page.dart:673:32 • prefer_const_constructors
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/me_page.dart:779:26 • prefer_const_constructors
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/pages/onboarding_page.dart:3:1 • deprecated_member_use
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/onboarding_page.dart:249:13 • prefer_const_constructors
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/pages/pay_page.dart:10:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/pages/store_page.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/pages/support_pages.dart:1:1 • deprecated_member_use
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/support_pages.dart:339:15 • prefer_const_constructors
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/support_pages.dart:383:13 • prefer_const_constructors
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/support_pages.dart:416:27 • prefer_const_constructors
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/support_pages.dart:439:36 • prefer_const_constructors
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/pages/update_dialog.dart:11:1 • deprecated_member_use
-   info • Unnecessary constructor invocation. Try using a collection literal • lib/xboard/pages/update_dialog.dart:25:38 • prefer_collection_literals
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/update_dialog.dart:199:11 • prefer_const_constructors
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/update_dialog.dart:200:27 • prefer_const_constructors
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/update_dialog.dart:200:44 • prefer_const_constructors
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/update_dialog.dart:201:20 • prefer_const_constructors
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/xboard/pages/update_dialog.dart:203:11 • prefer_const_constructors
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/ui/common.dart:1:1 • deprecated_member_use
-   info • Missing an 'await' for the 'Future' computed by this expression. Try adding an 'await' or wrapping the expression with 'unawaited' (if it is a 'Future') • lib/xboard/ui/common.dart:151:3 • unawaited_futures
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/ui/kit.dart:15:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/ui/theme.dart:13:1 • deprecated_member_use
-   info • Use 'const' for final variables initialized to a constant value. Try replacing 'final' with 'const' • lib/xboard/ui/theme.dart:117:5 • prefer_const_declarations
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/ui/widgets.dart:6:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/xboard.dart:9:1 • deprecated_member_use
-   info • 'GlobalMaterialLocalizations' is deprecated and shouldn't be used. Use GlobalMaterialLocalizations from package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/xboard.dart:194:9 • deprecated_member_use
-   info • 'GlobalCupertinoLocalizations' is deprecated and shouldn't be used. Use GlobalCupertinoLocalizations from package:cupertino_ui/cupertino_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/xboard/xboard.dart:195:9 • deprecated_member_use
-   info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_boot_config_test.dart:22:13 • prefer_single_quotes
-   info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_boot_config_test.dart:23:14 • prefer_single_quotes
-   info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_boot_config_test.dart:25:5 • prefer_single_quotes
-   info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_boot_config_test.dart:27:5 • prefer_single_quotes
-   info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_boot_config_test.dart:29:5 • prefer_single_quotes
-   info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_boot_config_test.dart:31:5 • prefer_single_quotes
-   info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_boot_config_test.dart:36:5 • prefer_single_quotes
-   info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_boot_config_test.dart:38:3 • prefer_single_quotes
-   info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_boot_config_test.dart:39:3 • prefer_single_quotes
-   info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_boot_config_test.dart:40:3 • prefer_single_quotes
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/xboard_qa/flow_test.dart:20:1 • deprecated_member_use
-   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • test/xboard_qa/flow_test.dart:90:18 • prefer_const_constructors
-   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • test/xboard_qa/flow_test.dart:125:5 • curly_braces_in_flow_control_structures
-   info • The import of 'package:fl_clash/xboard/l10n/strings.dart' is unnecessary because all of the used elements are also provided by the import of 'package:fl_clash/xboard/ui/common.dart'. Try removing the import directive • test/xboard_qa/pages_test.dart:26:8 • unnecessary_import
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/xboard_qa/pages_test.dart:28:1 • deprecated_member_use
-   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • test/xboard_qa/pages_test.dart:105:11 • curly_braces_in_flow_control_structures
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/xboard_qa/perf_counts_test.dart:12:1 • deprecated_member_use
-   info • The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/foundation.dart'. Try removing the import directive • test/xboard_qa/qa_harness.dart:11:8 • unnecessary_import
-   info • The import of 'package:fl_clash/xboard/l10n/strings.dart' is unnecessary because all of the used elements are also provided by the import of 'package:fl_clash/xboard/ui/common.dart'. Try removing the import directive • test/xboard_qa/qa_harness.dart:21:8 • unnecessary_import
-   info • The import of 'package:fl_clash/xboard/ui/theme.dart' is unnecessary because all of the used elements are also provided by the import of 'package:fl_clash/xboard/ui/common.dart'. Try removing the import directive • test/xboard_qa/qa_harness.dart:23:8 • unnecessary_import
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/xboard_qa/qa_harness.dart:25:1 • deprecated_member_use
-   info • Missing an 'await' for the 'Future' computed by this expression. Try adding an 'await' or wrapping the expression with 'unawaited' (if it is a 'Future') • test/xboard_qa/qa_harness.dart:343:5 • unawaited_futures
-   info • 'GlobalMaterialLocalizations' is deprecated and shouldn't be used. Use GlobalMaterialLocalizations from package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/xboard_qa/qa_harness.dart:414:15 • deprecated_member_use
-   info • 'GlobalCupertinoLocalizations' is deprecated and shouldn't be used. Use GlobalCupertinoLocalizations from package:cupertino_ui/cupertino_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/xboard_qa/qa_harness.dart:415:15 • deprecated_member_use
+   info • 'GlobalCupertinoLocalizations' is deprecated and shouldn't be used. Use GlobalCupertinoLocalizations from package:cupertino_ui/cupertino_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/xboard_qa/
    info • Angle brackets will be interpreted as HTML. Try using backticks around the content with angle brackets, or try replacing `<` with `&lt;` and `>` with `&gt;` • test/xboard_qa/qa_harness.dart:452:26 • unintended_html_in_doc_comment
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:20:18 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:21:17 • prefer_single_quotes
@@ -192,7 +30,26 @@ Analyzing ziyou-china...
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-99 issues found. (ran in 47.1s)
+97 issues found. (ran in 53.9s)
+```
+
+## core (exit 0, 60 lines)
+```
+
+| area | check | result | detail |
+|---|---|---|---|
+| panel | login + subscription download (mock Xboard) | PASS | 9 nodes |
+| app | flclash_bridge profile rewrite (Dart) | PASS | main group 节点选择, own hosts api.example.com, DNS patched True |
+| core | concord -t desktop accepts the app profile (pinned build of concord@75f4014 (the app's core)) | PASS | exit 0; no warnings |
+| core | concord -t --android accepts the app profile (pinned build of concord@75f4014 (the app's core)) | PASS | exit 0; no warnings |
+| core | core starts: mixed port + controller up | PASS | mixed 17890, controller 19090 |
+| core | private xb-tunnel listener open | PASS | 127.0.0.1:24680 |
+| route | panel domain api.example.com goes DIRECT (not via node) | PASS | rc=0, node log mentions host: False |
+| dns | DNS listener: foreign name -> fake-ip (198.18/16) | PASS | rcode=0 ['198.18.0.4'] |
+| dns | DNS: fake-ip-filter name resolved for real via domestic DoH | PASS | rcode=0 ['127.0.0.1'] |
+| route | real foreign site by domain via node (www.gstatic.com 204) | PASS | rc=0 code=204 via-node=True |
+
+OVERALL: PASS
 ```
 
 ## deps (exit 0, 73 lines)
@@ -212,4 +69,300 @@ Analyzing ziyou-china...
 Changed 9 dependencies!
 60 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
+```
+
+## qa (exit 0, 242 lines)
+```
+[QA] tab 商店 (first): rebuilds=644 requests=0  top: AnimatedBuilder×46, Focus×33, _FocusInheritedScope×33, Text×30, Builder×26
+[QA] tab 发现 (first): rebuilds=656 requests=0  top: AnimatedBuilder×46, Focus×33, _FocusInheritedScope×33, Text×30, Builder×28
+[QA] tab 我的 (first): rebuilds=687 requests=0  top: AnimatedBuilder×47, Focus×41, _FocusInheritedScope×41, Text×30, Builder×28
+[QA] tab 首页 (first): rebuilds=659 requests=0  top: AnimatedBuilder×46, Focus×41, _FocusInheritedScope×41, Text×30, Builder×26
+[QA] tab 商店 (again): rebuilds=643 requests=0  top: AnimatedBuilder×46, Focus×33, _FocusInheritedScope×33, Text×30, Builder×26
+[QA] tab 发现 (again): rebuilds=827 requests=0  top: AnimatedBuilder×48, Container×45, Text×42, Focus×36, _FocusInheritedScope×36
+[QA] tab 我的 (again): rebuilds=683 requests=0  top: AnimatedBuilder×47, Focus×41, _FocusInheritedScope×41, Text×30, Builder×28
+[QA] tab 首页 (again): rebuilds=657 requests=0  top: AnimatedBuilder×46, Focus×41, _FocusInheritedScope×41, Text×30, Builder×26
+[QA] connected: true
+[QA] connect animation, 10 frames: rebuilds=80 (8.0/frame) paints=820 (82.0/frame)  top: Container×40, AnimatedContainer×20, AnimatedBuilder×10, Icon×10
+[QA] live ticker, 5 ticks: rebuilds=230 (46.0/tick)  HomeTab rebuilt: false  top: Container×35, Text×30, Icon×20, Expanded×15, Flexible×15, AnimatedContainer×10
+[QA] node sheet open (110 nodes): node rows built=13 rebuilds=753
+[QA] pay page, 3 countdown seconds: rebuilds=1062 (354.0/s) QR rebuilt: true PayPage rebuilt: true  top: Text×81, Container×66, KeyedSubtree×42, Expanded×39, AutomaticKeepAlive×39, KeepAlive×39
+01:19 +7: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/perf_counts_test.dart: (tearDownAll)
+01:19 +7: All tests passed!
+```
+
+## tests (exit 0, 330 lines)
+```
+PASS  ios: only platform=all
+PASS  groups ordered by sort, unknown group -> trailing 其他 section
+PASS  sites sorted by sort, ties keep document order
+PASS  featured list
+PASS  banners sorted, resolved to sites, empty title falls back to site name
+PASS  banner of an invisible site hidden
+PASS  search matches description (case-insensitive)
+PASS  multi-token AND search
+PASS  search matches group name
+PASS  search matches host
+PASS  no match -> empty view
+PASS  hex colour parse
+PASS  https url validation
+PASS  letter avatar
+ALL PASSED
+```
+
+## qa-core
+```
+## core connection test
+
+core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 32 s
+
+| protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
+|---|---|---|---|---|---|---|---|
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 884.7 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 934.5 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 897.2 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 3 | PASS | PASS | 902.2 | PASS | **PASS** |
+| VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
+| Trojan (TLS) | PASS | 2 | PASS | PASS | 1009.5 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 412.8 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 409.6 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 872.4 | PASS | **PASS** |
+
+- KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
+- VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
+
+| area | check | result | detail |
+|---|---|---|---|
+| panel | login + subscription download (mock Xboard) | PASS | 9 nodes |
+| app | flclash_bridge profile rewrite (Dart) | PASS | main group 节点选择, own hosts api.example.com, DNS patched True |
+| core | concord -t desktop accepts the app profile (pinned build of concord@75f4014 (the app's core)) | PASS | exit 0; no warnings |
+| core | concord -t --android accepts the app profile (pinned build of concord@75f4014 (the app's core)) | PASS | exit 0; no warnings |
+| core | core starts: mixed port + controller up | PASS | mixed 17890, controller 19090 |
+| core | private xb-tunnel listener open | PASS | 127.0.0.1:24680 |
+| route | panel domain api.example.com goes DIRECT (not via node) | PASS | rc=0, node log mentions host: False |
+| dns | DNS listener: foreign name -> fake-ip (198.18/16) | PASS | rcode=0 ['198.18.0.4'] |
+| dns | DNS: fake-ip-filter name resolved for real via domestic DoH | PASS | rcode=0 ['127.0.0.1'] |
+| route | real foreign site by domain via node (www.gstatic.com 204) | PASS | rc=0 code=204 via-node=True |
+
+OVERALL: PASS
+```
+
+## qa-flow
+```
+## flow
+PASS first launch shows onboarding
+shot flow_01_onboarding
+PASS auth page after onboarding
+shot flow_02_register_filled
+PASS registered and logged in (flow40252@example.com)
+shot flow_03_home_no_plan
+PASS no plan: connect opens the store
+PASS store shows the order button
+shot flow_04_store
+PASS checkout page
+shot flow_05_checkout
+PASS order created -> pay page
+diag after pay now: busy=0 payPage=1
+shot flow_06_pay_qr
+PASS mock marks the order paid
+PASS app notices the payment
+shot flow_07_paid
+PASS subscription has a plan after paying
+PASS nodes synced after paying (10)
+catalog[flow after paying] enabled=true urls=[] panels=[https://api.example.com] doc=14 failed=false plans=4 group=1 active=true
+PASS basic plan: premium nodes not in the config
+PASS connected
+shot flow_08_connected
+PASS locked premium nodes listed (3)
+shot flow_09_nodes_sheet
+shot flow_10_unlock_sheet
+PASS unlock -> checkout of the higher plan
+shot flow_11_upgrade_checkout
+PASS upgrade order paid
+PASS upgrade payment noticed
+PASS plan is now 高级版 (id 2)
+PASS premium nodes in the synced config after upgrade
+unlock event: (consumed or none)
+shot flow_12_after_upgrade
+PASS no locked nodes left after upgrade
+shot flow_13_nodes_unlocked
+shot flow_14_wide_home
+shot flow_15_wide_store
+shot flow_16_me
+PASS logged out
+PASS core stopped and nodes cleared on logout
+PASS back on the login page
+shot flow_17_logged_out
+```
+
+## qa-pages
+```
+
+## zh_CN light
+shot zh_CN_light__onboarding
+shot zh_CN_light__onboarding_last
+shot zh_CN_light__auth_login
+shot zh_CN_light__auth_error_email
+shot zh_CN_light__auth_error_password
+shot zh_CN_light__auth_register
+shot zh_CN_light__auth_forgot
+login ok: 10 nodes in main group
+shot zh_CN_light__home_notice_popup
+shot zh_CN_light__home_disconnected
+shot zh_CN_light__home_vpn_explainer
+shot zh_CN_light__home_connecting
+shot zh_CN_light__home_connected
+catalog[zh_CN_light nodes sheet] enabled=true urls=[] panels=[https://api.example.com] doc=14 failed=false plans=4 group=1 active=true
+shot zh_CN_light__nodes_sheet
+shot zh_CN_light__unlock_sheet
+shot zh_CN_light__store
+shot zh_CN_light__store_selected
+shot zh_CN_light__checkout
+shot zh_CN_light__checkout_coupon
+shot zh_CN_light__pay_methods
+shot zh_CN_light__pay_alipay_qr
+shot zh_CN_light__pay_paid
+shot zh_CN_light__pay_wechat_wait
+shot zh_CN_light__pay_usdt_selected
+shot zh_CN_light__pay_usdt_wait
+shot zh_CN_light__orders
+shot zh_CN_light__me
+shot zh_CN_light__me_bottom
+shot zh_CN_light__devices_sessions
+shot zh_CN_light__devices_other
+shot zh_CN_light__devices_ios
+shot zh_CN_light__traffic_log
+shot zh_CN_light__change_password
+shot zh_CN_light__telegram
+shot zh_CN_light__email_remind
+shot zh_CN_light__gift_card
+shot zh_CN_light__invite
+shot zh_CN_light__tickets_empty
+shot zh_CN_light__ticket_new
+shot zh_CN_light__ticket_detail
+shot zh_CN_light__tickets_list
+shot zh_CN_light__knowledge
+shot zh_CN_light__article
+shot zh_CN_light__discover
+shot zh_CN_light__settings
+shot zh_CN_light__language_picker
+shot zh_CN_light__support_sheet
+shot zh_CN_light__keepalive
+shot zh_CN_light__vpn_explainer
+shot zh_CN_light__update
+shot zh_CN_light__update_force
+
+## zh_CN dark
+shot zh_CN_dark__onboarding
+shot zh_CN_dark__auth_login
+shot zh_CN_dark__auth_register
+login ok: 10 nodes in main group
+shot zh_CN_dark__home_disconnected
+shot zh_CN_dark__home_connected
+catalog[zh_CN_dark nodes sheet] enabled=true urls=[] panels=[https://api.example.com] doc=14 failed=false plans=4 group=1 active=true
+shot zh_CN_dark__nodes_sheet
+shot zh_CN_dark__unlock_sheet
+shot zh_CN_dark__store
+shot zh_CN_dark__store_selected
+shot zh_CN_dark__checkout_coupon
+shot zh_CN_dark__pay_alipay_qr
+shot zh_CN_dark__pay_paid
+shot zh_CN_dark__me
+shot zh_CN_dark__invite
+shot zh_CN_dark__ticket_new
+shot zh_CN_dark__knowledge
+shot zh_CN_dark__discover
+shot zh_CN_dark__settings
+shot zh_CN_dark__keepalive
+shot zh_CN_dark__update
+
+## en light
+shot en_light__onboarding
+shot en_light__auth_login
+shot en_light__auth_register
+login ok: 10 nodes in main group
+shot en_light__home_disconnected
+shot en_light__home_connected
+catalog[en_light nodes sheet] enabled=true urls=[] panels=[https://api.example.com] doc=14 failed=false plans=4 group=1 active=true
+shot en_light__nodes_sheet
+shot en_light__unlock_sheet
+shot en_light__store
+shot en_light__store_selected
+shot en_light__checkout_coupon
+shot en_light__pay_alipay_qr
+shot en_light__pay_paid
+shot en_light__me
+shot en_light__invite
+shot en_light__ticket_new
+shot en_light__knowledge
+shot en_light__discover
+shot en_light__settings
+shot en_light__keepalive
+shot en_light__update
+
+## fa light
+shot fa_light__onboarding
+shot fa_light__auth_login
+shot fa_light__auth_register
+login ok: 10 nodes in main group
+shot fa_light__home_disconnected
+shot fa_light__home_connected
+catalog[fa_light nodes sheet] enabled=true urls=[] panels=[https://api.example.com] doc=14 failed=false plans=4 group=1 active=true
+shot fa_light__nodes_sheet
+shot fa_light__unlock_sheet
+shot fa_light__store
+shot fa_light__store_selected
+shot fa_light__checkout_coupon
+shot fa_light__pay_alipay_qr
+shot fa_light__pay_paid
+shot fa_light__me
+shot fa_light__invite
+shot fa_light__ticket_new
+shot fa_light__knowledge
+shot fa_light__discover
+shot fa_light__settings
+shot fa_light__keepalive
+shot fa_light__update
+
+## ru light
+shot ru_light__onboarding
+shot ru_light__auth_login
+shot ru_light__auth_register
+login ok: 10 nodes in main group
+shot ru_light__home_disconnected
+shot ru_light__home_connected
+catalog[ru_light nodes sheet] enabled=true urls=[] panels=[https://api.example.com] doc=14 failed=false plans=4 group=1 active=true
+shot ru_light__nodes_sheet
+shot ru_light__unlock_sheet
+shot ru_light__store
+shot ru_light__store_selected
+shot ru_light__checkout_coupon
+shot ru_light__pay_alipay_qr
+shot ru_light__pay_paid
+shot ru_light__me
+shot ru_light__invite
+shot ru_light__ticket_new
+shot ru_light__knowledge
+shot ru_light__discover
+shot ru_light__settings
+shot ru_light__keepalive
+shot ru_light__update
+```
+
+## qa-perf-counts
+```
+## smoothness counts (debug, per frame / per tick)
+nodes in config: 110
+tab 商店 (first): rebuilds=644 requests=0  top: AnimatedBuilder×46, Focus×33, _FocusInheritedScope×33, Text×30, Builder×26
+tab 发现 (first): rebuilds=656 requests=0  top: AnimatedBuilder×46, Focus×33, _FocusInheritedScope×33, Text×30, Builder×28
+tab 我的 (first): rebuilds=687 requests=0  top: AnimatedBuilder×47, Focus×41, _FocusInheritedScope×41, Text×30, Builder×28
+tab 首页 (first): rebuilds=659 requests=0  top: AnimatedBuilder×46, Focus×41, _FocusInheritedScope×41, Text×30, Builder×26
+tab 商店 (again): rebuilds=643 requests=0  top: AnimatedBuilder×46, Focus×33, _FocusInheritedScope×33, Text×30, Builder×26
+tab 发现 (again): rebuilds=827 requests=0  top: AnimatedBuilder×48, Container×45, Text×42, Focus×36, _FocusInheritedScope×36
+tab 我的 (again): rebuilds=683 requests=0  top: AnimatedBuilder×47, Focus×41, _FocusInheritedScope×41, Text×30, Builder×28
+tab 首页 (again): rebuilds=657 requests=0  top: AnimatedBuilder×46, Focus×41, _FocusInheritedScope×41, Text×30, Builder×26
+connected: true
+connect animation, 10 frames: rebuilds=80 (8.0/frame) paints=820 (82.0/frame)  top: Container×40, AnimatedContainer×20, AnimatedBuilder×10, Icon×10
+live ticker, 5 ticks: rebuilds=230 (46.0/tick)  HomeTab rebuilt: false  top: Container×35, Text×30, Icon×20, Expanded×15, Flexible×15, AnimatedContainer×10
+node sheet open (110 nodes): node rows built=13 rebuilds=753
+pay page, 3 countdown seconds: rebuilds=1062 (354.0/s) QR rebuilt: true PayPage rebuilt: true  top: Text×81, Container×66, KeyedSubtree×42, Expanded×39, AutomaticKeepAlive×39, KeepAlive×39
 ```
