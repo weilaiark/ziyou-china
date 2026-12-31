@@ -1,8 +1,8 @@
 # check: success
 
-- commit: 082a188df912b980e64ab29507ace5d5c37ab975
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52943492316 (attempt 1)
-- time: 2026-12-31T10:04:43Z
+- commit: ac74398b1653b97c2c494d0113df86989396ef21
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52965897024 (attempt 1)
+- time: 2026-12-31T12:48:20Z
 
 ## steps
 ```
@@ -14,7 +14,7 @@ analyze: success
 tests: success
 ```
 
-## analyze (exit 0, 170 lines)
+## analyze (exit 0, 177 lines)
 ```
    info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • test/xboard_qa/scenarios_test.dart:109:18 • prefer_const_constructors
    info • Local variables should be final. Try making the variable final • test/xboard_qa/scenarios_test.dart:1034:3 • prefer_final_locals
@@ -30,7 +30,7 @@ tests: success
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-101 issues found. (ran in 44.0s)
+108 issues found. (ran in 64.3s)
 ```
 
 ## core (exit 0, 60 lines)
@@ -71,23 +71,23 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## qa (exit 0, 443 lines)
+## qa (exit 0, 678 lines)
 ```
-[QA] tab 商店 (first): rebuilds=311 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×17, _StatusTransitionWidgetBuilder×12
-[QA] tab 发现 (first): rebuilds=323 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×19, _StatusTransitionWidgetBuilder×12
-[QA] tab 我的 (first): rebuilds=354 requests=0  top: AnimatedBuilder×45, _FocusInheritedScope×33, Focus×33, Builder×19, _StatusTransitionWidgetBuilder×12
-[QA] tab 首页 (first): rebuilds=326 requests=0  top: AnimatedBuilder×44, Focus×33, _FocusInheritedScope×33, Builder×17, _StatusTransitionWidgetBuilder×12
-[QA] tab 商店 (again): rebuilds=310 requests=0  top: AnimatedBuilder×44, Focus×25, _FocusInheritedScope×25, Builder×17, _StatusTransitionWidgetBuilder×12
-[QA] tab 发现 (again): rebuilds=500 requests=0  top: AnimatedBuilder×46, Container×32, Builder×28, Focus×28, _FocusInheritedScope×28
-[QA] tab 我的 (again): rebuilds=350 requests=0  top: AnimatedBuilder×45, Focus×33, _FocusInheritedScope×33, Builder×19, LayoutId×12
-[QA] tab 首页 (again): rebuilds=324 requests=0  top: AnimatedBuilder×44, Focus×33, _FocusInheritedScope×33, Builder×17, _StatusTransitionWidgetBuilder×12
-[QA] connected: true
-[QA] connect animation, 10 frames: rebuilds=80 (8.0/frame) paints=190 (19.0/frame)  top: Container×40, AnimatedContainer×20, AnimatedBuilder×10, Icon×10
-[QA] live ticker, 5 ticks: rebuilds=230 (46.0/tick) paints=540 (108.0/tick)  HomeTab rebuilt: false  top: Container×35, Text×30, Icon×20, Expanded×15, Flexible×15, AnimatedContainer×10
-[QA] node sheet open (110 nodes): node rows built=13 rebuilds=751
-[QA] pay page, 3 countdown seconds: rebuilds=75 (25.0/s) paints=186 QR rebuilt: false PayPage rebuilt: false  top: Text×9, ValueListenableBuilder<int>×3, XbCard×3, Container×3, Material×3, _ShapeBorderPaint×3
-02:14 +15: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/perf_counts_test.dart: (tearDownAll)
-02:14 +15: All tests passed!
+[QA] PASS plan is now 高级版 (id 2)
+[QA] PASS premium nodes in the synced config after upgrade
+[QA] unlock event: (consumed or none)
+[QA] shot flow_12_after_upgrade
+[QA] PASS no locked nodes left after upgrade
+[QA] shot flow_13_nodes_unlocked
+[QA] shot flow_14_wide_home
+[QA] shot flow_15_wide_store
+[QA] shot flow_16_me
+[QA] PASS logged out
+[QA] PASS core stopped and nodes cleared on logout
+[QA] PASS back on the login page
+[QA] shot flow_17_logged_out
+03:30 +23: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/flow_test.dart: (tearDownAll)
+03:30 +23: All tests passed!
 ```
 
 ## tests (exit 0, 330 lines)
@@ -113,19 +113,19 @@ ALL PASSED
 ```
 ## core connection test
 
-core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 29 s
+core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.12, xray 26.12.22; origin 203.0.113.10; bulk 50 MB; 35 s
 
 | protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
 |---|---|---|---|---|---|---|---|
-| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 1071.6 | PASS | **PASS** |
-| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 979.8 | PASS | **PASS** |
-| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 1103.4 | PASS | **PASS** |
-| VLESS + REALITY + Vision | PASS | 1 | PASS | PASS | 1030.2 | PASS | **PASS** |
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 587.6 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 555.8 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 518.9 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 2 | PASS | PASS | 704.5 | PASS | **PASS** |
 | VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
-| Trojan (TLS) | PASS | 1 | PASS | PASS | 1066.9 | PASS | **PASS** |
-| Hysteria2 | PASS | 1 | PASS | PASS | 466.5 | PASS | **PASS** |
-| TUIC v5 | PASS | 1 | PASS | PASS | 503.3 | PASS | **PASS** |
-| AnyTLS | PASS | 1 | PASS | PASS | 1006.5 | PASS | **PASS** |
+| Trojan (TLS) | PASS | 1 | PASS | PASS | 635.8 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 282.3 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 292.8 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 522.1 | PASS | **PASS** |
 
 - KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
 - VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
@@ -153,7 +153,7 @@ PASS first launch shows onboarding
 shot flow_01_onboarding
 PASS auth page after onboarding
 shot flow_02_register_filled
-PASS registered and logged in (flow45847@example.com)
+PASS registered and logged in (flow26579@example.com)
 shot flow_03_home_no_plan
 PASS no plan: connect opens the store
 PASS store shows the order button
@@ -192,6 +192,276 @@ PASS logged out
 PASS core stopped and nodes cleared on logout
 PASS back on the login page
 shot flow_17_logged_out
+```
+
+## qa-gift
+```
+
+## pages zh_CN light
+PASS [zh_CN] store shows the gift card section
+shot gift_zh_CN_light__store
+PASS [zh_CN] shop config: 3 tiers
+shot gift_zh_CN_light__buy_self
+shot gift_zh_CN_light__buy_gift
+FAIL buy: no order number on the page
+shot gift_zh_CN_light__buy_waiting
+FAIL [zh_CN] paid gift order opens the card page
+shot gift_zh_CN_light__card_gift
+shot gift_zh_CN_light__my_cards
+PASS redeem page: in-app 「去购买礼品卡」 instead of the 发卡网 link
+shot gift_zh_CN_light__redeem_page
+
+## pages zh_CN dark
+PASS [zh_CN] store shows the gift card section
+shot gift_zh_CN_dark__store
+PASS [zh_CN] shop config: 3 tiers
+shot gift_zh_CN_dark__buy_self
+FAIL buy: no order number on the page
+shot gift_zh_CN_dark__buy_waiting
+FAIL [zh_CN] paid gift order opens the card page
+shot gift_zh_CN_dark__card_gift
+shot gift_zh_CN_dark__my_cards
+
+## pages en light
+PASS [en] store shows the gift card section
+shot gift_en_light__store
+PASS [en] shop config: 3 tiers
+shot gift_en_light__buy_self
+FAIL pages en light stopped: Bad state: No element
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:887:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2388:32)
+#3      _buyOnPage (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:190:11)
+<asynchronous suspension>
+#4      _pages (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:249:14)
+<asynchronous suspension>
+#5      runGift (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:102:5)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:144:7)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+
+## pages fa light
+PASS [fa] store shows the gift card section
+shot gift_fa_light__store
+PASS [fa] shop config: 3 tiers
+shot gift_fa_light__buy_self
+FAIL pages fa light stopped: Bad state: No element
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:887:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2388:32)
+#3      _buyOnPage (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:190:11)
+<asynchronous suspension>
+#4      _pages (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:249:14)
+<asynchronous suspension>
+#5      runGift (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:102:5)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:144:7)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+
+## pages ru light
+PASS [ru] store shows the gift card section
+shot gift_ru_light__store
+PASS [ru] shop config: 3 tiers
+shot gift_ru_light__buy_self
+FAIL pages ru light stopped: Bad state: No element
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:887:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2388:32)
+#3      _buyOnPage (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:190:11)
+<asynchronous suspension>
+#4      _pages (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:249:14)
+<asynchronous suspension>
+#5      runGift (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:102:5)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:144:7)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+
+## flow self
+FAIL tap tier opens the buy page
+FAIL flow self stopped: The finder "Found 0 widgets with key [<'gift-purpose-self'>]: []" (used in a call to "tap()") could not find any matching widgets.
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2094:7)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      _buyOnPage (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:184:11)
+#4      _flowSelf (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:285:20)
+<asynchronous suspension>
+#5      runGift (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:102:5)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:150:5)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+
+## flow gift
+FAIL flow gift stopped: Bad state: No element
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:887:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2388:32)
+#3      _buyOnPage (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:190:11)
+<asynchronous suspension>
+#4      _flowGift (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:330:14)
+<asynchronous suspension>
+#5      runGift (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:102:5)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:153:5)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+
+## scenarios
+FAIL double tap on pay creates one order
+FAIL cancel: no widget with text "取消订单"
+FAIL confirm cancel: no widget with text "确定"
+FAIL cancel returns to the unpaid state
+FAIL scenarios stopped: TimeoutException: drive: future did not complete
+#0      drive (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/qa_harness.dart:362:14)
+<asynchronous suspension>
+#1      _scenarios (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:420:5)
+<asynchronous suspension>
+#2      runGift (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:102:5)
+<asynchronous suspension>
+#3      main.<anonymous closure> (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:156:5)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+```
+
+## qa-giftshop
+```
+# 礼品卡商店 Worker 测试
+
+node: /usr/local/bin/node v24.24.0
+## Worker 单元测试（tools/giftshop/test/giftshop.mjs）
+```
+PASS md5 empty
+PASS md5 ascii
+PASS md5 utf8 multi-block
+PASS money parsing (cents, no float)
+PASS code prefix: 9 chars, unique per order, new per regeneration
+PASS config: selling off by default
+PASS app signature: garbage -> 404
+PASS app signature: wrong sign -> 404
+PASS app signature: replayed nonce -> 404
+PASS app signature: clock skew -> 404 + x-ts-skew
+PASS app signature: bound to path
+PASS admin: needs login
+PASS admin: 5 wrong passwords -> locked (even with right one)
+PASS admin: login
+PASS admin: rejects bad tier id
+PASS admin: save config + tiers
+PASS admin: overview + health checks
+PASS config: enabled tiers + 3 methods
+PASS config: leaks no secrets
+PASS order: expired token -> 403 (app logs out)
+PASS order: banned user refused
+PASS order: Xboard down -> 503 (no logout)
+PASS order: disabled tier refused
+PASS order: unknown method refused
+PASS order: bad client_ref refused
+PASS order: created
+PASS order: pay url signed for 易支付
+PASS order: double tap (same client_ref) -> same order
+PASS user info cached (no extra Xboard call)
+PASS notify: bad sign -> fail, still pending
+PASS notify: wrong pid -> fail
+PASS notify: signed with other key -> fail
+PASS notify: right sign on wrong channel -> fail
+PASS notify: non-success status ignored
+PASS notify: paid -> code issued
+PASS notify: duplicate callbacks -> exactly one code
+PASS template: auto-created, 通用, balance in cents, no limits
+PASS tg: paid alert sent, never contains the code
+PASS audit log never contains the code
+PASS order: owner sees code
+PASS order: other user cannot see it
+PASS return page: success, no code
+PASS return page: unsigned -> neutral text
+PASS redeemed hint -> used by self
+PASS gift order: note trimmed to 40
+PASS same tier+balance reuses template
+PASS my cards: gift redeemed by other (masked)
+PASS my cards: other user sees none
+PASS usdt: BEpusdt pay url, pid 1000
+PASS usdt: GET notify (no sign_type) -> issued
+PASS notify: wrong amount -> review, no code, TG alert
+PASS notify: wrong amount repeated stays review
+PASS app sees review message
+PASS limit: max pending orders
+PASS cancel pending order
+PASS cancel: other user -> 404
+PASS late payment after cancel -> still issued
+PASS limit: per-tier daily limit
+PASS limit: per-user daily amount cap
+PASS Xboard admin down: payment recorded, gateway told success
+PASS app sees paid (issuing)
+PASS issue failing 3x -> TG alert
+PASS cron: re-issues after Xboard is back
+PASS lost generate response -> still paid
+PASS self-heal on app poll: recovered by prefix, no second code
+PASS concurrent callbacks -> one generate call
+PASS replayed gateway trade_no on another order -> fail
+PASS cron: missed notify recovered by querying 易支付
+PASS expired order (status_code 2, no pay url)
+PASS disabled template -> new template, old never edited
+PASS tier balance change -> new template, old untouched
+PASS admin: cannot replace a used code
+PASS admin: replace code (old disabled)
+PASS admin: code masked by default
+PASS admin: reveal code
+PASS admin: mark paid needs gateway trade no
+PASS admin: mark paid + issue
+PASS admin: resolve review order
+PASS admin: search by email
+PASS admin: CSV export masks codes
+PASS admin: test Xboard connection
+PASS admin page served, noindex
+PASS selling off -> new orders refused
+PASS selling off -> my cards still listed
+PASS root -> 404
+
+85 passed, 0 failed
+```
+## 端到端冒烟（tools/mock_xboard/gift_smoke.py：Mock 面板 + Mock 易支付 / BEpusdt + 真实 Worker）
+```
+PASS config: 3 tiers, 3 methods
+PASS unsigned request -> 404
+PASS bad login -> 403
+PASS self: order created
+PASS self: same client_ref -> same order (double tap)
+PASS self: unpaid has no code
+PASS self: signed notify accepted
+PASS self: duplicate notify still answered success
+PASS self: card issued
+PASS self: exactly one Xboard code generated after 2 notifies
+PASS self: redeem ok
+PASS self: balance +110.00
+PASS self: second redeem refused (single use)
+PASS self: state used by self
+PASS other account cannot read the order / code
+PASS gift: USDT order via BEpusdt
+PASS gift: issued, unused
+PASS gift: recipient redeems +50.00
+PASS gift: buyer sees used by someone else
+PASS gift: buyer cannot redeem after recipient did
+PASS wrong amount -> review, no code
+PASS forged notify ignored
+PASS cron leaves orders younger than 1 min alone
+PASS missed notify -> cron reconcile issues card
+PASS unpaid order expires
+PASS late payment on expired order still honoured
+PASS cancel pending order
+PASS orders list has the buyer's orders
+PASS shop down -> 503
+PASS selling switched off -> enabled false
+PASS selling off -> order refused
+PASS session dropped -> 403
+
+32 passed, 0 failed
+```
 ```
 
 ## qa-pages
