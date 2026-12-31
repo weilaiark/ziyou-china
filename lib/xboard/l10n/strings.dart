@@ -107,8 +107,22 @@ class XLocale extends ChangeNotifier {
 
 /// Translate [zh] (the Simplified Chinese source text, used as the key) and
 /// fill `{0}`, `{1}`… with [args].
-String tr(String zh, [List<Object?> args = const []]) =>
-    fillArgs(lookupString(XLocale.instance.lang, zh, kStringTables), args);
+String tr(String zh, [List<Object?> args = const []]) => fillArgs(
+  lookupString(XLocale.instance.lang, zh, kStringTables),
+  XLocale.instance.isRtl && args.isNotEmpty
+      ? args.map(_ltrIsolate).toList()
+      : args,
+);
+
+/// In Persian / Arabic text, a value like "184 GB" or "2027-01-02" must keep
+/// its own left-to-right order; wrap it in a Unicode LTR isolate (U+2066 …
+/// U+2069) so the bidi algorithm doesn't reshuffle "184 GB / 200 GB".
+final _latinOrDigit = RegExp(r'[0-9A-Za-z]');
+Object? _ltrIsolate(Object? a) {
+  if (a == null) return a;
+  final s = '$a';
+  return _latinOrDigit.hasMatch(s) ? '\u2066$s\u2069' : a;
+}
 
 /// Picks the right language from a multi-language content map sent by the
 /// server (sites / node catalog / boot-config notice), e.g.

@@ -264,20 +264,32 @@ class _PlanCard extends StatelessWidget {
     ];
     // Panel content often repeats what the card already shows (plan name,
     // 「每月 500 GB」, 「5 台设备」) - QA shots showed doubled lines. Skip those.
-    String norm(String v) => v.replaceAll(RegExp(r'\s+'), '').toLowerCase();
+    String norm(String v) =>
+        v.replaceAll(RegExp(r'[\s\u2066-\u2069]+'), '').toLowerCase();
     final seen = features.map(norm).toSet();
     final gb = plan.transferGb == null ? null : '${plan.transferGb}gb';
     final dev = plan.deviceLimit == null ? null : '${plan.deviceLimit}台';
+    bool covered(String n) =>
+        n == norm(plan.name) ||
+        seen.contains(n) ||
+        (n.length <= 16 &&
+            ((gb != null && n.contains(gb)) ||
+                (dev != null && n.contains(dev))));
     for (final l in _featureLines(plan)) {
-      final n = norm(l);
-      if (n == norm(plan.name) || seen.contains(n)) continue;
-      if (n.length <= 16 &&
-          ((gb != null && n.contains(gb)) ||
-              (dev != null && n.contains(dev)))) {
-        continue;
-      }
+      // 「每月 200 GB · 全部节点 · 3 台设备」: drop the parts the card
+      // already shows, keep the rest (「全部节点」).
+      final parts = l
+          .split(RegExp(r'\s*[·•|｜]\s*'))
+          .map((e) => e.trim())
+          .where((e) => e.isNotEmpty)
+          .toList();
+      final keep = parts.where((e) => !covered(norm(e))).toList();
+      if (keep.isEmpty) continue;
+      final line = keep.length == parts.length ? l : keep.join(' · ');
+      final n = norm(line);
+      if (covered(n)) continue;
       seen.add(n);
-      features.add(l);
+      features.add(line);
     }
     final tags = plan.tags.where((t) => !_isHotTag(t)).toList();
     return AnimatedContainer(
