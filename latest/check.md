@@ -1,8 +1,8 @@
 # check: success
 
-- commit: ac74398b1653b97c2c494d0113df86989396ef21
-- run: https://github.com/weilaiark/ziyou-china/actions/runs/52965897024 (attempt 1)
-- time: 2026-12-31T12:48:20Z
+- commit: 5b0e05f1810164ba37fe7adb9bbcd27ddf2761b3
+- run: https://github.com/weilaiark/ziyou-china/actions/runs/52970677192 (attempt 1)
+- time: 2026-12-31T13:22:46Z
 
 ## steps
 ```
@@ -30,7 +30,7 @@ tests: success
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:37:5 • prefer_single_quotes
    info • Unnecessary use of double quotes. Try using single quotes unless the string contains single quotes • test/xboard_sites_test.dart:39:5 • prefer_single_quotes
 
-108 issues found. (ran in 64.3s)
+108 issues found. (ran in 67.1s)
 ```
 
 ## core (exit 0, 60 lines)
@@ -71,7 +71,7 @@ Changed 9 dependencies!
 Try `flutter pub outdated` for more information.
 ```
 
-## qa (exit 0, 678 lines)
+## qa (exit 0, 566 lines)
 ```
 [QA] PASS plan is now 高级版 (id 2)
 [QA] PASS premium nodes in the synced config after upgrade
@@ -86,8 +86,8 @@ Try `flutter pub outdated` for more information.
 [QA] PASS core stopped and nodes cleared on logout
 [QA] PASS back on the login page
 [QA] shot flow_17_logged_out
-03:30 +23: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/flow_test.dart: (tearDownAll)
-03:30 +23: All tests passed!
+04:13 +23: /home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/flow_test.dart: (tearDownAll)
+04:14 +23: All tests passed!
 ```
 
 ## tests (exit 0, 330 lines)
@@ -117,15 +117,15 @@ core: pinned build of concord@75f4014 (the app's core); servers: sing-box 1.14.1
 
 | protocol | loaded | url-test ms | HTTP via node | HTTPS via node | bulk MB/s | tunnel port | result |
 |---|---|---|---|---|---|---|---|
-| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 587.6 | PASS | **PASS** |
-| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 555.8 | PASS | **PASS** |
-| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 518.9 | PASS | **PASS** |
-| VLESS + REALITY + Vision | PASS | 2 | PASS | PASS | 704.5 | PASS | **PASS** |
+| Shadowsocks 2022 (2022-blake3-aes-256-gcm) | PASS | 1 | PASS | PASS | 585.2 | PASS | **PASS** |
+| Shadowsocks aes-256-gcm | PASS | 1 | PASS | PASS | 726.3 | PASS | **PASS** |
+| VMess (tcp, aead) | PASS | 1 | PASS | PASS | 499.4 | PASS | **PASS** |
+| VLESS + REALITY + Vision | PASS | 2 | PASS | PASS | 699.0 | PASS | **PASS** |
 | VLESS + REALITY + Vision (Xray server) | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **KNOWN ISSUE** |
-| Trojan (TLS) | PASS | 1 | PASS | PASS | 635.8 | PASS | **PASS** |
-| Hysteria2 | PASS | 1 | PASS | PASS | 282.3 | PASS | **PASS** |
-| TUIC v5 | PASS | 1 | PASS | PASS | 292.8 | PASS | **PASS** |
-| AnyTLS | PASS | 1 | PASS | PASS | 522.1 | PASS | **PASS** |
+| Trojan (TLS) | PASS | 1 | PASS | PASS | 638.9 | PASS | **PASS** |
+| Hysteria2 | PASS | 1 | PASS | PASS | 280.7 | PASS | **PASS** |
+| TUIC v5 | PASS | 1 | PASS | PASS | 310.9 | PASS | **PASS** |
+| AnyTLS | PASS | 1 | PASS | PASS | 504.8 | PASS | **PASS** |
 
 - KNOWN ISSUE: Concord client REALITY vs Xray server >= 26.9.x (REALITY library update in Xray 26.9.8) is rejected with 'authentication failed'. Same client works with sing-box servers and with Xray 25.8.3 / 26.3.27. Use a sing-box based node backend (or Xray <= 26.3.27) for REALITY until Concord / Xray fix it.
 - VLESS + REALITY + Vision (Xray server): {"node": "QA xray-reality", "loaded": true, "select": true, "delay": null, "delay_err": "HTTP Error 503: Service Unavailable", "http": false, "http_detail": "rc=0 via-node=False", "https": false, "mbps": 0.0, "bulk": false, "bulk_detail": "rc=0", "tunnel": false, "pass": false}
@@ -153,7 +153,7 @@ PASS first launch shows onboarding
 shot flow_01_onboarding
 PASS auth page after onboarding
 shot flow_02_register_filled
-PASS registered and logged in (flow26579@example.com)
+PASS registered and logged in (flow26919@example.com)
 shot flow_03_home_no_plan
 PASS no plan: connect opens the store
 PASS store shows the order button
@@ -203,9 +203,8 @@ shot gift_zh_CN_light__store
 PASS [zh_CN] shop config: 3 tiers
 shot gift_zh_CN_light__buy_self
 shot gift_zh_CN_light__buy_gift
-FAIL buy: no order number on the page
 shot gift_zh_CN_light__buy_waiting
-FAIL [zh_CN] paid gift order opens the card page
+PASS [zh_CN] paid gift order opens the card page
 shot gift_zh_CN_light__card_gift
 shot gift_zh_CN_light__my_cards
 PASS redeem page: in-app 「去购买礼品卡」 instead of the 发卡网 link
@@ -216,9 +215,8 @@ PASS [zh_CN] store shows the gift card section
 shot gift_zh_CN_dark__store
 PASS [zh_CN] shop config: 3 tiers
 shot gift_zh_CN_dark__buy_self
-FAIL buy: no order number on the page
 shot gift_zh_CN_dark__buy_waiting
-FAIL [zh_CN] paid gift order opens the card page
+PASS [zh_CN] paid gift order opens the card page
 shot gift_zh_CN_dark__card_gift
 shot gift_zh_CN_dark__my_cards
 
@@ -227,98 +225,68 @@ PASS [en] store shows the gift card section
 shot gift_en_light__store
 PASS [en] shop config: 3 tiers
 shot gift_en_light__buy_self
-FAIL pages en light stopped: Bad state: No element
-#0      Iterable.single (dart:core/iterable.dart:694:25)
-#1      WidgetController.element (package:flutter_test/src/controller.dart:887:30)
-#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2388:32)
-#3      _buyOnPage (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:190:11)
-<asynchronous suspension>
-#4      _pages (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:249:14)
-<asynchronous suspension>
-#5      runGift (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:102:5)
-<asynchronous suspension>
-#6      main.<anonymous closure> (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:144:7)
-<asynchronous suspension>
-#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+shot gift_en_light__buy_waiting
+PASS [en] paid gift order opens the card page
+shot gift_en_light__card_gift
+shot gift_en_light__my_cards
 
 ## pages fa light
 PASS [fa] store shows the gift card section
 shot gift_fa_light__store
 PASS [fa] shop config: 3 tiers
 shot gift_fa_light__buy_self
-FAIL pages fa light stopped: Bad state: No element
-#0      Iterable.single (dart:core/iterable.dart:694:25)
-#1      WidgetController.element (package:flutter_test/src/controller.dart:887:30)
-#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2388:32)
-#3      _buyOnPage (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:190:11)
-<asynchronous suspension>
-#4      _pages (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:249:14)
-<asynchronous suspension>
-#5      runGift (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:102:5)
-<asynchronous suspension>
-#6      main.<anonymous closure> (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:144:7)
-<asynchronous suspension>
-#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+shot gift_fa_light__buy_waiting
+PASS [fa] paid gift order opens the card page
+shot gift_fa_light__card_gift
+shot gift_fa_light__my_cards
 
 ## pages ru light
 PASS [ru] store shows the gift card section
 shot gift_ru_light__store
 PASS [ru] shop config: 3 tiers
 shot gift_ru_light__buy_self
-FAIL pages ru light stopped: Bad state: No element
-#0      Iterable.single (dart:core/iterable.dart:694:25)
-#1      WidgetController.element (package:flutter_test/src/controller.dart:887:30)
-#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2388:32)
-#3      _buyOnPage (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:190:11)
-<asynchronous suspension>
-#4      _pages (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:249:14)
-<asynchronous suspension>
-#5      runGift (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:102:5)
-<asynchronous suspension>
-#6      main.<anonymous closure> (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:144:7)
-<asynchronous suspension>
-#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+shot gift_ru_light__buy_waiting
+PASS [ru] paid gift order opens the card page
+shot gift_ru_light__card_gift
+shot gift_ru_light__my_cards
 
 ## flow self
-FAIL tap tier opens the buy page
-FAIL flow self stopped: The finder "Found 0 widgets with key [<'gift-purpose-self'>]: []" (used in a call to "tap()") could not find any matching widgets.
-#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2094:7)
-#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
-#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
-#3      _buyOnPage (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:184:11)
-#4      _flowSelf (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:285:20)
-<asynchronous suspension>
-#5      runGift (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:102:5)
-<asynchronous suspension>
-#6      main.<anonymous closure> (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:150:5)
-<asynchronous suspension>
-#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
+PASS tap tier opens the buy page
+shot gift_flow_self_01_waiting
+PASS self order remembered on the device before paying
+PASS paid -> card page
+shot gift_flow_self_02_credited
+FAIL self: 「已到账 ¥110.00」 shown
+PASS self: panel balance +110.00 exactly once
+PASS self: pending record cleared
+PASS self: code hidden after it was redeemed
+PASS my cards: self card shows 「已充值到你的账号」
+shot gift_flow_self_03_my_cards
+PASS reopening a redeemed self card does not redeem again
 
 ## flow gift
-FAIL flow gift stopped: Bad state: No element
-#0      Iterable.single (dart:core/iterable.dart:694:25)
-#1      WidgetController.element (package:flutter_test/src/controller.dart:887:30)
-#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2388:32)
-#3      _buyOnPage (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:190:11)
-<asynchronous suspension>
-#4      _flowGift (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:330:14)
-<asynchronous suspension>
-#5      runGift (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:102:5)
-<asynchronous suspension>
-#6      main.<anonymous closure> (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:153:5)
-<asynchronous suspension>
-#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+PASS gateway notify accepted by the shop (GC20261231211812940570)
+PASS gift: card page shows the code
+PASS gift: buyer balance unchanged
+shot gift_flow_gift_01_card
+PASS share: text has the code and app name (no system share sheet in tests: copied instead)
+PASS copy: clipboard has exactly the code
+shot gift_flow_gift_02_recipient_check
+shot gift_flow_gift_03_recipient_done
+PASS recipient: 兑换成功 dialog
+PASS recipient: balance +50.00
+PASS second redeem of the same code refused (已使用)
+PASS recipient balance unchanged after retry
+PASS buyer: 「已被 new***@*** 兑换」 (masked email)
+shot gift_flow_gift_04_buyer_list
 
 ## scenarios
 FAIL double tap on pay creates one order
-FAIL cancel: no widget with text "取消订单"
-FAIL confirm cancel: no widget with text "确定"
-FAIL cancel returns to the unpaid state
+PASS cancel returns to the unpaid state
 FAIL scenarios stopped: TimeoutException: drive: future did not complete
 #0      drive (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/qa_harness.dart:362:14)
 <asynchronous suspension>
-#1      _scenarios (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:420:5)
+#1      _scenarios (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:434:5)
 <asynchronous suspension>
 #2      runGift (file:///home/runner/work/ziyou-china/ziyou-china/test/xboard_qa/gift_test.dart:102:5)
 <asynchronous suspension>
